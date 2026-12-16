@@ -1,9 +1,8 @@
-import React, { useState, lazy, Suspense } from 'react';
+import React, { lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Header from './Header';
 import Footer from './Footer';
 import ScrollToTop from './scroll';
-import Intro from './Intro'; // ✅ Import the Intro
 
 // Page imports...
 import HomePage from './HomePage';
@@ -18,6 +17,7 @@ import ForceCalibration from './ForceCalibration';
 import ConstructionCalibration from './ConstructionCalibration';
 import AboutPage from './AboutPage';
 import ContactPage from './ContactPage';
+import NotFoundPage from './NotFoundPage';
 
 import LineLengthCalibrationPage from './LineLengthCalibrationPage';
 
@@ -52,18 +52,6 @@ if (!PUBLIC_ONLY) {
 }
 
 function App() {
-  const [showIntro, setShowIntro] = useState(() => {
-    // Check if intro has already been shown in this session
-    const introShown = sessionStorage.getItem('dlec_intro_shown');
-    return !introShown; // Show intro only if not shown yet
-  });
-
-  const handleIntroFinish = () => {
-    // Mark intro as shown for this session
-    sessionStorage.setItem('dlec_intro_shown', 'true');
-    setShowIntro(false);
-  };
-
   const publicSite = (
     <div className="min-h-screen bg-white">
       <Header />
@@ -81,6 +69,7 @@ function App() {
         <Route path="/services/line-length-dimensions-calibration" element={<LineLengthCalibrationPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/contact" element={<ContactPage />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
       <Footer />
     </div>
@@ -89,9 +78,7 @@ function App() {
   return (
     <Router>
       <ScrollToTop />
-      {showIntro ? (
-        <Intro onFinish={() => handleIntroFinish()} />
-      ) : PUBLIC_ONLY ? (
+      {PUBLIC_ONLY ? (
         publicSite
       ) : (
         <Suspense fallback={null}>
