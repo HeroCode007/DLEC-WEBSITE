@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { FaFacebookF, FaWhatsapp, FaEnvelope } from 'react-icons/fa';
+import { FaFacebookF, FaWhatsapp, FaEnvelope, FaPhoneAlt } from 'react-icons/fa';
+import { COMPANY, CONTACT, HOURS, telHref, mailtoHref, whatsappHref } from './siteConfig';
 
 const Footer = () => {
   return (
@@ -39,6 +40,7 @@ const Footer = () => {
             </div>
 
             {/* Certifications */}
+            {/* TODO(DLEC sign-off): confirm ISO 9001:2015 and "ASTM Member" against real certificates. */}
             <div>
               <h4 className="font-semibold mb-2 text-base">Certifications</h4>
               <div className="space-y-1 text-sm text-gray-400">
@@ -52,11 +54,14 @@ const Footer = () => {
             <div>
               <h4 className="font-semibold mb-2 text-base">Connect With Us</h4>
               <p className="text-gray-400 mb-2 leading-relaxed text-sm">
-                Professional calibration services ensuring precision, productivity, and profitability.
+                {COMPANY.tagline}
               </p>
+              <a href={telHref} className="block text-gray-300 hover:text-white mb-1">{CONTACT.phoneDisplay}</a>
+              <a href={mailtoHref} className="block text-gray-300 hover:text-white mb-1 break-all">{CONTACT.email}</a>
+              <p className="text-gray-400 mb-3 text-xs">{HOURS.summary}</p>
               <div className="flex gap-3 justify-center sm:justify-start">
                 <a
-                  href="https://www.facebook.com/calibrations/"
+                  href={CONTACT.facebookUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="bg-gray-800 p-2 rounded-full hover:bg-gray-700 transition-colors duration-200"
@@ -65,7 +70,7 @@ const Footer = () => {
                   <FaFacebookF size={14} />
                 </a>
                 <a
-                  href="https://wa.me/923214182021"
+                  href={whatsappHref()}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="bg-gray-800 p-2 rounded-full hover:bg-gray-700 transition-colors duration-200"
@@ -74,9 +79,14 @@ const Footer = () => {
                   <FaWhatsapp size={14} />
                 </a>
                 <a
-                  href="mailto:mail.dlec@gmail.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={telHref}
+                  className="bg-gray-800 p-2 rounded-full hover:bg-gray-700 transition-colors duration-200"
+                  aria-label="Call us"
+                >
+                  <FaPhoneAlt size={14} />
+                </a>
+                <a
+                  href={mailtoHref}
                   className="bg-gray-800 p-2 rounded-full hover:bg-gray-700 transition-colors duration-200"
                   aria-label="Email us"
                 >

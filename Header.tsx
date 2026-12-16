@@ -2,19 +2,9 @@ import React, { useState, useRef, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, ChevronDown } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { SERVICES } from './services';
 
-const services = [
-  { name: 'Temperature Calibration', path: '/services/temperature-calibration' },
-  { name: 'Pressure Calibration', path: '/services/line-length-calibration' },
-  { name: 'Weighing & Scales Calibration', path: '/services/weighing-scales-calibration' },
-  { name: 'Sound Level Calibration', path: '/services/sound-level-calibration' },
-  { name: 'Light/Lux Meter Calibration', path: '/services/light-lux-calibration' },
-  { name: 'Flow Equipment Calibration', path: '/services/flow-equipment-calibration' },
-  { name: 'Electrical Test Equipment Calibration', path: '/services/electrical-test-calibration' },
-  { name: 'Force Calibration', path: '/services/force-calibration' },
-  { name: 'Glass Ware Calibration', path: '/services/construction-calibration' },
-  { name: 'Line Length and Dimensions', path: '/services/line-length-dimensions-calibration' },
-];
+const services = SERVICES;
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
