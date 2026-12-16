@@ -265,13 +265,13 @@ const ElectricalTestCalibration = () => {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link 
               to="/contact"
-              className="border border-black-600 bg-indigo-600 text-white px-8 py-4 rounded-lg font-semibold hover:bg-green-700 transition-colors duration-200 flex items-center justify-center gap-2"
+              className="border border-indigo-600 bg-indigo-600 text-white px-8 py-4 rounded-lg font-semibold hover:bg-green-700 transition-colors duration-200 flex items-center justify-center gap-2"
             >
               Get Quote <ArrowRight size={20} />
             </Link>
             <a 
               href={telHref}
-              className="border border-black-600 text-black-600 px-8 py-4 rounded-lg font-semibold hover:bg-red-50 transition-colors duration-200 flex items-center justify-center gap-2"
+              className="border border-gray-900 text-gray-900 px-8 py-4 rounded-lg font-semibold hover:bg-gray-50 transition-colors duration-200 flex items-center justify-center gap-2"
             >
               <Phone size={20} /> Call Now
             </a>

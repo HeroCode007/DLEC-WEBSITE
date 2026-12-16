@@ -68,7 +68,7 @@ const LineLengthCalibrationPage = () => {
       </section>
 
       {/* Applications Section */}
-      <section className="py-16 bg-white-600">
+      <section className="py-16 bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl font-bold text-gray-800 text-center mb-10">
             Tools & Industries We Support
@@ -136,7 +136,7 @@ const LineLengthCalibrationPage = () => {
     key={index}
     className={`bg-white shadow-md rounded-xl p-6 transition-all duration-300 ease-in-out cursor-pointer hover:shadow-xl hover:scale-105 ${item.hoverColor}`}
   >
-    <h3 className="text-lg font-semibold text-black-600 mb-2">{item.title}</h3>
+    <h3 className="text-lg font-semibold text-gray-900 mb-2">{item.title}</h3>
     <p className="text-gray-700">{item.desc}</p>
   </div>
 ))}
