@@ -1,20 +1,11 @@
-import React, { useState } from 'react';
-import { Phone, Mail, MapPin, Calendar, Clock, Award } from 'lucide-react';
+import { Phone, Mail, MapPin, Clock, Award } from 'lucide-react';
+import { FaWhatsapp } from 'react-icons/fa';
 import { Helmet } from 'react-helmet';
+import QuoteForm from './QuoteForm';
+import { CONTACT, HOURS, FLAGS, telHref, mailtoHref, whatsappHref, DEFAULT_WHATSAPP_MESSAGE } from './siteConfig';
 
+// TODO(DLEC sign-off): the "ISO Certified" card below is a certification claim.
 const ContactPage = () => {
-  const [isSubmitting, setIsSubmitting] = useState(false);
-
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-
-    // Simulate API call
-    setTimeout(() => {
-      alert('Your quote request has been submitted!');
-      setIsSubmitting(false);
-    }, 1500);
-  };
 
   return (
     <div className="pt-16">
@@ -22,7 +13,7 @@ const ContactPage = () => {
         <title>Contact DLEC Calibration Lahore | Request a Free Quote</title>
         <meta
           name="description"
-          content="Contact DLEC at our Lahore office on College Road to schedule on-site or laboratory calibration services. Phone: 0321-4182021. Fast, traceable calibration services."
+          content={`Contact DLEC at our Lahore office on College Road to schedule on-site or laboratory calibration services. Phone: ${CONTACT.phoneDisplay}. Fast, traceable calibration services.`}
         />
         <link rel="canonical" href="https://directlineeng.com/contact" />
         <meta property="og:url" content="https://directlineeng.com/contact" />
@@ -54,8 +45,16 @@ const ContactPage = () => {
                 <Phone className="text-blue-700 mt-1" size={24} aria-hidden />
                 <div>
                   <h3 className="font-semibold text-gray-900 mb-2">Phone</h3>
-                  <p className="text-gray-600 text-lg">0321-4182021</p>
-                  <p className="text-sm text-gray-500 mt-1">Monday - Saturday, 9:00 AM - 5:00 PM PST</p>
+                  <a href={telHref} className="text-blue-700 text-lg hover:underline">{CONTACT.phoneDisplay}</a>
+                  <p className="text-sm text-gray-500 mt-1">{HOURS.summary}</p>
+                  <a
+                    href={whatsappHref(DEFAULT_WHATSAPP_MESSAGE)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-3 inline-flex items-center gap-2 bg-green-600 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-green-700"
+                  >
+                    <FaWhatsapp size={16} aria-hidden /> Chat on WhatsApp
+                  </a>
                 </div>
               </div>
 
@@ -64,7 +63,7 @@ const ContactPage = () => {
                 <Mail className="text-blue-700 mt-1" size={24} aria-hidden />
                 <div>
                   <h3 className="font-semibold text-gray-900 mb-2">Email</h3>
-                  <p className="text-gray-600 text-lg">calibrations.dlec@gmail.com</p>
+                  <a href={mailtoHref} className="text-blue-700 text-lg hover:underline break-all">{CONTACT.email}</a>
                   <p className="text-sm text-gray-500 mt-1">We respond within 24 hours</p>
                 </div>
               </div>
@@ -76,7 +75,7 @@ const ContactPage = () => {
     <div>
       <h3 className="font-semibold text-gray-900 mb-2">Address</h3>
       <a
-        href="https://www.google.com/maps/place/Direct+Line+Engineering+Corporation/@31.4193528,74.2760707,17z/data=!3m1!4b1!4m6!3m5!1s0x3919017e670ac103:0xe27757c3a11aeeab!8m2!3d31.4193482!4d74.2786456!16s%2Fg%2F11c2q2kx3b?entry=ttu"
+        href={CONTACT.mapsUrl}
         target="_blank"
         rel="noopener noreferrer"
         className="text-blue-700 text-lg underline hover:text-blue-800 transition"
@@ -130,12 +129,17 @@ const ContactPage = () => {
                 Business Hours
               </h3>
               <div className="space-y-2 text-sm text-gray-600">
-                <div className="flex justify-between"><span>Monday - Friday:</span><span className="font-medium">9:00 AM - 5:00 PM PST</span></div>
-                <div className="flex justify-between"><span>Saturday:</span><span className="font-medium">9:00 AM - 5:00 PM PST</span></div>
-                <div className="flex justify-between"><span>Sunday:</span><span className="font-medium">Closed</span></div>
-                <div className="mt-3 pt-3 border-t border-gray-200">
-                  <span className="text-blue-700 font-medium">Emergency calibration services available 24/7</span>
-                </div>
+                {HOURS.rows.map((row) => (
+                  <div key={row.days} className="flex justify-between">
+                    <span>{row.days}:</span>
+                    <span className="font-medium">{row.time === 'Closed' ? 'Closed' : `${row.time} ${HOURS.timezone}`}</span>
+                  </div>
+                ))}
+                {FLAGS.emergency247 && (
+                  <div className="mt-3 pt-3 border-t border-gray-200">
+                    <span className="text-blue-700 font-medium">Emergency calibration services available 24/7</span>
+                  </div>
+                )}
               </div>
             </div>
           </div>
@@ -144,75 +148,7 @@ const ContactPage = () => {
           <div>
             <h2 className="text-3xl font-semibold text-gray-900 mb-8">Request a Quote</h2>
 
-            <form className="space-y-6" onSubmit={handleSubmit}>
-              <div className="grid md:grid-cols-2 gap-6">
-                <input name="firstName" required type="text" placeholder="Enter your first name"
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" />
-                <input name="lastName" required type="text" placeholder="Enter your last name"
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" />
-              </div>
-
-              <input name="email" required type="email" placeholder="Enter your email address"
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" />
-
-              <div className="grid md:grid-cols-2 gap-6">
-                <input name="phone" type="tel" placeholder="Enter your phone number"
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" />
-                <input name="company" required type="text" placeholder="Enter your company name"
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" />
-              </div>
-
-              <select name="service" required className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
-                <option value="">Select a service</option>
-                <option value="temperature">Temperature Calibration</option>
-                <option value="line-length">Line Length Calibration</option>
-                <option value="weighing">Weighing & Scales Calibration</option>
-                <option value="sound">Sound Level Calibration</option>
-                <option value="light">Light/Lux Meter Calibration</option>
-                <option value="flow">Flow Equipment Calibration</option>
-                <option value="electrical">Electrical Test Equipment Calibration</option>
-                <option value="force">Force Calibration</option>
-                <option value="construction">Construction Industry Calibration</option>
-                <option value="multiple">Multiple Services</option>
-                <option value="other">Other</option>
-              </select>
-
-              <select name="serviceType" required className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
-                <option value="">Select service type</option>
-                <option value="on-site">On-Site Calibration</option>
-                <option value="lab">Laboratory Calibration</option>
-                <option value="both">Both Options Available</option>
-              </select>
-
-              <select name="urgency" className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
-                <option value="standard">Standard (1–2 weeks)</option>
-                <option value="expedited">Expedited (3–5 days)</option>
-                <option value="emergency">Emergency (24–48 hours)</option>
-              </select>
-
-              <textarea name="message" required rows={5} placeholder="Please describe your calibration requirements..."
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"></textarea>
-
-              <div className="flex items-start gap-3">
-                <input type="checkbox" name="terms" required className="mt-1 w-4 h-4 text-blue-600 border-gray-300 rounded" />
-                <label htmlFor="terms" className="text-sm text-gray-600">
-                  I agree to receive communications from DLEC and understand my info will be handled according to privacy standards. *
-                </label>
-              </div>
-
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className={`w-full bg-blue-700 text-white py-4 rounded-lg font-semibold flex items-center justify-center gap-2 transition-colors duration-200 ${
-                  isSubmitting ? 'opacity-50 cursor-not-allowed' : 'hover:bg-blue-800'
-                }`}
-              >
-                <Calendar size={20} />
-                {isSubmitting ? 'Submitting...' : 'Request Quote & Schedule Service'}
-              </button>
-
-              <p className="text-sm text-gray-500 text-center">* Required fields. We'll respond to your inquiry within 24 hours.</p>
-            </form>
+            <QuoteForm />
           </div>
         </div>
       </section>
@@ -226,7 +162,7 @@ const ContactPage = () => {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-8">
           <div className="bg-white rounded-xl p-8 shadow-lg text-center">
             <Award className="text-blue-700 mx-auto mb-4" size={48} />
             <h3 className="text-xl font-semibold text-gray-900 mb-4">ISO Certified</h3>
@@ -239,8 +175,17 @@ const ContactPage = () => {
           </div>
           <div className="bg-white rounded-xl p-8 shadow-lg text-center">
             <Phone className="text-blue-700 mx-auto mb-4" size={48} />
-            <h3 className="text-xl font-semibold text-gray-900 mb-4">24/7 Support</h3>
-            <p className="text-gray-600">Emergency calibration available for critical and urgent needs.</p>
+            {FLAGS.emergency247 ? (
+              <>
+                <h3 className="text-xl font-semibold text-gray-900 mb-4">24/7 Support</h3>
+                <p className="text-gray-600">Emergency calibration available for critical and urgent needs.</p>
+              </>
+            ) : (
+              <>
+                <h3 className="text-xl font-semibold text-gray-900 mb-4">Responsive Support</h3>
+                <p className="text-gray-600">Call or WhatsApp us during business hours for urgent calibration needs.</p>
+              </>
+            )}
           </div>
         </div>
       </section>
