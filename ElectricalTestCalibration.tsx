@@ -2,6 +2,7 @@ import React from 'react';
 import { Helmet } from 'react-helmet';
 import { Link } from 'react-router-dom';
 import { Zap, CheckCircle, Award, ArrowRight, Phone, Shield } from 'lucide-react';
+import { telHref } from './siteConfig';
 
 const ElectricalTestCalibration = () => {
   const equipment = [
@@ -269,7 +270,7 @@ const ElectricalTestCalibration = () => {
               Get Quote <ArrowRight size={20} />
             </Link>
             <a 
-              href="tel:0321-4182021"
+              href={telHref}
               className="border border-black-600 text-black-600 px-8 py-4 rounded-lg font-semibold hover:bg-red-50 transition-colors duration-200 flex items-center justify-center gap-2"
             >
               <Phone size={20} /> Call Now

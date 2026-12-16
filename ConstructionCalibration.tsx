@@ -11,6 +11,7 @@ import {
   Settings,
   Wrench
 } from 'lucide-react';
+import { telHref } from './siteConfig';
 
 const GlasswareCalibration = () => {
   const equipment = [
@@ -76,7 +77,7 @@ const GlasswareCalibration = () => {
                   Get Quote <ArrowRight size={20} />
                 </Link>
                 <a
-                  href="tel:0321-4182021"
+                  href={telHref}
                   className="border border-indigo-600 text-indigo-600 px-8 py-4 rounded-lg font-semibold hover:bg-indigo-50 transition-colors duration-200 flex items-center justify-center gap-2"
                 >
                   <Phone size={20} /> Call Now

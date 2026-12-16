@@ -2,6 +2,7 @@ import React from 'react';
 import { Helmet } from 'react-helmet';
 import { Link } from 'react-router-dom';
 import { Volume2, CheckCircle, Clock, Award, ArrowRight, Phone, Shield } from 'lucide-react';
+import { telHref } from './siteConfig';
 
 const SoundLevelCalibration = () => {
   const equipment = [
@@ -71,18 +72,18 @@ const SoundLevelCalibration = () => {
                 Professional calibration for sound meters and noise meters to meet standards. Ensuring accurate noise measurements for workplace safety compliance and environmental monitoring.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
-                {/* <Link 
+                <Link 
                   to="/contact"
                   className="bg-orange-600 text-white px-8 py-4 rounded-lg font-semibold hover:bg-orange-700 transition-colors duration-200 flex items-center justify-center gap-2"
                 >
                   Get Quote <ArrowRight size={20} />
                 </Link>
                 <a 
-                  href="tel:0321-4182021"
+                  href={telHref}
                   className="border border-orange-600 text-orange-600 px-8 py-4 rounded-lg font-semibold hover:bg-orange-50 transition-colors duration-200 flex items-center justify-center gap-2"
                 >
                   <Phone size={20} /> Call Now
-                </a> */}
+                </a>
               </div>
             </div>
             <div className="relative">
@@ -316,7 +317,7 @@ const SoundLevelCalibration = () => {
                   Get Quote <ArrowRight size={20} />
                 </Link>
                 <a 
-                  href="tel:0321-4182021"
+                  href={telHref}
                   className="bg-white text-purple-700 px-8 py-4 rounded-lg font-semibold hover:bg-purple-100 transition-colors duration-200 flex items-center justify-center gap-2"
 
                 >

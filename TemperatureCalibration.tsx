@@ -2,6 +2,7 @@ import React from 'react';
 import { Helmet } from 'react-helmet';
 import { Link } from 'react-router-dom';
 import { Thermometer, CheckCircle, Clock, Award, ArrowRight, Phone } from 'lucide-react';
+import { telHref } from './siteConfig';
 
 const TemperatureCalibration = () => {
   const applications = [
@@ -69,18 +70,18 @@ const TemperatureCalibration = () => {
                 Precision temperature calibration for pharmaceutical, manufacturing, and research applications. Ensure accuracy for thermocouples, medical freezers, autoclaves, data loggers, and temperature monitoring devices.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
-                {/* <Link 
+                <Link 
                   to="/contact"
                   className="bg-gray-600 text-white px-8 py-4 rounded-lg font-semibold hover:bg-gray-700 transition-colors duration-200 flex items-center justify-center gap-2"
                 >
                   Get Quote <ArrowRight size={20} />
                 </Link>
                 <a 
-                  href="tel:0321-4182021"
+                  href={telHref}
                   className="border border-gray-600 text-gray-600 px-8 py-4 rounded-lg font-semibold hover:bg-gray-50 transition-colors duration-200 flex items-center justify-center gap-2"
                 >
                   <Phone size={20} /> Call Now
-                </a> */}
+                </a>
               </div>
             </div>
             <div className="relative">
@@ -231,7 +232,7 @@ const TemperatureCalibration = () => {
               Request Quote <ArrowRight size={20} />
             </Link>
             <a 
-              href="tel:0321-4182021"
+              href={telHref}
               className="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-white hover:text-gray-600 transition-colors duration-200 inline-flex items-center justify-center gap-2"
             >
               <Phone size={20} /> Call Now

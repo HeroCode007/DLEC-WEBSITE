@@ -3,6 +3,7 @@ import { Helmet } from 'react-helmet';
 import { Link } from 'react-router-dom';
 import { Waves, CheckCircle, Clock, Award, ArrowRight, Phone, Droplets } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { telHref } from './siteConfig';
 
 const FlowEquipmentCalibration = () => {
   const equipment = [
@@ -251,7 +252,7 @@ const FlowEquipmentCalibration = () => {
         Get Quote <ArrowRight size={20} />
       </Link>
       <a
-        href="tel:0321-4182021"
+        href={telHref}
         className="border border-blue-600 text-blue-600 px-8 py-4 rounded-lg font-semibold hover:bg-blue-100 transition-colors duration-200 flex items-center gap-2"
       >
         <Phone size={20} /> Call Now

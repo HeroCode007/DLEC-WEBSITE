@@ -3,6 +3,7 @@ import { Helmet } from 'react-helmet';
 import { Link } from 'react-router-dom';
 import { Ruler } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { telHref } from './siteConfig';
 
 const LineLengthCalibrationPage = () => {
   return (
@@ -167,7 +168,7 @@ const LineLengthCalibrationPage = () => {
       </Link>
 
       <a
-        href="tel:03214182021"
+        href={telHref}
         aria-label="Call DLEC now"
         className="relative inline-block overflow-hidden group px-8 py-3 rounded-lg font-semibold bg-blue-600 text-white transition-all duration-300 ease-in-out hover:bg-blue-700 shadow hover:shadow-lg hover:scale-105"
       >

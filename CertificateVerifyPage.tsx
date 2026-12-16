@@ -19,9 +19,10 @@ import {
 } from 'lucide-react';
 import { Certificate, getCertStatus } from './certificateData';
 import { fetchPublicCertificate } from './certificateApi';
+import { CONTACT } from './siteConfig';
 
-const WHATSAPP_NUMBER = '923214182021';
-const CONTACT_EMAIL = 'mail.dlec@gmail.com';
+const WHATSAPP_NUMBER = CONTACT.whatsappNumber;
+const CONTACT_EMAIL = CONTACT.email;
 
 const CertificateVerifyPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();

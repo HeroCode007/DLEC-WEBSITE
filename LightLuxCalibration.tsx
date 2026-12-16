@@ -2,6 +2,7 @@ import React from 'react';
 import { Helmet } from 'react-helmet';
 import { Link } from 'react-router-dom';
 import { Lightbulb, CheckCircle, Clock, Award, ArrowRight, Phone, Eye } from 'lucide-react';
+import { telHref } from './siteConfig';
 
 const LightLuxCalibration = () => {
   const equipment = [
@@ -78,18 +79,18 @@ const LightLuxCalibration = () => {
                 Professional calibration for photometric light meters and illuminance measurement devices. Ensuring precise luminance measurements for OSHA compliance, workplace safety, and quality control applications.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
-                {/* <Link 
+                <Link 
                   to="/contact"
                   className="bg-yellow-600 text-white px-8 py-4 rounded-lg font-semibold hover:bg-yellow-700 transition-colors duration-200 flex items-center justify-center gap-2"
                 >
                   Get Quote <ArrowRight size={20} />
                 </Link>
                 <a 
-                  href="tel:0321-4182021"
+                  href={telHref}
                   className="border border-yellow-600 text-yellow-600 px-8 py-4 rounded-lg font-semibold hover:bg-yellow-50 transition-colors duration-200 flex items-center justify-center gap-2"
                 >
                   <Phone size={20} /> Call Now
-                </a> */}
+                </a>
               </div>
             </div>
             <div className="relative">
@@ -249,7 +250,7 @@ const LightLuxCalibration = () => {
   </Link>
 
   <a
-    href="tel:0321-4182021"
+    href={telHref}
     className="border border-yellow-600 text-yellow-600 px-8 py-4 rounded-lg font-semibold hover:bg-yellow-50 transition-colors duration-200 flex items-center justify-center gap-2"
   >
     <Phone size={20} /> Call Now
