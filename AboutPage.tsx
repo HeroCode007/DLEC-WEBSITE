@@ -1,6 +1,8 @@
 import { CheckCircle, RefreshCw, CalendarCheck2, PhoneCall, ClipboardList, ShieldCheck } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Helmet } from 'react-helmet';
+import EminentCustomersSection from './EminentCustomersSection';
+import { FLAGS } from './siteConfig';
 
 const features = [
   {
@@ -79,9 +81,9 @@ const CustomerCentricApproach = () => {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <h2 className="text-3xl font-bold text-gray-900 mb-4">
-            DLEC: The Proactive Calibration Vendor
-          </h2>
+          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+            About DLEC: The Proactive Calibration Vendor
+          </h1>
           <p className="text-lg text-gray-600 max-w-3xl mx-auto">
             At DLEC, we go beyond calibration—offering a proactive and customer-first approach that ensures precision, trust, and operational success across industries.
           </p>
@@ -140,6 +142,9 @@ const CustomerCentricApproach = () => {
         </motion.div>
       </div>
       </motion.section>
+
+      {/* Client logo wall (TODO(DLEC Phase 0 #5): confirm permission to show logos) */}
+      {FLAGS.showClientLogos && <EminentCustomersSection showGridOnly />}
     </>
   );
 };

@@ -6,3 +6,9 @@ html, body {
   overflow-x: hidden;
   max-width: 100%;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-infinite-scroll {
+    animation: none;
+  }
+}

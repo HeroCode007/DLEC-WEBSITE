@@ -3,6 +3,8 @@ import { Helmet } from 'react-helmet';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
 import { Link } from 'react-router-dom';
+import EminentCustomersSection from './EminentCustomersSection';
+import { FLAGS } from './siteConfig';
 import {
   ChevronRight,
   ArrowRight,
@@ -10,6 +12,7 @@ import {
   Gauge
 } from 'lucide-react';
 
+// TODO(DLEC sign-off): this page claims "ISO 9001:2015 certified" (meta + hero).
 const HomePage = () => {
   useEffect(() => {
     AOS.init({
@@ -181,6 +184,9 @@ path: "/services/construction-calibration"
           </div>
         </div>
       </section>
+
+      {/* Client logo wall (TODO(DLEC Phase 0 #5): confirm permission to show logos) */}
+      {FLAGS.showClientLogos && <EminentCustomersSection />}
 
       {/* What Sets DLEC Apart Section */}
 <section className="py-20 bg-white">
