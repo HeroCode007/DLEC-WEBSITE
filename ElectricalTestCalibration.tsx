@@ -4,6 +4,9 @@ import { Link } from 'react-router-dom';
 import { Zap, CheckCircle, Award, ArrowRight, Phone, Shield } from 'lucide-react';
 import { telHref } from './siteConfig';
 
+// TODO(DLEC sign-off): this file makes certification claims (ISO / accredited / NIST / ASTM).
+// Check each against DLEC's real certificates. Full list: docs/PHASE1_NOTES.md
+
 const ElectricalTestCalibration = () => {
   const equipment = [
     "Digital multimeters",

@@ -1,6 +1,9 @@
 import React, { useState } from 'react';
 import { Award, Building2, Search, CheckCircle2, ShieldCheck, Factory, Image, Eye, X } from 'lucide-react';
 
+// TODO(DLEC sign-off): this file makes certification claims (ISO / accredited / NIST / ASTM).
+// Check each against DLEC's real certificates. Full list: docs/PHASE1_NOTES.md
+
 export interface ClientPartner {
   name: string;
   category: 'Food & Beverage' | 'Pharmaceuticals & Health' | 'Heavy Industry & Steel' | 'Automotive & Energy' | 'Logistics & Infrastructure' | 'Textiles & Packaging';

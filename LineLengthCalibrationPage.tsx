@@ -5,6 +5,9 @@ import { Ruler } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { telHref } from './siteConfig';
 
+// TODO(DLEC sign-off): this file makes certification claims (ISO / accredited / NIST / ASTM).
+// Check each against DLEC's real certificates. Full list: docs/PHASE1_NOTES.md
+
 const LineLengthCalibrationPage = () => {
   return (
     <div className="pt-16">

@@ -4,6 +4,9 @@ import { Link } from 'react-router-dom';
 import { Thermometer, CheckCircle, Clock, Award, ArrowRight, Phone } from 'lucide-react';
 import { telHref } from './siteConfig';
 
+// TODO(DLEC sign-off): this file makes certification claims (ISO / accredited / NIST / ASTM).
+// Check each against DLEC's real certificates. Full list: docs/PHASE1_NOTES.md
+
 const TemperatureCalibration = () => {
   const applications = [
     "Medical freezers and refrigeration units",
