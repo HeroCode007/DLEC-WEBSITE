@@ -47,7 +47,7 @@ const serviceName = (id: string) => {
   return SERVICES.find((s) => s.id === id)?.name || id;
 };
 
-export const buildWhatsappMessage = (d: Partial<QuoteData>) => {
+const buildWhatsappMessage = (d: Partial<QuoteData>) => {
   const lines = [
     'Hello DLEC, I would like a calibration quote.',
     d.firstName || d.lastName ? `Name: ${[d.firstName, d.lastName].filter(Boolean).join(' ')}` : '',
