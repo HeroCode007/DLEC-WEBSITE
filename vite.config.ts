@@ -1,9 +1,44 @@
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
+import { COMPANY, CONTACT, SITE_URL, OG_IMAGE } from './siteConfig';
+
+// Builds the LocalBusiness JSON-LD from siteConfig.ts so the phone, email and
+// address in index.html always match the Footer and Contact page.
+// TODO(DLEC sign-off): the description below repeats the "ISO 9001:2015 certified" claim.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: COMPANY.legalName,
+  alternateName: 'DLEC Calibration Services',
+  description:
+    'ISO 9001:2015 certified calibration company in Lahore, Pakistan, providing traceable on-site and laboratory calibration for temperature, pressure, weighing scales, sound level, light/lux, flow, electrical test equipment, and force measurement instruments.',
+  url: `${SITE_URL}/`,
+  telephone: CONTACT.phoneE164,
+  email: CONTACT.email,
+  image: OG_IMAGE,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: CONTACT.address.street,
+    addressLocality: CONTACT.address.city,
+    addressCountry: CONTACT.address.countryCode,
+  },
+  areaServed: { '@type': 'City', name: 'Lahore' },
+  sameAs: [CONTACT.facebookUrl],
+};
+
+const siteHtml = (): Plugin => ({
+  name: 'dlec-site-html',
+  transformIndexHtml(html) {
+    return html
+      .replace('%JSON_LD%', JSON.stringify(jsonLd, null, 2).replace(/</g, '\\u003c'))
+      .split('%OG_IMAGE%')
+      .join(OG_IMAGE);
+  },
+});
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), siteHtml()],
   optimizeDeps: {
     exclude: ['lucide-react'],
   },
