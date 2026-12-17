@@ -1,10 +1,9 @@
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
-import { COMPANY, CONTACT, SITE_URL, OG_IMAGE } from './siteConfig';
+import { COMPANY, CONTACT, HOURS, SITE_URL, OG_IMAGE } from './siteConfig';
 
 // Builds the LocalBusiness JSON-LD from siteConfig.ts so the phone, email and
 // address in index.html always match the Footer and Contact page.
-// TODO(DLEC sign-off): the description below repeats the "ISO 9001:2015 certified" claim.
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'LocalBusiness',
@@ -22,6 +21,12 @@ const jsonLd = {
     addressLocality: CONTACT.address.city,
     addressCountry: CONTACT.address.countryCode,
   },
+  openingHoursSpecification: HOURS.schema.map((h) => ({
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: h.days,
+    opens: h.opens,
+    closes: h.closes,
+  })),
   areaServed: { '@type': 'City', name: 'Lahore' },
   sameAs: [CONTACT.facebookUrl],
 };

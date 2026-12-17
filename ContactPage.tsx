@@ -2,9 +2,8 @@ import { Phone, Mail, MapPin, Clock, Award } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
 import { Helmet } from 'react-helmet';
 import QuoteForm from './QuoteForm';
-import { CONTACT, HOURS, FLAGS, telHref, mailtoHref, whatsappHref, DEFAULT_WHATSAPP_MESSAGE } from './siteConfig';
+import { CONTACT, HOURS, FLAGS, CERTIFICATIONS, telHref, tel2Href, mailtoHref, whatsappHref, DEFAULT_WHATSAPP_MESSAGE } from './siteConfig';
 
-// TODO(DLEC sign-off): the "ISO Certified" card below is a certification claim.
 const ContactPage = () => {
 
   return (
@@ -45,7 +44,8 @@ const ContactPage = () => {
                 <Phone className="text-blue-700 mt-1" size={24} aria-hidden />
                 <div>
                   <h3 className="font-semibold text-gray-900 mb-2">Phone</h3>
-                  <a href={telHref} className="text-blue-700 text-lg hover:underline">{CONTACT.phoneDisplay}</a>
+                  <a href={telHref} className="block text-blue-700 text-lg hover:underline">{CONTACT.phoneDisplay}</a>
+                  <a href={tel2Href} className="block text-blue-700 text-lg hover:underline">{CONTACT.phone2Display}</a>
                   <p className="text-sm text-gray-500 mt-1">{HOURS.summary}</p>
                   <a
                     href={whatsappHref(DEFAULT_WHATSAPP_MESSAGE)}
@@ -165,8 +165,8 @@ const ContactPage = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-8">
           <div className="bg-white rounded-xl p-8 shadow-lg text-center">
             <Award className="text-blue-700 mx-auto mb-4" size={48} />
-            <h3 className="text-xl font-semibold text-gray-900 mb-4">ISO Certified</h3>
-            <p className="text-gray-600">Consistent, reliable calibration services that meet international standards.</p>
+            <h3 className="text-xl font-semibold text-gray-900 mb-4">{CERTIFICATIONS.held} Certified</h3>
+            <p className="text-gray-600">Measurements traceable to {CERTIFICATIONS.traceability}. {CERTIFICATIONS.inProgress} in progress.</p>
           </div>
           <div className="bg-white rounded-xl p-8 shadow-lg text-center">
             <Clock className="text-blue-700 mx-auto mb-4" size={48} />

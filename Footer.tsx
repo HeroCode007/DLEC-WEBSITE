@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { FaFacebookF, FaWhatsapp, FaEnvelope, FaPhoneAlt } from 'react-icons/fa';
-import { COMPANY, CONTACT, HOURS, telHref, mailtoHref, whatsappHref } from './siteConfig';
+import { COMPANY, CONTACT, HOURS, CERTIFICATIONS, telHref, tel2Href, mailtoHref, whatsappHref } from './siteConfig';
 
 const Footer = () => {
   return (
@@ -40,13 +40,13 @@ const Footer = () => {
             </div>
 
             {/* Certifications */}
-            {/* TODO(DLEC sign-off): confirm ISO 9001:2015 and "ASTM Member" against real certificates. */}
+            {/* Confirmed by DLEC 17 Dec 2026. "ASTM Member" was removed: not confirmed. */}
             <div>
               <h4 className="font-semibold mb-2 text-base">Certifications</h4>
               <div className="space-y-1 text-sm text-gray-400">
-                <div>ISO 9001:2015 Certified</div>
-                <div>ASTM Member</div>
-                <div>Traceable Standards</div>
+                <div>{CERTIFICATIONS.held} Certified</div>
+                <div>{CERTIFICATIONS.inProgress} (in progress)</div>
+                <div>Traceable to {CERTIFICATIONS.traceability}</div>
               </div>
             </div>
 
@@ -57,6 +57,7 @@ const Footer = () => {
                 {COMPANY.tagline}
               </p>
               <a href={telHref} className="block text-gray-300 hover:text-white mb-1">{CONTACT.phoneDisplay}</a>
+              <a href={tel2Href} className="block text-gray-300 hover:text-white mb-1">{CONTACT.phone2Display}</a>
               <a href={mailtoHref} className="block text-gray-300 hover:text-white mb-1 break-all">{CONTACT.email}</a>
               <p className="text-gray-400 mb-3 text-xs">{HOURS.summary}</p>
               <div className="flex gap-3 justify-center sm:justify-start">

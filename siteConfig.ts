@@ -2,8 +2,9 @@
 // Used by the Header, Footer, Contact page, service pages, quote form, 404 page
 // and (through vite.config.ts) the JSON-LD and link-preview tags in index.html.
 //
-// Values marked TODO(DLEC Phase 0) are waiting on DLEC management to confirm.
-// Do NOT add new phone numbers, emails, hours or claims here without that sign-off.
+// Contact details, hours, logo permission and certifications were confirmed by
+// DLEC on 17 Dec 2026. Values still marked TODO are waiting on DLEC.
+// Do NOT add new phone numbers, emails, hours or claims here without DLEC's sign-off.
 
 export const SITE_URL = 'https://directlineeng.com';
 
@@ -15,15 +16,17 @@ export const COMPANY = {
 };
 
 export const CONTACT = {
-  // TODO(DLEC Phase 0 #2): confirm this is the one official phone/WhatsApp number.
-  // It was already used everywhere on the 2.0 site (in three different formats).
+  // Confirmed by DLEC (17 Dec 2026). The first number is the primary one and
+  // the WhatsApp number; it is the one used for "Call Now" buttons and JSON-LD.
   phoneDisplay: '0321-4182021',
   phoneE164: '+923214182021',
   whatsappNumber: '923214182021', // digits only, for wa.me links
 
-  // TODO(DLEC Phase 0 #2): pick ONE official email.
-  // The 2.0 site showed mail.dlec@gmail.com (footer, JSON-LD, certificate page)
-  // and calibrations.dlec@gmail.com (Contact page). Kept the one used in more places.
+  // Second number, shown on the Contact page and in the footer.
+  phone2Display: '0300-4961239',
+  phone2E164: '+923004961239',
+
+  // Confirmed by DLEC (17 Dec 2026) as the one official email.
   email: 'mail.dlec@gmail.com',
 
   address: {
@@ -37,8 +40,8 @@ export const CONTACT = {
   facebookUrl: 'https://www.facebook.com/calibrations/',
 };
 
-// TODO(DLEC Phase 0 #3): confirm real working hours. These are the hours the 2.0
-// Contact page already showed (it said "PST"; Pakistan time is PKT, UTC+5).
+// Confirmed by DLEC (17 Dec 2026): Monday to Saturday 9 to 5, Sunday off.
+// Pakistan time is PKT (UTC+5).
 export const HOURS = {
   timezone: 'PKT',
   rows: [
@@ -46,6 +49,8 @@ export const HOURS = {
     { days: 'Sunday', time: 'Closed' },
   ],
   summary: 'Monday - Saturday, 9:00 AM - 5:00 PM PKT',
+  // schema.org format, used in the JSON-LD
+  schema: [{ days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '09:00', closes: '17:00' }],
 };
 
 export const FLAGS = {
@@ -53,13 +58,28 @@ export const FLAGS = {
   // available 24/7". Set to true ONLY if DLEC confirms this is really offered.
   emergency247: false,
 
-  // TODO(DLEC Phase 0 #5): the client logo wall shows 34 customer logos.
-  // Confirm DLEC has permission to show them before this goes live.
+  // DLEC confirmed permission to show client logos (17 Dec 2026).
   showClientLogos: true,
 };
 
+// Certifications and traceability, as confirmed by DLEC (17 Dec 2026).
+// Do not describe DLEC as "accredited" anywhere until ISO/IEC 17025 is granted.
+export const CERTIFICATIONS = {
+  held: 'ISO 9001:2015',
+  inProgress: 'ISO/IEC 17025',
+  // TODO(DLEC): DLEC listed "PCSIR, ASTM, NPL". PCSIR and NPL are measurement
+  // institutes; ASTM publishes test standards, so it is used only where the site
+  // describes standards followed. Confirm this wording.
+  traceability: 'PCSIR and NPL',
+};
+
+// Quote form: DLEC's Formspree form (sends to mail.dlec@gmail.com).
+// The form ID is public by design. VITE_QUOTE_FORM_ENDPOINT overrides it if set.
+export const QUOTE_FORM_ENDPOINT = 'https://formspree.io/f/xjkopwjn';
+
 // Link helpers
 export const telHref = `tel:${CONTACT.phoneE164}`;
+export const tel2Href = `tel:${CONTACT.phone2E164}`;
 export const mailtoHref = `mailto:${CONTACT.email}`;
 export const whatsappHref = (message?: string) =>
   `https://wa.me/${CONTACT.whatsappNumber}${message ? `?text=${encodeURIComponent(message)}` : ''}`;
