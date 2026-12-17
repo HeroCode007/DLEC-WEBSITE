@@ -1,3 +1,8 @@
+/* Brand fonts, self-hosted (the CSP only allows fonts from our own domain).
+   Only the character sets a page uses are downloaded. */
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/space-grotesk';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -7,8 +12,130 @@ html, body {
   max-width: 100%;
 }
 
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply font-sans text-gray-700 bg-white;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display text-gray-900 tracking-tight;
+  }
+  ::selection {
+    @apply bg-brand-200 text-brand-950;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-accent-500 ring-offset-2;
+  }
+}
+
+@layer components {
+  /* Page width used by every section */
+  .container-site {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  .section {
+    @apply py-20 md:py-28;
+  }
+
+  /* Type scale */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-accent-600;
+  }
+  .h-display {
+    @apply font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.05] tracking-tight;
+  }
+  .h-section {
+    @apply font-display text-3xl md:text-4xl lg:text-[2.75rem] font-bold leading-tight tracking-tight;
+  }
+  .lead {
+    @apply text-lg md:text-xl text-gray-600 leading-relaxed;
+  }
+
+  /* Buttons */
+  .btn {
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-xl px-6 py-3.5 font-semibold
+      transition-all duration-300 ease-out focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-60;
+  }
+  .btn-accent {
+    @apply btn bg-accent-600 text-white shadow-[0_10px_30px_-10px_rgb(209_43_43/0.7)] hover:bg-accent-700 hover:-translate-y-0.5 hover:shadow-[0_16px_36px_-12px_rgb(209_43_43/0.8)];
+  }
+  .btn-primary {
+    @apply btn bg-brand-700 text-white shadow-[0_10px_30px_-12px_rgb(45_59_134/0.7)] hover:bg-brand-800 hover:-translate-y-0.5;
+  }
+  .btn-outline {
+    @apply btn border-2 border-brand-700 text-brand-700 bg-white/60 backdrop-blur hover:bg-brand-700 hover:text-white hover:-translate-y-0.5;
+  }
+  .btn-whatsapp {
+    @apply btn bg-whatsapp text-white hover:brightness-110 hover:-translate-y-0.5 shadow-[0_10px_30px_-12px_rgb(18_140_75/0.7)];
+  }
+  .btn-light {
+    @apply btn bg-white text-brand-800 hover:bg-brand-50 hover:-translate-y-0.5;
+  }
+  .btn-ghost-light {
+    @apply btn border border-white/30 text-white hover:bg-white/10 hover:-translate-y-0.5;
+  }
+  /* A light sweep across a button on hover */
+  .btn-shine::after {
+    content: '';
+    @apply pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-white/25;
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  .btn-shine:hover::after {
+    @apply animate-shine;
+  }
+
+  .card {
+    @apply rounded-2xl bg-white border border-gray-200/80 shadow-card;
+  }
+
+  /* Graph-paper background, a nod to measurement */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgb(45 59 134 / 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(45 59 134 / 0.07) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .bg-grid-light {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.06) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .mask-fade {
+    -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  }
+  .mask-edges {
+    -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  }
+
+  /* Card that lights up under the pointer (see components/SpotlightCard.tsx) */
+  .spotlight {
+    background-image: radial-gradient(
+      420px circle at var(--x, 50%) var(--y, 50%),
+      rgb(70 92 184 / 0.10),
+      transparent 45%
+    );
+  }
+}
+
+/* Visitors who ask for less motion get none: CSS animations stop here, and
+   Framer Motion follows the same setting (MotionConfig in App.tsx). */
 @media (prefers-reduced-motion: reduce) {
-  .animate-infinite-scroll {
-    animation: none;
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-infinite-scroll,
+  .animate-marquee,
+  .animate-marquee-reverse {
+    animation: none !important;
   }
 }

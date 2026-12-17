@@ -68,6 +68,16 @@ export const FLAGS = {
 
   // DLEC confirmed permission to show client logos (17 Dec 2026).
   showClientLogos: true,
+
+  // Phase 3 homepage sections that wait on DLEC material. Each one stays
+  // hidden until the material below is filled in AND its flag is set to true,
+  // so the live site never shows an empty or made-up block.
+  // TODO(DLEC): real client quotes, with the client's permission (TESTIMONIALS).
+  showTestimonials: false,
+  // TODO(DLEC): a public page where a customer can check a certificate
+  // (VERIFY_CERTIFICATE_URL). The full StackCP build has /certificate; the
+  // Vercel build does not, so this stays off until there is one public page.
+  showCertificateVerify: false,
 };
 
 // Certifications and traceability, as confirmed by DLEC (17 Dec 2026).
@@ -112,3 +122,51 @@ export const OG_IMAGE = `${SITE_URL}/og-image.png`;
 // Used by the JSON-LD (vite.config.ts and Seo.tsx).
 export const BUSINESS_ID = `${SITE_URL}/#business`;
 export const LOGO_URL = `${SITE_URL}/images/dlec-logo.png`;
+
+// ---------------------------------------------------------------------------
+// Phase 3 content that waits on DLEC (see docs/PHASE3_NOTES.md)
+// ---------------------------------------------------------------------------
+
+// Homepage proof numbers. Only numbers DLEC has given are shown.
+// `value: null` hides that number everywhere.
+export interface Stat {
+  value: number | null;
+  suffix?: string;
+  label: string;
+}
+export const STATS: Record<'clients' | 'years' | 'services' | 'instruments', Stat> = {
+  // Confirmed by DLEC (17 Dec 2026): more than 100 clients.
+  clients: { value: 100, suffix: '+', label: 'Clients served' },
+  // TODO(DLEC): founding year. "20+" comes from the 2.0 site's own wording
+  // ("for over two decades"). Replace with the exact number when DLEC gives it.
+  years: { value: 20, suffix: '+', label: 'Years of calibration' },
+  // Counted from services.ts.
+  services: { value: 10, label: 'Calibration disciplines' },
+  // TODO(DLEC): instruments calibrated per year. Hidden until given.
+  instruments: { value: null, suffix: '+', label: 'Instruments calibrated a year' },
+};
+
+// TODO(DLEC): real testimonials, each with the client's permission. Shown
+// only when FLAGS.showTestimonials is true and this list is not empty.
+export interface Testimonial {
+  quote: string;
+  name: string;
+  role: string;
+  company: string;
+}
+export const TESTIMONIALS: Testimonial[] = [];
+
+// TODO(DLEC): scans of the ISO 9001:2015 certificate (and later ISO/IEC 17025),
+// as images in public/images/certificates/. Each one shows next to its badge.
+export const CERTIFICATE_IMAGES: { src: string; alt: string; width: number; height: number }[] = [];
+
+// TODO(DLEC): address of the public certificate check page.
+export const VERIFY_CERTIFICATE_URL = '';
+
+// TODO(DLEC Phase 0 #6): a real photo of the DLEC lab or a technician at work.
+// Until then the homepage uses the photo the 2.0 site used.
+export const HOME_HERO_IMAGE = {
+  src: 'https://i.postimg.cc/Ls2KBnMN/main.jpg',
+  alt: 'Engineer calibrating equipment in a professional lab',
+  isPlaceholder: true,
+};
