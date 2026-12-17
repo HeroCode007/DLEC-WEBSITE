@@ -1,11 +1,12 @@
-import React from 'react';
-import { HERO_IMG } from './imageAttrs';
 import Seo from './Seo';
 import { PAGES } from './pages';
-import { Link } from 'react-router-dom';
-import { Waves, CheckCircle, Clock, Award, ArrowRight, Phone, Droplets } from 'lucide-react';
+import { Waves, CheckCircle, Award, Droplets } from 'lucide-react';
 import { motion } from 'framer-motion';
-import { telHref } from './siteConfig';
+
+import PageHero from './components/PageHero';
+import Reveal from './Reveal';
+import CTABanner from './components/CTABanner';
+import { serviceById } from './services';
 
 // Certification wording checked against DLEC's answers (17 Dec 2026): ISO 9001:2015 held,
 // ISO/IEC 17025 in progress, never "accredited". See docs/PHASE1_NOTES.md
@@ -63,57 +64,20 @@ const FlowEquipmentCalibration = () => {
   ];
 
   return (
-    <div className="pt-16">
+    <div className="pt-[4.5rem]">
       <Seo page={PAGES.flow} />
-      {/* Hero Section */}
-      <motion.section
-        className="bg-gradient-to-br from-blue-50 to-white py-20"
-        initial={{ opacity: 0, y: 50 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <motion.div
-              initial={{ opacity: 0, x: -40 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6 }}
-              viewport={{ once: true }}
-            >
-              <div className="flex items-center gap-3 mb-6">
-                <Waves className="text-blue-600" size={48} />
-                <span className="text-6xl">🌊</span>
-              </div>
-              <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-                Flow Equipment <span className="text-blue-600">Calibration Services</span>
-              </h1>
-              <p className="text-xl text-gray-600 mb-8 leading-relaxed">
-                Professional calibration for flow meters and sensors measuring water and fluid flow. Available on-site or in our state-of-the-art laboratory facility for maximum precision and convenience.
-              </p>
-
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, x: 40 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6 }}
-              viewport={{ once: true }}
-              className="relative"
-            >
-              <img
-                {...HERO_IMG}
-                src="https://i.postimg.cc/fTrxqRFm/flowmeter-calibration-service.jpg"
-                alt="Flow meter calibration equipment"
-                className="w-full h-96 object-cover rounded-lg shadow-2xl"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-blue-900/20 to-transparent rounded-lg"></div>
-            </motion.div>
-          </div>
-        </div>
-      </motion.section>
+      {/* Hero */}
+      <PageHero
+        icon={serviceById('flow')!.icon}
+        title="Flow Equipment"
+        highlight="Calibration Services"
+        description="Professional calibration for flow meters and sensors measuring water and fluid flow. Available on-site or in our state-of-the-art laboratory facility for maximum precision and convenience."
+        image={{ src: "https://i.postimg.cc/fTrxqRFm/flowmeter-calibration-service.jpg", alt: "Flow meter calibration equipment" }}
+        serviceId="flow"
+      />
 
       {/* Equipment Types */}
-      <section className="py-20 bg-white">
+      <Reveal as="section" className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-3xl font-bold text-gray-900 mb-4">Flow Equipment We Calibrate</h2>
@@ -126,23 +90,23 @@ const FlowEquipmentCalibration = () => {
             {equipment.map((item, index) => (
               <motion.div
                 key={index}
-                className="bg-blue-50 rounded-xl p-6 text-center"
+                className="bg-brand-50 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lift text-center"
                 whileHover={{ scale: 1.05 }}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.3, delay: index * 0.1 }}
                 viewport={{ once: true }}
               >
-                <Droplets className="text-blue-600 mx-auto mb-3" size={32} />
+                <Droplets className="text-brand-700 mx-auto mb-3" size={32} />
                 <h3 className="font-semibold text-gray-900">{item}</h3>
               </motion.div>
             ))}
           </div>
         </div>
-      </section>
+      </Reveal>
 
       {/* Service Options */}
-      <section className="py-20 bg-gray-50">
+      <Reveal as="section" className="py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-3xl font-bold text-gray-900 mb-4">Service Options</h2>
@@ -155,7 +119,7 @@ const FlowEquipmentCalibration = () => {
             {serviceTypes.map((service, index) => (
               <motion.div
                 key={index}
-                className="bg-white rounded-xl p-8 shadow-lg"
+                className="bg-white rounded-2xl p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-lift shadow-card"
                 initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: index * 0.1 }}
@@ -168,7 +132,7 @@ const FlowEquipmentCalibration = () => {
                 <div className="space-y-3">
                   {service.benefits.map((benefit, benefitIndex) => (
                     <div key={benefitIndex} className="flex items-center gap-3">
-                      <CheckCircle className="text-blue-600 flex-shrink-0" size={20} />
+                      <CheckCircle className="text-brand-700 flex-shrink-0" size={20} />
                       <span className="text-gray-700">{benefit}</span>
                     </div>
                   ))}
@@ -177,10 +141,10 @@ const FlowEquipmentCalibration = () => {
             ))}
           </div>
         </div>
-      </section>
+      </Reveal>
 
       {/* Calibration Specs Panel with Animation */}
-      <section className="py-20 bg-white">
+      <Reveal as="section" className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             {/* Text Left */}
@@ -192,7 +156,7 @@ const FlowEquipmentCalibration = () => {
 
               <div className="space-y-6">
                 <div className="flex items-start gap-4">
-                  <Waves className="text-blue-600 mt-1" size={24} />
+                  <Waves className="text-brand-700 mt-1" size={24} />
                   <div>
                     <h3 className="font-semibold text-gray-900 mb-2">Wide Flow Range</h3>
                     <p className="text-gray-600">Calibration capabilities from micro-flows to high-volume industrial applications.</p>
@@ -200,7 +164,7 @@ const FlowEquipmentCalibration = () => {
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <Award className="text-blue-600 mt-1" size={24} />
+                  <Award className="text-brand-700 mt-1" size={24} />
                   <div>
                     <h3 className="font-semibold text-gray-900 mb-2">National Standard Traceable</h3>
                     <p className="text-gray-600">All calibrations traceable to national flow standards for maximum accuracy.</p>
@@ -208,7 +172,7 @@ const FlowEquipmentCalibration = () => {
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <CheckCircle className="text-blue-600 mt-1" size={24} />
+                  <CheckCircle className="text-brand-700 mt-1" size={24} />
                   <div>
                     <h3 className="font-semibold text-gray-900 mb-2">Multiple Fluids</h3>
                     <p className="text-gray-600">Calibration for water, oils, chemicals, and gas flow applications.</p>
@@ -218,7 +182,7 @@ const FlowEquipmentCalibration = () => {
             </div>
 
             {/* Animated Right Panel */}
-<div className="bg-blue-50 rounded-xl p-3">
+<div className="bg-brand-50 rounded-2xl p-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-lift">
   <div className="space-y-2">
     <div className="pt-6">
       <h4 className="text-xl font-semibold text-gray-800 mb-4">Service Highlights</h4>
@@ -235,29 +199,14 @@ const FlowEquipmentCalibration = () => {
 
           </div>
         </div>
-      </section>
-              <section className="bg-blue-50 py-16">
-  <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-    <h2 className="text-3xl font-bold text-gray-900 mb-6">Ready to Calibrate?</h2>
-    <p className="text-xl text-gray-600 mb-8">
-      Contact us today to schedule your flow equipment calibration and ensure precise, reliable measurements.
-    </p>
-    <div className="flex flex-col sm:flex-row justify-center items-center gap-4">
-      <Link
-        to="/contact"
-        className="bg-blue-600 text-white px-8 py-4 rounded-lg font-semibold hover:bg-blue-700 transition-colors duration-200 flex items-center gap-2"
-      >
-        Get Quote <ArrowRight size={20} />
-      </Link>
-      <a
-        href={telHref}
-        className="border border-blue-600 text-blue-600 px-8 py-4 rounded-lg font-semibold hover:bg-blue-100 transition-colors duration-200 flex items-center gap-2"
-      >
-        <Phone size={20} /> Call Now
-      </a>
-    </div>
-  </div>
-</section>
+      </Reveal>
+
+      <CTABanner
+        title="Ready to Calibrate?"
+        text="Contact us today to schedule your flow equipment calibration and ensure precise, reliable measurements."
+        serviceId="flow"
+      />
+
 
     </div>
   );

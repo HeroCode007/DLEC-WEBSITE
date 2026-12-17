@@ -1,145 +1,135 @@
-import { CheckCircle, RefreshCw, CalendarCheck2, PhoneCall, ClipboardList, ShieldCheck } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { CheckCircle, RefreshCw, CalendarCheck2, PhoneCall, ClipboardList, ShieldCheck, Building2, BadgeCheck, Hourglass, Link2 } from 'lucide-react';
 import Seo from './Seo';
 import { PAGES } from './pages';
 import EminentCustomersSection from './EminentCustomersSection';
-import { FLAGS } from './siteConfig';
+import PageHero from './components/PageHero';
+import SectionHeading from './components/SectionHeading';
+import SpotlightCard from './components/SpotlightCard';
+import CertBadge from './components/CertBadge';
+import CTABanner from './components/CTABanner';
+import { RevealGroup, RevealItem } from './Reveal';
+import { CERTIFICATIONS, FLAGS } from './siteConfig';
+
+// Phase 3: About page on the shared design. Copy is the 2.0 copy; the
+// certification block uses only the wording DLEC confirmed (17 Dec 2026).
 
 const features = [
   {
-    icon: <ClipboardList className="text-indigo-600 w-6 h-6" />,
+    icon: ClipboardList,
     title: 'Tailored Solutions',
-    description: 'Customized calibration programs based on your specific equipment, compliance needs, and workflows.'
+    description: 'Customized calibration programs based on your specific equipment, compliance needs, and workflows.',
   },
   {
-    icon: <ShieldCheck className="text-green-600 w-6 h-6" />,
+    icon: ShieldCheck,
     title: 'Clear Communication',
-    description: 'Detailed reports, transparent discussions, and actionable recommendations at every stage.'
+    description: 'Detailed reports, transparent discussions, and actionable recommendations at every stage.',
   },
   {
-    icon: <CalendarCheck2 className="text-blue-600 w-6 h-6" />,
+    icon: CalendarCheck2,
     title: 'Flexible Service Delivery',
-    description: 'Choose between on-site or in-lab services—whatever suits your schedule and operations best.'
+    description: 'Choose between on-site or in-lab services, whatever suits your schedule and operations best.',
   },
   {
-    icon: <RefreshCw className="text-yellow-600 w-6 h-6" />,
+    icon: RefreshCw,
     title: 'Proactive Partnership',
-    description: 'Routine calibration scheduling to prevent drift and reduce unexpected downtime.'
+    description: 'Routine calibration scheduling to prevent drift and reduce unexpected downtime.',
   },
   {
-    icon: <PhoneCall className="text-pink-600 w-6 h-6" />,
+    icon: PhoneCall,
     title: 'Support Beyond Calibration',
-    description: 'Technical guidance and regular follow-ups to keep your systems compliant and competitive.'
+    description: 'Technical guidance and regular follow-ups to keep your systems compliant and competitive.',
   },
 ];
 
 const outcomes = [
-  "Improved Equipment Performance",
-  "Enhanced Regulatory Compliance",
-  "Reduced Operational Risks",
-  "Greater Peace of Mind"
+  'Improved Equipment Performance',
+  'Enhanced Regulatory Compliance',
+  'Reduced Operational Risks',
+  'Greater Peace of Mind',
 ];
 
-// Motion Variants
-const containerVariants = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.1
-    }
-  }
-};
+const AboutPage = () => (
+  <div className="pt-[4.5rem]">
+    <Seo page={PAGES.about} />
+    <PageHero
+      icon={Building2}
+      eyebrow="About DLEC"
+      title="The Proactive"
+      highlight="Calibration Vendor"
+      description="At DLEC, we go beyond calibration, offering a proactive and customer-first approach that ensures precision, trust, and operational success across industries."
+    />
 
-const cardVariants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0 }
-};
-
-const CustomerCentricApproach = () => {
-  return (
-    <>
-      <Seo page={PAGES.about} />
-      <motion.section 
-        className="pt-32 pb-20 bg-gray-50"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.4 }}
-      >
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-            About DLEC: The Proactive Calibration Vendor
-          </h1>
-          <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-            At DLEC, we go beyond calibration—offering a proactive and customer-first approach that ensures precision, trust, and operational success across industries.
-          </p>
-        </motion.div>
-
-        {/* Feature Cards */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3"
-        >
-          {features.map((feature, index) => (
-            <motion.div
-              key={index}
-              variants={cardVariants}
-              className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl hover:-translate-y-1 transition duration-300"
-            >
-              <div className="flex items-center space-x-4 mb-4">
-                {feature.icon}
-                <h4 className="text-lg font-semibold text-gray-900">{feature.title}</h4>
-              </div>
-              <p className="text-gray-600 text-sm">{feature.description}</p>
-            </motion.div>
-          ))}
-        </motion.div>
-
-        {/* Outcomes */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
-          viewport={{ once: true }}
-          className="mt-20 text-center"
-        >
-          <h3 className="text-2xl font-semibold text-gray-800 mb-4">What This Means for You</h3>
-          <motion.ul
-            initial="hidden"
-            whileInView="visible"
-            variants={containerVariants}
-            viewport={{ once: true }}
-            className="text-gray-700 space-y-3 text-base"
-          >
-            {outcomes.map((item, i) => (
-              <motion.li
-                key={i}
-                variants={cardVariants}
-                className="flex items-center justify-center gap-2"
-              >
-                <CheckCircle className="w-5 h-5 text-green-500" />
-                <span>{item}</span>
-              </motion.li>
-            ))}
-          </motion.ul>
-        </motion.div>
+    {/* How we work */}
+    <section className="section bg-white">
+      <div className="container-site">
+        <SectionHeading
+          eyebrow="How we work"
+          title="A customer-first calibration partner"
+          intro="Five things you can count on when DLEC looks after your instruments."
+        />
+        <RevealGroup className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {features.map((f) => {
+            const Icon = f.icon;
+            return (
+              <RevealItem key={f.title} className="h-full">
+                <SpotlightCard className="card group h-full p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-lift">
+                  <span className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-brand-50 text-brand-700 transition-all duration-300 group-hover:-rotate-6 group-hover:bg-brand-700 group-hover:text-white">
+                    <Icon size={22} aria-hidden="true" />
+                  </span>
+                  <h3 className="mb-2 text-lg font-semibold text-gray-900">{f.title}</h3>
+                  <p className="text-gray-600">{f.description}</p>
+                </SpotlightCard>
+              </RevealItem>
+            );
+          })}
+        </RevealGroup>
       </div>
-      </motion.section>
+    </section>
 
-      {/* Client logo wall (DLEC confirmed permission to show logos, 17 Dec 2026) */}
-      {FLAGS.showClientLogos && <EminentCustomersSection showGridOnly />}
-    </>
-  );
-};
+    {/* Outcomes */}
+    <section className="section bg-gray-50">
+      <div className="container-site">
+        <SectionHeading eyebrow="The result" title="What this means for you" />
+        <RevealGroup as="ul" className="mx-auto grid max-w-4xl gap-4 sm:grid-cols-2">
+          {outcomes.map((item) => (
+            <RevealItem as="li" key={item} variant="left" className="flex items-center gap-3 rounded-2xl border border-gray-200 bg-white px-5 py-4 font-medium text-gray-800 shadow-sm">
+              <CheckCircle className="h-6 w-6 shrink-0 text-emerald-600" aria-hidden="true" />
+              {item}
+            </RevealItem>
+          ))}
+        </RevealGroup>
+      </div>
+    </section>
 
-export default CustomerCentricApproach;
+    {/* Certifications */}
+    <section className="section bg-white">
+      <div className="container-site">
+        <SectionHeading eyebrow="Quality" title="Certifications and traceability" />
+        <RevealGroup className="grid gap-6 md:grid-cols-3">
+          <RevealItem className="h-full">
+            <CertBadge icon={BadgeCheck} title={CERTIFICATIONS.held} status="held">
+              Our quality management system is certified to {CERTIFICATIONS.held}.
+            </CertBadge>
+          </RevealItem>
+          <RevealItem className="h-full">
+            <CertBadge icon={Hourglass} title={CERTIFICATIONS.inProgress} status="in-progress">
+              We are working towards {CERTIFICATIONS.inProgress} for our calibration laboratory.
+            </CertBadge>
+          </RevealItem>
+          <RevealItem className="h-full">
+            <CertBadge icon={Link2} title={`Traceable to ${CERTIFICATIONS.traceability}`} status="info">
+              Our reference standards are traceable to {CERTIFICATIONS.traceability}.
+            </CertBadge>
+          </RevealItem>
+        </RevealGroup>
+      </div>
+    </section>
+
+    {/* Client logo wall (DLEC confirmed permission to show logos, 17 Dec 2026) */}
+    {FLAGS.showClientLogos && <EminentCustomersSection showGridOnly />}
+
+    <CTABanner />
+  </div>
+);
+
+export default AboutPage;

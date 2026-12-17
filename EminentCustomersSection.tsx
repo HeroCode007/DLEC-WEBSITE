@@ -73,31 +73,31 @@ export const EminentCustomersSection: React.FC<{ showGridOnly?: boolean }> = ({ 
   });
 
   return (
-    <section className="py-20 bg-gradient-to-b from-gray-900 via-slate-900 to-blue-950 text-white overflow-hidden relative">
+    <section className="py-20 bg-gradient-to-b from-brand-950 via-brand-950 to-brand-900 text-white overflow-hidden relative">
       {/* Decorative Glow Elements */}
-      <div className="absolute top-0 left-1/4 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none"></div>
-      <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-indigo-600/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div className="absolute top-0 left-1/4 w-96 h-96 bg-brand-700/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-brand-700/10 rounded-full blur-3xl pointer-events-none"></div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Header Badge */}
         <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 bg-blue-500/10 border border-blue-400/30 px-4 py-2 rounded-full text-blue-400 text-xs sm:text-sm font-semibold tracking-wider uppercase mb-4 shadow-inner">
-            <Award size={16} className="text-blue-400" />
+          <div className="inline-flex items-center gap-2 bg-brand-600/10 border border-brand-400/30 px-4 py-2 rounded-full text-brand-400 text-xs sm:text-sm font-semibold tracking-wider uppercase mb-4 shadow-inner">
+            <Award size={16} className="text-brand-400" />
             <span>Direct Line Engineering — Proactive Calibration Vendor</span>
           </div>
 
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white mb-4">
-            Our <span className="bg-gradient-to-r from-blue-400 via-sky-300 to-indigo-300 bg-clip-text text-transparent">Eminent Customers</span> & Corporate Partners
+            Our <span className="bg-gradient-to-r from-brand-400 via-brand-300 to-brand-300 bg-clip-text text-transparent">Eminent Customers</span> & Corporate Partners
           </h2>
           
           <p className="text-gray-300 max-w-3xl mx-auto text-base sm:text-lg leading-relaxed mb-6">
-            Trusted by <strong className="text-blue-400">100+ industrial clients</strong> across Pakistan, including those below, for ISO 9001:2015 certified, high-precision traceable calibration services in food processing, healthcare, steel metallurgy, automotive, and power generation.
+            Trusted by <strong className="text-brand-400">100+ industrial clients</strong> across Pakistan, including those below, for ISO 9001:2015 certified, high-precision traceable calibration services in food processing, healthcare, steel metallurgy, automotive, and power generation.
           </p>
 
           <button
             onClick={() => setShowFullSheetModal(true)}
-            className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-xl shadow-lg transition-all cursor-pointer"
+            className="inline-flex items-center gap-2 bg-brand-700 hover:bg-brand-600 text-white font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-xl shadow-lg transition-all cursor-pointer"
           >
             <Eye size={16} /> View Official Customers Certificate Sheet
           </button>
@@ -116,19 +116,19 @@ export const EminentCustomersSection: React.FC<{ showGridOnly?: boolean }> = ({ 
               <ul className="flex items-center justify-center md:justify-start [&_li]:mx-4 [&_img]:max-w-none animate-infinite-scroll py-4">
                 {CLIENT_PARTNERS.slice(0, 18).map((client, idx) => (
                   <li key={`m1-${idx}`} className="flex-shrink-0">
-                    <div className="bg-white/5 hover:bg-white/15 border border-white/10 hover:border-blue-400/40 rounded-xl px-5 py-3.5 transition-all duration-300 backdrop-blur-md flex items-center gap-3 group shadow-lg">
+                    <div className="bg-white/5 hover:bg-white/15 border border-white/10 hover:border-brand-400/40 rounded-xl px-5 py-3.5 transition-all duration-300 backdrop-blur-md flex items-center gap-3 group shadow-lg">
                       {client.logoUrl ? (
                         <div className="w-14 h-9 rounded-lg bg-white p-1 flex items-center justify-center shadow-inner overflow-hidden">
                           <img src={client.logoUrl} alt={client.name} {...sizeOf(client.logoUrl.replace(/\.webp$/, ''))} {...LAZY_IMG} className="max-h-full max-w-full object-contain" />
                         </div>
                       ) : (
-                        <div className="w-8 h-8 rounded-lg bg-blue-600/20 text-blue-400 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition-colors duration-300">
+                        <div className="w-8 h-8 rounded-lg bg-brand-700/20 text-brand-400 flex items-center justify-center group-hover:bg-brand-700 group-hover:text-white transition-colors duration-300">
                           <Building2 size={18} />
                         </div>
                       )}
                       <div>
                         <span className="text-sm font-semibold text-gray-200 group-hover:text-white block whitespace-nowrap">{client.name}</span>
-                        <span className="text-[11px] text-gray-400 group-hover:text-blue-300 block">{client.tag}</span>
+                        <span className="text-[11px] text-gray-400 group-hover:text-brand-300 block">{client.tag}</span>
                       </div>
                     </div>
                   </li>
@@ -137,19 +137,19 @@ export const EminentCustomersSection: React.FC<{ showGridOnly?: boolean }> = ({ 
               <ul className="flex items-center justify-center md:justify-start [&_li]:mx-4 [&_img]:max-w-none animate-infinite-scroll py-4" aria-hidden="true">
                 {CLIENT_PARTNERS.slice(0, 18).map((client, idx) => (
                   <li key={`m2-${idx}`} className="flex-shrink-0">
-                    <div className="bg-white/5 hover:bg-white/15 border border-white/10 hover:border-blue-400/40 rounded-xl px-5 py-3.5 transition-all duration-300 backdrop-blur-md flex items-center gap-3 group shadow-lg">
+                    <div className="bg-white/5 hover:bg-white/15 border border-white/10 hover:border-brand-400/40 rounded-xl px-5 py-3.5 transition-all duration-300 backdrop-blur-md flex items-center gap-3 group shadow-lg">
                       {client.logoUrl ? (
                         <div className="w-14 h-9 rounded-lg bg-white p-1 flex items-center justify-center shadow-inner overflow-hidden">
                           <img src={client.logoUrl} alt={client.name} {...sizeOf(client.logoUrl.replace(/\.webp$/, ''))} {...LAZY_IMG} className="max-h-full max-w-full object-contain" />
                         </div>
                       ) : (
-                        <div className="w-8 h-8 rounded-lg bg-blue-600/20 text-blue-400 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition-colors duration-300">
+                        <div className="w-8 h-8 rounded-lg bg-brand-700/20 text-brand-400 flex items-center justify-center group-hover:bg-brand-700 group-hover:text-white transition-colors duration-300">
                           <Building2 size={18} />
                         </div>
                       )}
                       <div>
                         <span className="text-sm font-semibold text-gray-200 group-hover:text-white block whitespace-nowrap">{client.name}</span>
-                        <span className="text-[11px] text-gray-400 group-hover:text-blue-300 block">{client.tag}</span>
+                        <span className="text-[11px] text-gray-400 group-hover:text-brand-300 block">{client.tag}</span>
                       </div>
                     </div>
                   </li>
@@ -171,13 +171,13 @@ export const EminentCustomersSection: React.FC<{ showGridOnly?: boolean }> = ({ 
                 placeholder="Search customer name or sector..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-slate-800/80 border border-slate-700/80 text-white placeholder-gray-400 text-sm rounded-xl pl-10 pr-4 py-2.5 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all"
+                className="w-full bg-slate-800/80 border border-slate-700/80 text-white placeholder-gray-400 text-sm rounded-xl pl-10 pr-4 py-2.5 focus:outline-none focus:border-brand-600 focus:ring-1 focus:ring-brand-600 transition-all"
               />
             </div>
 
             {/* Total Badge Counter */}
             <div className="text-xs font-semibold text-gray-400 flex items-center gap-2 bg-slate-800/60 px-4 py-2 rounded-xl border border-slate-700/50">
-              <Factory size={16} className="text-blue-400" />
+              <Factory size={16} className="text-brand-400" />
               <span>Showing <strong className="text-white font-bold">{filteredPartners.length}</strong> of {CLIENT_PARTNERS.length} featured clients (DLEC serves 100+)</span>
             </div>
           </div>
@@ -190,7 +190,7 @@ export const EminentCustomersSection: React.FC<{ showGridOnly?: boolean }> = ({ 
                 onClick={() => setSelectedCategory(cat)}
                 className={`px-4 py-2 rounded-xl text-xs font-medium transition-all duration-200 cursor-pointer ${
                   selectedCategory === cat
-                    ? 'bg-blue-600 text-white shadow-lg shadow-blue-600/30 font-semibold scale-105'
+                    ? 'bg-brand-700 text-white shadow-lg shadow-brand-700/30 font-semibold scale-105'
                     : 'bg-slate-800/60 text-gray-300 hover:bg-slate-700/80 hover:text-white border border-slate-700/50'
                 }`}
               >
@@ -205,18 +205,18 @@ export const EminentCustomersSection: React.FC<{ showGridOnly?: boolean }> = ({ 
           {filteredPartners.map((client, idx) => (
             <div
               key={idx}
-              className="bg-slate-800/50 hover:bg-slate-800/90 border border-slate-700/60 hover:border-blue-500/50 rounded-2xl p-5 transition-all duration-300 group shadow-lg hover:shadow-blue-500/10 flex flex-col justify-between"
+              className="bg-slate-800/50 hover:bg-slate-800/90 border border-slate-700/60 hover:border-brand-600/50 rounded-2xl p-5 transition-all duration-300 group shadow-card hover:shadow-brand-600/10 flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <span className="text-[10px] font-bold tracking-wider uppercase bg-blue-500/10 text-blue-400 border border-blue-500/20 px-2.5 py-1 rounded-md">
+                  <span className="text-[10px] font-bold tracking-wider uppercase bg-brand-600/10 text-brand-400 border border-brand-600/20 px-2.5 py-1 rounded-md">
                     {client.category.split(' ')[0]}
                   </span>
                   <CheckCircle2 size={16} className="text-green-400 opacity-80 group-hover:opacity-100" />
                 </div>
 
                 {client.logoUrl ? (
-                  <div className="bg-white rounded-xl p-3 mb-4 h-16 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform duration-300">
+                  <div className="bg-white rounded-2xl p-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-lift mb-4 h-16 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform duration-300">
                     <img
                       src={client.logoUrl}
                       alt={client.name}
@@ -227,7 +227,7 @@ export const EminentCustomersSection: React.FC<{ showGridOnly?: boolean }> = ({ 
                   </div>
                 ) : null}
 
-                <h3 className="text-base font-bold text-white group-hover:text-blue-300 transition-colors mb-1">
+                <h3 className="text-base font-bold text-white group-hover:text-brand-300 transition-colors mb-1">
                   {client.name}
                 </h3>
                 <p className="text-xs text-gray-400 font-medium mb-3">
@@ -257,7 +257,7 @@ export const EminentCustomersSection: React.FC<{ showGridOnly?: boolean }> = ({ 
 
             <div className="text-center mb-4">
               <h3 className="text-xl font-bold text-white flex items-center justify-center gap-2">
-                <Image className="text-blue-400" size={22} />
+                <Image className="text-brand-400" size={22} />
                 Official DLEC Eminent Customers Sheet
               </h3>
               <p className="text-xs text-gray-400 mt-1">

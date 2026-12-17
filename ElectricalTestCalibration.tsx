@@ -1,10 +1,11 @@
-import React from 'react';
-import { HERO_IMG } from './imageAttrs';
 import Seo from './Seo';
 import { PAGES } from './pages';
-import { Link } from 'react-router-dom';
-import { Zap, CheckCircle, Award, ArrowRight, Phone, Shield } from 'lucide-react';
-import { telHref } from './siteConfig';
+import { Zap, CheckCircle, Award, Shield } from 'lucide-react';
+
+import PageHero from './components/PageHero';
+import Reveal from './Reveal';
+import CTABanner from './components/CTABanner';
+import { serviceById } from './services';
 
 // Certification wording checked against DLEC's answers (17 Dec 2026): ISO 9001:2015 held,
 // ISO/IEC 17025 in progress, never "accredited". See docs/PHASE1_NOTES.md
@@ -49,39 +50,20 @@ const ElectricalTestCalibration = () => {
   ];
 
   return (
-    <div className="pt-16">
+    <div className="pt-[4.5rem]">
       <Seo page={PAGES.electrical} />
-      {/* Hero Section */}
-      <section className="bg-gradient-to-br from-indigo-50 to-white py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <div className="flex items-center gap-3 mb-6">
-                <Zap className="text-indigo-600" size={48} />
-                <span className="text-6xl">⚡</span>
-              </div>
-              <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-                Electrical Test Equipment <span className="text-indigo-600">Calibration Services</span>
-              </h1>
-              <p className="text-xl text-gray-600 mb-8 leading-relaxed">
-                Professional calibration for multimeters, clamp meters, and electrical testers to ensure compliance with manufacturer standards and industry requirements. Precision electrical calibration for safety and accuracy.
-              </p>
-            </div>
-            <div className="relative">
-              <img
-                {...HERO_IMG}
-                src="https://i.postimg.cc/4xr4SDsW-/electric.png" 
-                alt="Electrical test equipment calibration" 
-                className="w-full h-auto object-cover rounded-lg shadow-2xl"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-indigo-900/20 to-transparent rounded-lg"></div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* Hero */}
+      <PageHero
+        icon={serviceById('electrical')!.icon}
+        title="Electrical Test Equipment"
+        highlight="Calibration Services"
+        description="Professional calibration for multimeters, clamp meters, and electrical testers to ensure compliance with manufacturer standards and industry requirements. Precision electrical calibration for safety and accuracy."
+        image={{ src: "https://i.postimg.cc/4xr4SDsW-/electric.png", alt: "Electrical test equipment calibration" }}
+        serviceId="electrical"
+      />
 
       {/* Equipment Types */}
-      <section className="py-20 bg-white">
+      <Reveal as="section" className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-3xl font-bold text-gray-900 mb-4">Electrical Test Equipment We Calibrate</h2>
@@ -92,17 +74,17 @@ const ElectricalTestCalibration = () => {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {equipment.map((item, index) => (
-              <div key={index} className="bg-indigo-50 rounded-xl p-6 text-center">
-                <Zap className="text-indigo-600 mx-auto mb-3" size={32} />
+              <div key={index} className="bg-brand-50 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lift text-center">
+                <Zap className="text-brand-700 mx-auto mb-3" size={32} />
                 <h3 className="font-semibold text-gray-900">{item}</h3>
               </div>
             ))}
           </div>
         </div>
-      </section>
+      </Reveal>
 
       {/* Service Features */}
-      <section className="py-20 bg-white">
+      <Reveal as="section" className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
@@ -113,7 +95,7 @@ const ElectricalTestCalibration = () => {
               
               <div className="space-y-6">
                 <div className="flex items-start gap-4">
-                  <Shield className="text-indigo-600 mt-1" size={24} />
+                  <Shield className="text-brand-700 mt-1" size={24} />
                   <div>
                     <h3 className="font-semibold text-gray-900 mb-2">Safety Compliance</h3>
                     <p className="text-gray-600">Ensure electrical test equipment meets safety standards and manufacturer specifications.</p>
@@ -121,7 +103,7 @@ const ElectricalTestCalibration = () => {
                 </div>
                 
                 <div className="flex items-start gap-4">
-                  <Award className="text-indigo-600 mt-1" size={24} />
+                  <Award className="text-brand-700 mt-1" size={24} />
                   <div>
                     <h3 className="font-semibold text-gray-900 mb-2">Industry Standards</h3>
                     <p className="text-gray-600">Compliance with IEEE, IEC, and ANSI standards for electrical measurement equipment.</p>
@@ -129,7 +111,7 @@ const ElectricalTestCalibration = () => {
                 </div>
                 
                 <div className="flex items-start gap-4">
-                  <CheckCircle className="text-indigo-600 mt-1" size={24} />
+                  <CheckCircle className="text-brand-700 mt-1" size={24} />
                   <div>
                     <h3 className="font-semibold text-gray-900 mb-2">National Standard Traceability</h3>
                     <p className="text-gray-600">All calibrations traceable to National electrical standards for maximum accuracy.</p>
@@ -138,41 +120,41 @@ const ElectricalTestCalibration = () => {
               </div>
             </div>
             
-            <div className="bg-indigo-50 rounded-xl p-8">
+            <div className="bg-brand-50 rounded-2xl p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-lift">
               <h3 className="text-2xl font-semibold text-gray-900 mb-6">Service Benefits</h3>
               <div className="space-y-4">
                 <div className="flex items-center gap-3">
-                  <CheckCircle className="text-indigo-600" size={20} />
+                  <CheckCircle className="text-brand-700" size={20} />
                   <span className="text-gray-700">On-site and laboratory calibration options</span>
                 </div>
                 <div className="flex items-center gap-3">
-                  <CheckCircle className="text-indigo-600" size={20} />
+                  <CheckCircle className="text-brand-700" size={20} />
                   <span className="text-gray-700">Fast turnaround times</span>
                 </div>
                 <div className="flex items-center gap-3">
-                  <CheckCircle className="text-indigo-600" size={20} />
+                  <CheckCircle className="text-brand-700" size={20} />
                   <span className="text-gray-700">Comprehensive calibration certificates</span>
                 </div>
                 <div className="flex items-center gap-3">
-                  <CheckCircle className="text-indigo-600" size={20} />
+                  <CheckCircle className="text-brand-700" size={20} />
                   <span className="text-gray-700">Equipment condition assessment</span>
                 </div>
                 <div className="flex items-center gap-3">
-                  <CheckCircle className="text-indigo-600" size={20} />
+                  <CheckCircle className="text-brand-700" size={20} />
                   <span className="text-gray-700">Calibration reminder services</span>
                 </div>
                 <div className="flex items-center gap-3">
-                  <CheckCircle className="text-indigo-600" size={20} />
+                  <CheckCircle className="text-brand-700" size={20} />
                   <span className="text-gray-700">Technical support and consultation</span>
                 </div>
               </div>
             </div>
           </div>
         </div>
-      </section>
+      </Reveal>
 
       {/* Applications */}
-      <section className="py-20 bg-gray-50">
+      <Reveal as="section" className="py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-3xl font-bold text-gray-900 mb-4">Industry Applications</h2>
@@ -183,17 +165,17 @@ const ElectricalTestCalibration = () => {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {applications.map((app, index) => (
-              <div key={index} className="bg-white rounded-xl p-8 shadow-lg">
+              <div key={index} className="bg-white rounded-2xl p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-lift shadow-card">
                 <h3 className="text-xl font-semibold text-gray-900 mb-4">{app.title}</h3>
                 <p className="text-gray-700 leading-relaxed">{app.description}</p>
               </div>
             ))}
           </div>
         </div>
-      </section>
+      </Reveal>
 
       {/* Standards & Compliance */}
-      <section className="py-20 bg-white">
+      <Reveal as="section" className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-3xl font-bold text-gray-900 mb-4">Standards & Compliance</h2>
@@ -203,29 +185,29 @@ const ElectricalTestCalibration = () => {
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
-            <div className="bg-indigo-50 rounded-xl p-8 text-center">
-              <Award className="text-indigo-600 mx-auto mb-4" size={48} />
+            <div className="bg-brand-50 rounded-2xl p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-lift text-center">
+              <Award className="text-brand-700 mx-auto mb-4" size={48} />
               <h3 className="text-xl font-semibold text-gray-900 mb-4">IEEE Standards</h3>
               <p className="text-gray-600">Compliance with IEEE electrical measurement and calibration standards.</p>
             </div>
             
-            <div className="bg-indigo-50 rounded-xl p-8 text-center">
-              <Shield className="text-indigo-600 mx-auto mb-4" size={48} />
+            <div className="bg-brand-50 rounded-2xl p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-lift text-center">
+              <Shield className="text-brand-700 mx-auto mb-4" size={48} />
               <h3 className="text-xl font-semibold text-gray-900 mb-4">IEC Standards</h3>
               <p className="text-gray-600">International Electrotechnical Commission standards for electrical equipment.</p>
             </div>
             
-            <div className="bg-indigo-50 rounded-xl p-8 text-center">
-              <CheckCircle className="text-indigo-600 mx-auto mb-4" size={48} />
+            <div className="bg-brand-50 rounded-2xl p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-lift text-center">
+              <CheckCircle className="text-brand-700 mx-auto mb-4" size={48} />
               <h3 className="text-xl font-semibold text-gray-900 mb-4">National Standard Traceability</h3>
               <p className="text-gray-600">All calibrations traceable to National Standard electrical measurement standards.</p>
             </div>
           </div>
         </div>
-      </section>
+      </Reveal>
 
       {/* Process */}
-      <section className="py-20 bg-gray-50">
+      <Reveal as="section" className="py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-3xl font-bold text-gray-900 mb-4">Our Calibration Process</h2>
@@ -237,7 +219,7 @@ const ElectricalTestCalibration = () => {
           <div className="grid md:grid-cols-4 gap-8">
             {["Inspection", "Calibration", "Verification", "Documentation"].map((step, i) => (
               <div key={i} className="text-center">
-                <div className="w-16 h-16 bg-indigo-600 text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">{i + 1}</div>
+                <div className="w-16 h-16 bg-brand-700 text-white rounded-full shadow-glow flex items-center justify-center text-2xl font-bold mx-auto mb-4">{i + 1}</div>
                 <h3 className="text-lg font-semibold text-gray-900 mb-2">{step}</h3>
                 <p className="text-gray-600">
                   {[
@@ -251,31 +233,14 @@ const ElectricalTestCalibration = () => {
             ))}
           </div>
         </div>
-      </section>
+      </Reveal>
 
       {/* CTA Section */}
-      <section className="py-20 bg-indigo-600">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl font-bold text-white mb-4">Ensure Electrical Safety with Professional Calibration</h2>
-          <p className="text-xl text-indigo-100 mb-8 max-w-3xl mx-auto">
-            Trust DLEC for precise electrical test equipment calibration services that ensure safety, accuracy, and regulatory compliance.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link 
-              to="/contact"
-              className="border border-indigo-600 bg-indigo-600 text-white px-8 py-4 rounded-lg font-semibold hover:bg-green-700 transition-colors duration-200 flex items-center justify-center gap-2"
-            >
-              Get Quote <ArrowRight size={20} />
-            </Link>
-            <a 
-              href={telHref}
-              className="border border-gray-900 text-gray-900 px-8 py-4 rounded-lg font-semibold hover:bg-gray-50 transition-colors duration-200 flex items-center justify-center gap-2"
-            >
-              <Phone size={20} /> Call Now
-            </a>
-          </div>
-        </div>
-      </section>
+      <CTABanner
+        title="Ensure Electrical Safety with Professional Calibration"
+        text="Trust DLEC for precise electrical test equipment calibration services that ensure safety, accuracy, and regulatory compliance."
+        serviceId="electrical"
+      />
     </div>
   );
 };

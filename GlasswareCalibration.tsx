@@ -1,19 +1,11 @@
-import React from 'react';
-import { HERO_IMG } from './imageAttrs';
 import Seo from './Seo';
 import { PAGES } from './pages';
-import { Link } from 'react-router-dom';
-import {
-  FlaskConical,
-  CheckCircle,
-  Clock,
-  Award,
-  ArrowRight,
-  Phone,
-  Settings,
-  Wrench
-} from 'lucide-react';
-import { telHref } from './siteConfig';
+import { Clock, Settings, Wrench } from 'lucide-react';
+
+import PageHero from './components/PageHero';
+import Reveal from './Reveal';
+import CTABanner from './components/CTABanner';
+import { serviceById } from './services';
 
 // Certification wording checked against DLEC's answers (17 Dec 2026): ISO 9001:2015 held,
 // ISO/IEC 17025 in progress, never "accredited". See docs/PHASE1_NOTES.md
@@ -34,68 +26,35 @@ const GlasswareCalibration = () => {
     {
       title: "Calibration Services",
       description: "Precision calibration of laboratory glassware to ensure volumetric accuracy in scientific and industrial applications.",
-      icon: <Settings className="text-indigo-600" size={32} />
+      icon: <Settings className="text-brand-700" size={32} />
     },
     {
       title: "Repair & Refurbishment",
       description: "Minor repairs and maintenance to extend the usability of precision glassware.",
-      icon: <Wrench className="text-indigo-600" size={32} />
+      icon: <Wrench className="text-brand-700" size={32} />
     },
     {
       title: "Preventive Maintenance",
       description: "Scheduled maintenance and re-calibration to keep lab glassware accurate and compliant.",
-      icon: <Clock className="text-indigo-600" size={32} />
+      icon: <Clock className="text-brand-700" size={32} />
     }
   ];
 
   return (
-    <div className="pt-16">
+    <div className="pt-[4.5rem]">
       <Seo page={PAGES.glassware} />
-      {/* Hero Section */}
-      <section className="bg-gradient-to-br from-indigo-50 to-white py-20 min-h-screen">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <div className="flex items-center gap-3 mb-6">
-                <FlaskConical className="text-indigo-600" size={48} />
-                <span className="text-6xl">⚗️</span>
-              </div>
-              <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 break-words">
-                Glassware <span className="text-indigo-600">Calibration Services</span>
-              </h1>
-              <p className="text-xl text-gray-600 mb-8 leading-relaxed">
-                Traceable calibration, maintenance, and documentation for volumetric glassware used in laboratories across pharmaceutical, chemical, and industrial sectors.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Link
-                  to="/contact"
-                  className="bg-indigo-600 text-white px-8 py-4 rounded-lg font-semibold hover:bg-indigo-700 transition-colors duration-200 flex items-center justify-center gap-2"
-                >
-                  Get Quote <ArrowRight size={20} />
-                </Link>
-                <a
-                  href={telHref}
-                  className="border border-indigo-600 text-indigo-600 px-8 py-4 rounded-lg font-semibold hover:bg-indigo-50 transition-colors duration-200 flex items-center justify-center gap-2"
-                >
-                  <Phone size={20} /> Call Now
-                </a>
-              </div>
-            </div>
-            <div className="relative">
-              <img
-                {...HERO_IMG}
-                src="https://i.postimg.cc/XYT94NwF/Banner-2-1-scaled.jpg"
-                alt="Glassware calibration in laboratory"
-                className="w-full h-auto object-cover rounded-lg shadow-2xl"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-indigo-900/20 to-transparent rounded-lg"></div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* Hero */}
+      <PageHero
+        icon={serviceById('glassware')!.icon}
+        title="Glassware"
+        highlight="Calibration Services"
+        description="Traceable calibration, maintenance, and documentation for volumetric glassware used in laboratories across pharmaceutical, chemical, and industrial sectors."
+        image={{ src: "https://i.postimg.cc/XYT94NwF/Banner-2-1-scaled.jpg", alt: "Glassware calibration in laboratory" }}
+        serviceId="glassware"
+      />
 
       {/* Equipment Section */}
-      <section className="py-20 px-4 sm:px-6 bg-white">
+      <Reveal as="section" className="py-20 px-4 sm:px-6 bg-white">
         <div className="max-w-5xl mx-auto text-center">
           <h2 className="text-3xl font-bold text-gray-900 mb-10">Glassware We Calibrate</h2>
 
@@ -103,14 +62,38 @@ const GlasswareCalibration = () => {
             {equipment.map((item, index) => (
               <div
                 key={index}
-                className="bg-indigo-50 rounded-lg py-4 px-2 font-medium shadow-sm hover:shadow-md transition duration-300"
+                className="bg-brand-50 rounded-lg py-4 px-2 font-medium shadow-sm hover:shadow-md transition duration-300"
               >
                 {item}
               </div>
             ))}
           </div>
         </div>
-      </section>
+      </Reveal>
+
+      {/* What we do */}
+      <Reveal as="section" className="section bg-gray-50">
+        <div className="container-site">
+          <h2 className="h-section mb-12 text-center">What We Do for Your Glassware</h2>
+          <div className="grid gap-6 md:grid-cols-3">
+            {services.map((service) => (
+              <div key={service.title} className="card group p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-lift">
+                <div className="mb-5 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-50 transition-transform duration-300 group-hover:scale-110">
+                  {service.icon}
+                </div>
+                <h3 className="mb-3 text-xl font-semibold text-gray-900">{service.title}</h3>
+                <p className="leading-relaxed text-gray-600">{service.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </Reveal>
+
+      <CTABanner
+        title="Need your glassware calibrated?"
+        text="Tell us what glassware you have and how many pieces. We reply with a quote and a turnaround time."
+        serviceId="glassware"
+      />
     </div>
   );
 };

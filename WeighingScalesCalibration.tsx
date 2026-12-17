@@ -1,10 +1,11 @@
-import React from 'react';
-import { HERO_IMG } from './imageAttrs';
 import Seo from './Seo';
 import { PAGES } from './pages';
-import { Link } from 'react-router-dom';
-import { Scale, CheckCircle, Clock, Award, ArrowRight, Phone } from 'lucide-react';
-import { telHref } from './siteConfig';
+import { Scale, CheckCircle, Award } from 'lucide-react';
+
+import PageHero from './components/PageHero';
+import Reveal from './Reveal';
+import CTABanner from './components/CTABanner';
+import { serviceById } from './services';
 
 // Certification wording checked against DLEC's answers (17 Dec 2026): traceable to PCSIR and NPL.
 // See docs/PHASE1_NOTES.md
@@ -41,53 +42,20 @@ const WeighingScalesCalibration = () => {
   ];
 
   return (
-    <div className="pt-16">
+    <div className="pt-[4.5rem]">
       <Seo page={PAGES.weighing} />
-      {/* Hero Section */}
-      <section className="bg-gradient-to-br from-purple-50 to-white py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <div className="flex items-center gap-3 mb-6">
-                <Scale className="text-purple-600" size={48} />
-                <span className="text-6xl">⚖️</span>
-              </div>
-              <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-                Weighing & Scales <span className="text-purple-600">Calibration Services</span>
-              </h1>
-              <p className="text-xl text-gray-600 mb-8 leading-relaxed">
-                Professional calibration for laboratory balances, scales, and weights with traceable certificates. Fast, reliable service for all weighing applications ensuring accuracy and compliance.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Link 
-                  to="/contact"
-                  className="bg-purple-600 text-white px-8 py-4 rounded-lg font-semibold hover:bg-purple-700 transition-colors duration-200 flex items-center justify-center gap-2"
-                >
-                  Get Quote <ArrowRight size={20} />
-                </Link>
-                <a 
-                  href={telHref}
-                  className="border border-purple-600 text-purple-600 px-8 py-4 rounded-lg font-semibold hover:bg-purple-50 transition-colors duration-200 flex items-center justify-center gap-2"
-                >
-                  <Phone size={20} /> Call Now
-                </a>
-              </div>
-            </div>
-            <div className="relative">
-              <img
-                {...HERO_IMG}
-                src="https://i.postimg.cc/1RvZnknf/weigh.jpg" 
-                alt="Precision scale calibration" 
-                className="w-full h-96 object-cover rounded-lg shadow-2xl"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-purple-900/20 to-transparent rounded-lg"></div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* Hero */}
+      <PageHero
+        icon={serviceById('weighing')!.icon}
+        title="Weighing & Scales"
+        highlight="Calibration Services"
+        description="Professional calibration for laboratory balances, scales, and weights with traceable certificates. Fast, reliable service for all weighing applications ensuring accuracy and compliance."
+        image={{ src: "https://i.postimg.cc/1RvZnknf/weigh.jpg", alt: "Precision scale calibration" }}
+        serviceId="weighing"
+      />
 
       {/* Equipment Types */}
-      <section className="py-20 bg-white">
+      <Reveal as="section" className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-3xl font-bold text-gray-900 mb-4">Weighing Equipment We Calibrate</h2>
@@ -98,20 +66,20 @@ const WeighingScalesCalibration = () => {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {equipment.map((item, index) => (
-              <div key={index} className="bg-purple-50 rounded-xl p-6 text-center">
-                <Scale className="text-purple-600 mx-auto mb-3" size={32} />
+              <div key={index} className="bg-brand-50 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lift text-center">
+                <Scale className="text-brand-700 mx-auto mb-3" size={32} />
                 <h3 className="font-semibold text-gray-900">{item}</h3>
               </div>
             ))}
           </div>
         </div>
-      </section>
+      </Reveal>
 
       {/* Service Features
-      <section className="py-20 bg-gray-50">
+      <Reveal as="section" className="py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className="bg-white rounded-xl p-8 shadow-lg">
+            <div className="bg-white rounded-2xl p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-lift shadow-card">
               <h3 className="text-2xl font-semibold text-gray-900 mb-6">Calibration Capabilities</h3>
               <div className="space-y-4">
                 <div className="flex justify-between items-center py-2 border-b border-gray-200">
@@ -145,7 +113,7 @@ const WeighingScalesCalibration = () => {
               
               <div className="space-y-6">
                 <div className="flex items-start gap-4">
-                  <Award className="text-purple-600 mt-1" size={24} />
+                  <Award className="text-brand-700 mt-1" size={24} />
                   <div>
                     <h3 className="font-semibold text-gray-900 mb-2">Traceable Certificates</h3>
                     <p className="text-gray-600">All calibrations include certificates traceable to national standards for regulatory compliance.</p>
@@ -153,7 +121,7 @@ const WeighingScalesCalibration = () => {
                 </div>
                 
                 <div className="flex items-start gap-4">
-                  <Clock className="text-purple-600 mt-1" size={24} />
+                  <Clock className="text-brand-700 mt-1" size={24} />
                   <div>
                     <h3 className="font-semibold text-gray-900 mb-2">Fast Service</h3>
                     <p className="text-gray-600">Quick turnaround times to minimize disruption to your operations and workflows.</p>
@@ -161,7 +129,7 @@ const WeighingScalesCalibration = () => {
                 </div>
                 
                 <div className="flex items-start gap-4">
-                  <CheckCircle className="text-purple-600 mt-1" size={24} />
+                  <CheckCircle className="text-brand-700 mt-1" size={24} />
                   <div>
                     <h3 className="font-semibold text-gray-900 mb-2">Quality Assurance</h3>
                     <p className="text-gray-600">ISO 9001:2015 certified processes ensuring consistent, high-quality calibration services.</p>
@@ -171,10 +139,10 @@ const WeighingScalesCalibration = () => {
             </div>
           </div>
         </div>
-      </section> */}
+      </Reveal> */}
 
       {/* Applications */}
-      <section className="py-20 bg-white">
+      <Reveal as="section" className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-3xl font-bold text-gray-900 mb-4">Key Applications</h2>
@@ -185,17 +153,17 @@ const WeighingScalesCalibration = () => {
 
           <div className="grid md:grid-cols-2 gap-8">
             {applications.map((app, index) => (
-              <div key={index} className="bg-purple-50 rounded-xl p-8">
+              <div key={index} className="bg-brand-50 rounded-2xl p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-lift">
                 <h3 className="text-xl font-semibold text-gray-900 mb-4">{app.title}</h3>
                 <p className="text-gray-700 leading-relaxed">{app.description}</p>
               </div>
             ))}
           </div>
         </div>
-      </section>
+      </Reveal>
 
       {/* Standards & Compliance */}
-      <section className="py-20 bg-gray-50">
+      <Reveal as="section" className="py-20 bg-gray-50">
   <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div className="text-center mb-16">
       <h2 className="text-3xl font-bold text-gray-900 mb-4">Standards & Compliance</h2>
@@ -205,20 +173,20 @@ const WeighingScalesCalibration = () => {
     </div>
 
     <div className="grid md:grid-cols-3 gap-8">
-      <div className="bg-white rounded-xl p-8 shadow-lg text-center">
-        <Award className="text-purple-600 mx-auto mb-4" size={48} />
+      <div className="bg-white rounded-2xl p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-lift shadow-card text-center">
+        <Award className="text-brand-700 mx-auto mb-4" size={48} />
         <h3 className="text-xl font-semibold text-gray-900 mb-4">ISO Certified</h3>
         <p className="text-gray-600">We operate under a certified ISO Quality Management System, ensuring reliable and consistent calibration practices.</p>
       </div>
 
-      <div className="bg-white rounded-xl p-8 shadow-lg text-center">
-        <CheckCircle className="text-purple-600 mx-auto mb-4" size={48} />
+      <div className="bg-white rounded-2xl p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-lift shadow-card text-center">
+        <CheckCircle className="text-brand-700 mx-auto mb-4" size={48} />
         <h3 className="text-xl font-semibold text-gray-900 mb-4">National Traceability</h3>
         <p className="text-gray-600">All calibration results are traceable to the National Standards.</p>
       </div>
 
-<div className="bg-white rounded-xl p-8 shadow-lg text-center">
-  <Scale className="text-purple-600 mx-auto mb-4" size={48} />
+<div className="bg-white rounded-2xl p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-lift shadow-card text-center">
+  <Scale className="text-brand-700 mx-auto mb-4" size={48} />
   <h3 className="text-xl font-semibold text-gray-900 mb-4">Standards</h3>
   <p className="text-gray-600">
     Our calibration services follow internationally recognized practices and are aligned with requirements set by the for technical competence.
@@ -227,10 +195,10 @@ const WeighingScalesCalibration = () => {
 
     </div>
   </div>
-</section>
+</Reveal>
 
       {/* Process */}
-      <section className="py-20 bg-white">
+      <Reveal as="section" className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-3xl font-bold text-gray-900 mb-4">Our Calibration Process</h2>
@@ -241,56 +209,38 @@ const WeighingScalesCalibration = () => {
 
           <div className="grid md:grid-cols-4 gap-8">
             <div className="text-center">
-              <div className="w-16 h-16 bg-purple-600 text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">1</div>
+              <div className="w-16 h-16 bg-brand-700 text-white rounded-full shadow-glow flex items-center justify-center text-2xl font-bold mx-auto mb-4">1</div>
               <h3 className="text-lg font-semibold text-gray-900 mb-2">Pre-Calibration</h3>
               <p className="text-gray-600">Inspect equipment condition and perform initial assessment</p>
             </div>
             
             <div className="text-center">
-              <div className="w-16 h-16 bg-purple-600 text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">2</div>
+              <div className="w-16 h-16 bg-brand-700 text-white rounded-full shadow-glow flex items-center justify-center text-2xl font-bold mx-auto mb-4">2</div>
               <h3 className="text-lg font-semibold text-gray-900 mb-2">Calibration</h3>
               <p className="text-gray-600">Perform calibration using certified reference weights</p>
             </div>
             
             <div className="text-center">
-              <div className="w-16 h-16 bg-purple-600 text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">3</div>
+              <div className="w-16 h-16 bg-brand-700 text-white rounded-full shadow-glow flex items-center justify-center text-2xl font-bold mx-auto mb-4">3</div>
               <h3 className="text-lg font-semibold text-gray-900 mb-2">Verification</h3>
               <p className="text-gray-600">Verify calibration results and perform quality checks</p>
             </div>
             
             <div className="text-center">
-              <div className="w-16 h-16 bg-purple-600 text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">4</div>
+              <div className="w-16 h-16 bg-brand-700 text-white rounded-full shadow-glow flex items-center justify-center text-2xl font-bold mx-auto mb-4">4</div>
               <h3 className="text-lg font-semibold text-gray-900 mb-2">Certification</h3>
               <p className="text-gray-600">Issue traceable calibration certificate and documentation</p>
             </div>
           </div>
         </div>
-      </section>
+      </Reveal>
 
       {/* CTA Section */}
-      <section className="py-20 bg-purple-600">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl font-bold text-white mb-4">Ensure Accurate Weighing with Professional Calibration</h2>
-          <p className="text-xl text-purple-100 mb-8 max-w-3xl mx-auto">
-            Trust DLEC for precise weighing and scales calibration services that ensure accuracy, compliance, and reliability for your critical measurements.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Link 
-                  to="/contact"
-                 className="bg-white text-purple-700 px-8 py-4 rounded-lg font-semibold hover:bg-purple-100 transition-colors duration-200 flex items-center justify-center gap-2"
-
-                >
-                  Get Quote <ArrowRight size={20} />
-                </Link>
-                <a 
-                  href={telHref}
-                  className="bg-white text-purple-700 px-8 py-4 rounded-lg font-semibold hover:bg-purple-100 transition-colors duration-200 flex items-center justify-center gap-2"
-                >
-                  <Phone size={20} /> Call Now
-                </a>
-          </div>
-        </div>
-      </section>
+      <CTABanner
+        title="Ensure Accurate Weighing with Professional Calibration"
+        text="Trust DLEC for precise weighing and scales calibration services that ensure accuracy, compliance, and reliability for your critical measurements."
+        serviceId="weighing"
+      />
     </div>
   );
 };

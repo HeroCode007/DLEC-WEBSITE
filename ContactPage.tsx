@@ -1,4 +1,6 @@
-import { Phone, Mail, MapPin, Clock, Award } from 'lucide-react';
+import { Phone, Mail, MapPin, Clock, Award, MessageSquare } from 'lucide-react';
+import PageHero from './components/PageHero';
+import Reveal from './Reveal';
 import { FaWhatsapp } from 'react-icons/fa';
 import Seo from './Seo';
 import { PAGES } from './pages';
@@ -8,23 +10,21 @@ import { CONTACT, HOURS, FLAGS, CERTIFICATIONS, telHref, tel2Href, mailtoHref, w
 const ContactPage = () => {
 
   return (
-    <div className="pt-16">
+    <div className="pt-[4.5rem]">
       <Seo page={PAGES.contact} />
 
-      {/* Hero Section */}
-      <section className="bg-gradient-to-br from-blue-50 to-white py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-12">
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-            Get in <span className="text-blue-700">Touch</span>
-          </h1>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Ready to schedule your calibration service? Contact us today for a quote or to discuss your specific requirements.
-          </p>
-        </div>
-      </section>
+      {/* Hero */}
+      <PageHero
+        icon={MessageSquare}
+        eyebrow="Contact DLEC"
+        title="Get in"
+        highlight="Touch"
+        description="Ready to schedule your calibration service? Contact us today for a quote or to discuss your specific requirements."
+        hideActions
+      />
 
       {/* Contact Info & Form */}
-      <section className="py-20 bg-white">
+      <Reveal as="section" className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12">
 
           {/* Contact Info */}
@@ -34,11 +34,11 @@ const ContactPage = () => {
             <div className="space-y-8">
               {/* Phone */}
               <div className="flex items-start gap-4">
-                <Phone className="text-blue-700 mt-1" size={24} aria-hidden />
+                <Phone className="text-brand-800 mt-1" size={24} aria-hidden />
                 <div>
                   <h3 className="font-semibold text-gray-900 mb-2">Phone</h3>
-                  <a href={telHref} className="block text-blue-700 text-lg hover:underline">{CONTACT.phoneDisplay}</a>
-                  <a href={tel2Href} className="block text-blue-700 text-lg hover:underline">{CONTACT.phone2Display}</a>
+                  <a href={telHref} className="block text-brand-800 text-lg hover:underline">{CONTACT.phoneDisplay}</a>
+                  <a href={tel2Href} className="block text-brand-800 text-lg hover:underline">{CONTACT.phone2Display}</a>
                   <p className="text-sm text-gray-500 mt-1">{HOURS.summary}</p>
                   <a
                     href={whatsappHref(DEFAULT_WHATSAPP_MESSAGE)}
@@ -53,10 +53,10 @@ const ContactPage = () => {
 
               {/* Email */}
               <div className="flex items-start gap-4">
-                <Mail className="text-blue-700 mt-1" size={24} aria-hidden />
+                <Mail className="text-brand-800 mt-1" size={24} aria-hidden />
                 <div>
                   <h3 className="font-semibold text-gray-900 mb-2">Email</h3>
-                  <a href={mailtoHref} className="text-blue-700 text-lg hover:underline break-all">{CONTACT.email}</a>
+                  <a href={mailtoHref} className="text-brand-800 text-lg hover:underline break-all">{CONTACT.email}</a>
                   <p className="text-sm text-gray-500 mt-1">We respond within 24 hours</p>
                 </div>
               </div>
@@ -64,14 +64,14 @@ const ContactPage = () => {
               {/* Address */}
 <div className="flex flex-col gap-4">
   <div className="flex items-start gap-4">
-    <MapPin className="text-blue-700 mt-1" size={24} aria-hidden />
+    <MapPin className="text-brand-800 mt-1" size={24} aria-hidden />
     <div>
       <h3 className="font-semibold text-gray-900 mb-2">Address</h3>
       <a
         href={CONTACT.mapsUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="text-blue-700 text-lg underline hover:text-blue-800 transition"
+        className="text-brand-800 text-lg underline hover:text-brand-900 transition"
       >
         284-E BLOCK PGECHS-2<br />College Road, Lahore, Pakistan
       </a>
@@ -94,9 +94,9 @@ const ContactPage = () => {
             </div>
 
             {/* Service Areas */}
-            <div className="mt-12 p-6 bg-blue-50 rounded-lg">
+            <div className="mt-12 p-6 bg-brand-50 rounded-lg">
               <h3 className="font-semibold text-gray-900 mb-4 flex items-center gap-2">
-                <Award className="text-blue-700" size={20} aria-hidden />
+                <Award className="text-brand-800" size={20} aria-hidden />
                 Service Areas
               </h3>
               <div className="grid md:grid-cols-3 gap-4 text-sm text-gray-600">
@@ -118,7 +118,7 @@ const ContactPage = () => {
             {/* Business Hours */}
             <div className="mt-8 p-6 bg-gray-50 rounded-lg">
               <h3 className="font-semibold text-gray-900 mb-4 flex items-center gap-2">
-                <Clock className="text-blue-700" size={20} aria-hidden />
+                <Clock className="text-brand-800" size={20} aria-hidden />
                 Business Hours
               </h3>
               <div className="space-y-2 text-sm text-gray-600">
@@ -130,7 +130,7 @@ const ContactPage = () => {
                 ))}
                 {FLAGS.emergency247 && (
                   <div className="mt-3 pt-3 border-t border-gray-200">
-                    <span className="text-blue-700 font-medium">Emergency calibration services available 24/7</span>
+                    <span className="text-brand-800 font-medium">Emergency calibration services available 24/7</span>
                   </div>
                 )}
               </div>
@@ -138,16 +138,16 @@ const ContactPage = () => {
           </div>
 
           {/* Contact Form */}
-          <div>
+          <div id="quote" className="scroll-mt-24 rounded-3xl border border-gray-200 bg-white p-6 shadow-card sm:p-8">
             <h2 className="text-3xl font-semibold text-gray-900 mb-8">Request a Quote</h2>
 
             <QuoteForm />
           </div>
         </div>
-      </section>
+      </Reveal>
 
       {/* Why Choose Section */}
-      <section className="py-20 bg-gray-50">
+      <Reveal as="section" className="py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-16">
           <h2 className="text-3xl font-bold text-gray-900 mb-4">Why Choose DLEC for Your Calibration Needs?</h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
@@ -156,18 +156,18 @@ const ContactPage = () => {
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-8">
-          <div className="bg-white rounded-xl p-8 shadow-lg text-center">
-            <Award className="text-blue-700 mx-auto mb-4" size={48} />
+          <div className="bg-white rounded-2xl p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-lift shadow-card text-center">
+            <Award className="text-brand-800 mx-auto mb-4" size={48} />
             <h3 className="text-xl font-semibold text-gray-900 mb-4">{CERTIFICATIONS.held} Certified</h3>
             <p className="text-gray-600">Measurements traceable to {CERTIFICATIONS.traceability}. {CERTIFICATIONS.inProgress} in progress.</p>
           </div>
-          <div className="bg-white rounded-xl p-8 shadow-lg text-center">
-            <Clock className="text-blue-700 mx-auto mb-4" size={48} />
+          <div className="bg-white rounded-2xl p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-lift shadow-card text-center">
+            <Clock className="text-brand-800 mx-auto mb-4" size={48} />
             <h3 className="text-xl font-semibold text-gray-900 mb-4">Fast Turnaround</h3>
             <p className="text-gray-600">Efficient on-site and lab services designed to minimize downtime.</p>
           </div>
-          <div className="bg-white rounded-xl p-8 shadow-lg text-center">
-            <Phone className="text-blue-700 mx-auto mb-4" size={48} />
+          <div className="bg-white rounded-2xl p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-lift shadow-card text-center">
+            <Phone className="text-brand-800 mx-auto mb-4" size={48} />
             {FLAGS.emergency247 ? (
               <>
                 <h3 className="text-xl font-semibold text-gray-900 mb-4">24/7 Support</h3>
@@ -181,7 +181,7 @@ const ContactPage = () => {
             )}
           </div>
         </div>
-      </section>
+      </Reveal>
     </div>
   );
 };

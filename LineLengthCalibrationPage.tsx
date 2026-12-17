@@ -1,39 +1,31 @@
-import React from 'react';
 import { HERO_IMG } from './imageAttrs';
 import Seo from './Seo';
 import { PAGES } from './pages';
-import { Link } from 'react-router-dom';
-import { Ruler } from 'lucide-react';
-import { motion } from 'framer-motion';
-import { telHref } from './siteConfig';
+
+import PageHero from './components/PageHero';
+import Reveal from './Reveal';
+import CTABanner from './components/CTABanner';
+import { serviceById } from './services';
 
 // Certification wording checked against DLEC's answers (17 Dec 2026): ISO 9001:2015 held,
 // ISO/IEC 17025 in progress, never "accredited". See docs/PHASE1_NOTES.md
 
 const LineLengthCalibrationPage = () => {
   return (
-    <div className="pt-16">
+    <div className="pt-[4.5rem]">
       <Seo page={PAGES.lineLength} />
 
-      {/* Hero Section */}
-      <section className="bg-gradient-to-br from-blue-50 to-white py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="flex justify-center mb-4">
-            <Ruler size={48} className="text-blue-700" />
-          </div>
-          <h1 className="text-3xl md:text-5xl font-bold text-gray-900 mb-6">
-            Line Length & Dimensional Calibration
-          </h1>
-          <p className="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-            Certified precision calibration services for Vernier calipers, micrometers, steel rulers, tape
-            measures, protractors, height gauges, and more. Ensure compliance with ISO standards and improve
-            measurement reliability.
-          </p>
-        </div>
-      </section>
+      {/* Hero */}
+      <PageHero
+        icon={serviceById('line-length-dimensions')!.icon}
+        title="Line Length & Dimensional"
+        highlight="Calibration"
+        description="Certified precision calibration services for Vernier calipers, micrometers, steel rulers, tape measures, protractors, height gauges, and more. Ensure compliance with ISO standards and improve measurement reliability."
+        serviceId="line-length-dimensions"
+      />
 
       {/* Overview Section */}
-      <section className="py-16 bg-white">
+      <Reveal as="section" className="py-16 bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
           <div>
             <img
@@ -63,10 +55,10 @@ const LineLengthCalibrationPage = () => {
             </ul>
           </div>
         </div>
-      </section>
+      </Reveal>
 
       {/* Applications Section */}
-      <section className="py-16 bg-white">
+      <Reveal as="section" className="py-16 bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl font-bold text-gray-800 text-center mb-10">
             Tools & Industries We Support
@@ -86,11 +78,11 @@ const LineLengthCalibrationPage = () => {
             </div>
           </div>
         </div>
-      </section>
+      </Reveal>
 
 
 
-<section className="py-16 bg-gray-50 border-t border-b">
+<Reveal as="section" className="py-16 bg-gray-50 border-t border-b">
   <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
     <h2 className="text-3xl font-bold text-gray-900 mb-4">Why Choose DLEC?</h2>
     <p className="text-gray-600 max-w-2xl mx-auto mb-10">
@@ -112,12 +104,12 @@ const LineLengthCalibrationPage = () => {
   {
     title: 'Nationwide Service',
     desc: 'From Karachi to Peshawar, we offer calibration services across Pakistan’s key industrial regions.',
-    hoverColor: 'hover:bg-yellow-200',
+    hoverColor: 'hover:bg-brand-200',
   },
   {
     title: 'On-Site & Lab Calibration',
     desc: 'Flexible service options at your location or in our state-of-the-art calibration lab.',
-    hoverColor: 'hover:bg-blue-400',
+    hoverColor: 'hover:bg-brand-400',
   },
   {
     title: 'Expert Technicians',
@@ -127,12 +119,12 @@ const LineLengthCalibrationPage = () => {
   {
     title: 'Complete Documentation',
     desc: 'Comprehensive, traceable certificates included with every job — audit-ready and fully compliant.',
-    hoverColor: 'hover:bg-purple-500',
+    hoverColor: 'hover:bg-brand-600',
   },
 ].map((item, index) => (
   <div
     key={index}
-    className={`bg-white shadow-md rounded-xl p-6 transition-all duration-300 ease-in-out cursor-pointer hover:shadow-xl hover:scale-105 ${item.hoverColor}`}
+    className={`bg-white shadow-md rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lift transition-all duration-300 ease-in-out cursor-pointer hover:shadow-xl hover:scale-105 ${item.hoverColor}`}
   >
     <h3 className="text-lg font-semibold text-gray-900 mb-2">{item.title}</h3>
     <p className="text-gray-700">{item.desc}</p>
@@ -141,41 +133,16 @@ const LineLengthCalibrationPage = () => {
 
     </div>
   </div>
-</section>
+</Reveal>
 
 
 
       {/* CTA Section */}
- <section className="py-16 bg-zinc-700 text-white text-center px-4 sm:px-6 lg:px-8">
-  <div className="max-w-3xl mx-auto">
-    <h2 className="text-2xl md:text-3xl font-bold mb-4">
-      Ensure Measurement Confidence Today
-    </h2>
-    <p className="mb-6 text-lg">
-      Contact us now to book calibration for your linear and dimensional tools — with results you can trust.
-    </p>
-
-    <div className="flex flex-col sm:flex-row justify-center gap-4">
-      <Link
-        to="/contact"
-        aria-label="Book dimensional calibration services"
-        className="relative inline-block overflow-hidden group px-8 py-3 rounded-lg font-semibold bg-white text-blue-700 transition-all duration-300 ease-in-out hover:bg-gray-100 shadow hover:shadow-lg hover:scale-105"
-      >
-        <span className="relative z-10">Schedule Calibration</span>
-        <span className="absolute inset-0 bg-blue-100 opacity-0 group-hover:opacity-100 transition duration-500 rounded-lg"></span>
-      </Link>
-
-      <a
-        href={telHref}
-        aria-label="Call DLEC now"
-        className="relative inline-block overflow-hidden group px-8 py-3 rounded-lg font-semibold bg-blue-600 text-white transition-all duration-300 ease-in-out hover:bg-blue-700 shadow hover:shadow-lg hover:scale-105"
-      >
-        <span className="relative z-10">Call Now</span>
-        <span className="absolute inset-0 bg-white opacity-0 group-hover:opacity-10 transition duration-500 rounded-lg"></span>
-      </a>
-    </div>
-  </div>
-</section>
+ <CTABanner
+        title="Ensure Measurement Confidence Today"
+        text="Contact us now to book calibration for your linear and dimensional tools — with results you can trust."
+        serviceId="line-length-dimensions"
+      />
 
     </div>
   );
