@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Calendar, CheckCircle, AlertCircle } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
@@ -63,12 +63,22 @@ const buildWhatsappMessage = (d: Partial<QuoteData>) => {
 };
 
 const inputClass =
-  'w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500';
+  'w-full px-4 py-3 border border-gray-300 rounded-xl bg-white transition-shadow focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-100';
 const labelClass = 'block text-sm font-medium text-gray-700 mb-1';
 
 const QuoteForm: React.FC<{ defaultService?: string }> = ({ defaultService = '' }) => {
   const [status, setStatus] = useState<Status>('idle');
   const [lastData, setLastData] = useState<Partial<QuoteData>>({});
+  const serviceRef = useRef<HTMLSelectElement>(null);
+
+  // Phase 3: "Get a Quote" buttons on service pages link to
+  // /contact?service=<id>#quote. Pre-select that service after the page has
+  // loaded (not during render, so the prerendered HTML stays the same).
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get('service');
+    const select = serviceRef.current;
+    if (id && select && !select.value && SERVICES.some((s) => s.id === id)) select.value = id;
+  }, []);
 
   const readForm = (form: HTMLFormElement): QuoteData => {
     const fd = new FormData(form);
@@ -222,7 +232,7 @@ const QuoteForm: React.FC<{ defaultService?: string }> = ({ defaultService = '' 
 
       <div>
         <label htmlFor="quote-service" className={labelClass}>Service *</label>
-        <select id="quote-service" name="service" required defaultValue={defaultService} className={inputClass}>
+        <select ref={serviceRef} id="quote-service" name="service" required defaultValue={defaultService} className={inputClass}>
           <option value="">Select a service</option>
           {SERVICES.map((s) => (
             <option key={s.id} value={s.id}>{s.name}</option>
@@ -258,10 +268,10 @@ const QuoteForm: React.FC<{ defaultService?: string }> = ({ defaultService = '' 
       </div>
 
       <div className="flex items-start gap-3">
-        <input id="terms" type="checkbox" name="terms" required className="mt-1 w-4 h-4 text-blue-600 border-gray-300 rounded" />
+        <input id="terms" type="checkbox" name="terms" required className="mt-1 w-4 h-4 text-brand-700 border-gray-300 rounded" />
         <label htmlFor="terms" className="text-sm text-gray-600">
           I agree to be contacted by DLEC about this request (see our{' '}
-          <Link to={PAGES.privacy.path} className="text-blue-700 underline">Privacy Policy</Link>). *
+          <Link to={PAGES.privacy.path} className="text-brand-800 underline">Privacy Policy</Link>). *
         </label>
       </div>
 
@@ -269,8 +279,8 @@ const QuoteForm: React.FC<{ defaultService?: string }> = ({ defaultService = '' 
         <button
           type="submit"
           disabled={submitting}
-          className={`flex-1 bg-blue-700 text-white py-4 rounded-lg font-semibold flex items-center justify-center gap-2 transition-colors duration-200 ${
-            submitting ? 'opacity-50 cursor-not-allowed' : 'hover:bg-blue-800'
+          className={`flex-1 bg-accent-600 text-white py-4 rounded-xl shadow-lg shadow-accent-600/25 font-semibold flex items-center justify-center gap-2 transition-all duration-200 ${
+            submitting ? 'opacity-50 cursor-not-allowed' : 'hover:bg-accent-700 hover:-translate-y-0.5'
           }`}
         >
           <Calendar size={20} aria-hidden />

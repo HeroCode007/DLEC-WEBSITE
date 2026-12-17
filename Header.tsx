@@ -1,37 +1,49 @@
-import React, { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { sizeOf } from './imageAttrs';
-import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, ChevronDown } from 'lucide-react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { Menu, X, ChevronDown, Phone, ArrowRight } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { SERVICES } from './services';
+import { FaWhatsapp } from 'react-icons/fa';
+import { SERVICES, SERVICE_GROUPS } from './services';
+import { CONTACT, DEFAULT_WHATSAPP_MESSAGE, HOURS, telHref, whatsappHref } from './siteConfig';
 
-const services = SERVICES;
+// Phase 3 header: shorter, with a "Get a Quote" button, a Services mega-menu
+// grouped by type, and a click-to-call button on mobile. The menu opens on
+// hover or click, closes with Escape, and reports its state to screen readers.
+
+const navLink = ({ isActive }: { isActive: boolean }) =>
+  `relative px-1 py-2 text-[0.95rem] font-medium transition-colors after:absolute after:inset-x-1 after:-bottom-0.5 after:h-0.5 after:origin-left after:rounded-full after:bg-accent-600 after:transition-transform after:duration-300 ${
+    isActive ? 'text-brand-800 after:scale-x-100' : 'text-gray-700 hover:text-brand-700 after:scale-x-0 hover:after:scale-x-100'
+  }`;
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isServicesOpen, setIsServicesOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const location = useLocation();
-  const dropdownRef = useRef(null);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+  const closeTimer = useRef<ReturnType<typeof setTimeout>>();
 
-  const isActive = (path: string) => location.pathname === path;
+  const isServicePage = location.pathname.startsWith('/services/');
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (dropdownRef.current && !(dropdownRef.current as any).contains(event.target)) {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) setIsServicesOpen(false);
+    };
+    const handleKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
         setIsServicesOpen(false);
+        setIsMenuOpen(false);
       }
     };
-
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-
+    const handleScroll = () => setIsScrolled(window.scrollY > 20);
+    handleScroll();
     document.addEventListener('mousedown', handleClickOutside);
-    window.addEventListener('scroll', handleScroll);
-
+    document.addEventListener('keydown', handleKey);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleKey);
       window.removeEventListener('scroll', handleScroll);
     };
   }, []);
@@ -39,132 +51,243 @@ const Header = () => {
   useEffect(() => {
     setIsMenuOpen(false);
     setIsServicesOpen(false);
-  }, [location.pathname]);
+  }, [location.pathname, location.hash]);
+
+  // Lock page scroll behind the open mobile menu
+  useEffect(() => {
+    document.body.style.overflow = isMenuOpen ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isMenuOpen]);
+
+  const openMenu = () => {
+    clearTimeout(closeTimer.current);
+    setIsServicesOpen(true);
+  };
+  const closeMenuSoon = () => {
+    closeTimer.current = setTimeout(() => setIsServicesOpen(false), 150);
+  };
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md shadow-md transition-all duration-300 ${
-        isScrolled ? 'h-[4.5rem] py-1' : 'h-[7rem] py-2'
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+        isScrolled || isMenuOpen
+          ? 'h-16 border-b border-gray-200/70 bg-white/90 shadow-[0_8px_30px_-12px_rgb(18_24_54/0.18)] backdrop-blur-xl'
+          : 'h-[4.5rem] bg-white/70 backdrop-blur-md'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full">
-        <div className="flex items-center justify-between h-full relative">
-
-          {/* Logo + Name */}
-          <Link to="/" className="flex items-center gap-2 min-w-0 max-w-[85%] sm:max-w-none">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-[60] focus:rounded-lg focus:bg-brand-700 focus:px-4 focus:py-2 focus:text-white"
+      >
+        Skip to content
+      </a>
+      <div className="container-site h-full">
+        <div className="relative flex h-full items-center justify-between gap-4">
+          {/* Logo + name */}
+          <Link to="/" className="flex min-w-0 items-center gap-3" aria-label="Direct Line Engineering Corporation, home">
             <img
               src="/images/dlec-logo.png"
               {...sizeOf('/images/dlec-logo')}
-              alt="DLEC Logo"
-              className={`w-auto object-contain transition-all duration-300 ${
-                isScrolled ? 'h-12 sm:h-14' : 'h-16 sm:h-20'
-              }`}
+              alt=""
+              className={`w-auto object-contain transition-all duration-300 ${isScrolled ? 'h-11' : 'h-12 md:h-14'}`}
             />
-            <span className="text-sm sm:text-base md:text-lg font-bold text-black leading-tight whitespace-nowrap overflow-hidden text-ellipsis">
-              Direct Line Engineering Corporation
+            <span className="hidden min-w-0 flex-col leading-tight sm:flex">
+              <span className="truncate font-display text-base font-bold text-brand-900 lg:text-lg">
+                Direct Line Engineering
+              </span>
+              <span className="truncate text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-accent-600">
+                Calibration services
+              </span>
             </span>
           </Link>
 
-          {/* Hamburger (Mobile) */}
-          <div className="md:hidden">
-            <button
-              className="p-2 rounded-md text-gray-700 hover:text-blue-700"
-              onClick={() => setIsMenuOpen(prev => !prev)}
-            >
-              {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
-          </div>
-
-          {/* Desktop Nav */}
-          <nav className="hidden md:flex space-x-6 items-center">
-            <Link to="/" className={isActive('/') ? 'text-blue-700 font-semibold' : 'text-gray-700 hover:text-blue-700'}>
+          {/* Desktop nav */}
+          <nav className="hidden items-center gap-7 lg:flex" aria-label="Main">
+            <NavLink to="/" end className={navLink}>
               Home
-            </Link>
-            <div className="relative" ref={dropdownRef}>
+            </NavLink>
+            <div ref={dropdownRef} className="relative" onMouseEnter={openMenu} onMouseLeave={closeMenuSoon}>
               <button
-                className="flex items-center gap-1 text-gray-700 hover:text-blue-700"
-                onClick={() => setIsServicesOpen(prev => !prev)}
+                type="button"
+                className={navLink({ isActive: isServicePage }) + ' flex items-center gap-1'}
+                aria-expanded={isServicesOpen}
+                aria-controls="services-menu"
+                onClick={() => setIsServicesOpen((p) => !p)}
               >
-                Services <ChevronDown size={16} />
+                Services
+                <ChevronDown size={16} className={`transition-transform duration-300 ${isServicesOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
               </button>
               <AnimatePresence>
                 {isServicesOpen && (
                   <motion.div
-                    initial={{ opacity: 0, y: -10 }}
+                    id="services-menu"
+                    initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    transition={{ duration: 0.2 }}
-                    className="absolute top-full left-0 mt-2 w-80 bg-white rounded-lg shadow-xl border border-gray-200 py-2 z-50"
+                    exit={{ opacity: 0, y: 8 }}
+                    transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                    className="absolute left-1/2 top-full z-50 mt-3 w-[min(56rem,calc(100vw-3rem))] -translate-x-1/2"
                   >
-                    {services.map(service => (
-                      <Link
-                        key={service.path}
-                        to={service.path}
-                        className={`block px-4 py-2 text-sm transition-colors duration-200 ${
-                          isActive(service.path)
-                            ? 'text-blue-700 font-semibold'
-                            : 'text-gray-700 hover:bg-blue-50 hover:text-blue-700'
-                        }`}
-                        onClick={() => setIsServicesOpen(false)}
-                      >
-                        {service.name}
-                      </Link>
-                    ))}
+                    <div className="grid grid-cols-[1fr_1fr_1fr_15rem] overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xl">
+                      {SERVICE_GROUPS.map((g) => (
+                        <div key={g.id} className="p-5">
+                          <p className="mb-1 text-xs font-semibold uppercase tracking-[0.14em] text-accent-600">{g.name}</p>
+                          <p className="mb-3 text-xs text-gray-500">{g.blurb}</p>
+                          <ul className="space-y-1">
+                            {SERVICES.filter((s) => s.group === g.id).map((s) => {
+                              const Icon = s.icon;
+                              const active = location.pathname === s.path;
+                              return (
+                                <li key={s.path}>
+                                  <Link
+                                    to={s.path}
+                                    className={`group flex items-center gap-3 rounded-xl px-2.5 py-2 text-sm transition-colors ${
+                                      active ? 'bg-brand-50 font-semibold text-brand-800' : 'text-gray-700 hover:bg-brand-50 hover:text-brand-800'
+                                    }`}
+                                  >
+                                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-700 transition-all duration-300 group-hover:bg-brand-700 group-hover:text-white">
+                                      <Icon size={16} aria-hidden="true" />
+                                    </span>
+                                    {s.short}
+                                  </Link>
+                                </li>
+                              );
+                            })}
+                          </ul>
+                        </div>
+                      ))}
+                      <div className="relative flex flex-col justify-between overflow-hidden bg-brand-900 p-6 text-white">
+                        <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-accent-600/40 blur-2xl" aria-hidden="true" />
+                        <div className="relative">
+                          <p className="font-display text-lg font-semibold">Not sure which service?</p>
+                          <p className="mt-2 text-sm text-brand-100">Send us your instrument list and we'll advise.</p>
+                        </div>
+                        <div className="relative mt-6 space-y-2">
+                          <Link to="/contact#quote" className="btn-accent w-full py-2.5 text-sm">
+                            Get a Quote <ArrowRight size={16} aria-hidden="true" />
+                          </Link>
+                          <a href={telHref} className="btn-ghost-light w-full py-2.5 text-sm">
+                            <Phone size={15} aria-hidden="true" /> {CONTACT.phoneDisplay}
+                          </a>
+                        </div>
+                      </div>
+                    </div>
                   </motion.div>
                 )}
               </AnimatePresence>
             </div>
-            <Link to="/about" className={isActive('/about') ? 'text-blue-700 font-semibold' : 'text-gray-700 hover:text-blue-700'}>
+            <NavLink to="/about" className={navLink}>
               About
-            </Link>
-            <Link to="/contact" className={isActive('/contact') ? 'text-blue-700 font-semibold' : 'text-gray-700 hover:text-blue-700'}>
+            </NavLink>
+            <NavLink to="/contact" className={navLink}>
               Contact
-            </Link>
+            </NavLink>
           </nav>
+
+          {/* Desktop actions */}
+          <div className="hidden items-center gap-3 lg:flex">
+            <a href={telHref} className="inline-flex items-center gap-2 text-sm font-semibold text-brand-800 hover:text-accent-600">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-50">
+                <Phone size={16} aria-hidden="true" />
+              </span>
+              {CONTACT.phoneDisplay}
+            </a>
+            <Link to="/contact#quote" className="btn-accent btn-shine px-5 py-2.5 text-sm">
+              Get a Quote
+            </Link>
+          </div>
+
+          {/* Mobile: call + menu */}
+          <div className="flex items-center gap-2 lg:hidden">
+            <a
+              href={telHref}
+              className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-50 text-brand-800"
+              aria-label={`Call DLEC on ${CONTACT.phoneDisplay}`}
+            >
+              <Phone size={18} aria-hidden="true" />
+            </a>
+            <button
+              type="button"
+              className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-700 text-white"
+              onClick={() => setIsMenuOpen((p) => !p)}
+              aria-expanded={isMenuOpen}
+              aria-controls="mobile-menu"
+              aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+            >
+              {isMenuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+            </button>
+          </div>
         </div>
       </div>
 
-      {/* Mobile Menu */}
+      {/* Mobile menu: full height, scrollable */}
       <AnimatePresence>
         {isMenuOpen && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="md:hidden bg-white border-t border-gray-200 overflow-hidden"
+          <motion.nav
+            id="mobile-menu"
+            aria-label="Main"
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed inset-x-0 bottom-0 top-16 overflow-y-auto bg-white px-4 pb-28 pt-4 lg:hidden"
           >
-            <div className="px-4 pt-2 pb-3 space-y-1">
-              <Link to="/" onClick={() => setIsMenuOpen(false)} className="block py-2 text-gray-700 hover:text-blue-700">
-                Home
-              </Link>
-              <div>
-                <div className="text-gray-900 font-medium mb-2">Services</div>
-                <div className="pl-4 space-y-1">
-                  {services.map(service => (
-                    <Link
-                      key={service.path}
-                      to={service.path}
-                      onClick={() => setIsMenuOpen(false)}
-                      className={`block py-1 text-sm ${
-                        isActive(service.path)
-                          ? 'text-blue-700 font-semibold'
-                          : 'text-gray-600 hover:text-blue-700'
-                      }`}
-                    >
-                      {service.name}
-                    </Link>
-                  ))}
-                </div>
+            <ul className="space-y-1 text-lg font-medium">
+              {[
+                ['/', 'Home'],
+                ['/about', 'About'],
+                ['/contact', 'Contact'],
+              ].map(([to, label]) => (
+                <li key={to}>
+                  <NavLink
+                    to={to}
+                    end
+                    className={({ isActive }) =>
+                      `block rounded-xl px-3 py-3 ${isActive ? 'bg-brand-50 text-brand-800' : 'text-gray-800 hover:bg-gray-50'}`
+                    }
+                  >
+                    {label}
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+            {SERVICE_GROUPS.map((g) => (
+              <div key={g.id} className="mt-6">
+                <p className="mb-2 px-3 text-xs font-semibold uppercase tracking-[0.14em] text-accent-600">{g.name}</p>
+                <ul className="grid grid-cols-1 gap-1 sm:grid-cols-2">
+                  {SERVICES.filter((s) => s.group === g.id).map((s) => {
+                    const Icon = s.icon;
+                    const active = location.pathname === s.path;
+                    return (
+                      <li key={s.path}>
+                        <Link
+                          to={s.path}
+                          className={`flex items-center gap-3 rounded-xl px-3 py-2.5 ${
+                            active ? 'bg-brand-50 font-semibold text-brand-800' : 'text-gray-700 hover:bg-gray-50'
+                          }`}
+                        >
+                          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-50 text-brand-700">
+                            <Icon size={18} aria-hidden="true" />
+                          </span>
+                          {s.name}
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
               </div>
-              <Link to="/about" onClick={() => setIsMenuOpen(false)} className="block py-2 text-gray-700 hover:text-blue-700">
-                About
+            ))}
+            <div className="mt-8 grid gap-3 sm:grid-cols-2">
+              <Link to="/contact#quote" className="btn-accent">
+                Get a Quote <ArrowRight size={18} aria-hidden="true" />
               </Link>
-              <Link to="/contact" onClick={() => setIsMenuOpen(false)} className="block py-2 text-gray-700 hover:text-blue-700">
-                Contact
-              </Link>
+              <a href={whatsappHref(DEFAULT_WHATSAPP_MESSAGE)} target="_blank" rel="noopener noreferrer" className="btn-whatsapp">
+                <FaWhatsapp size={18} aria-hidden="true" /> WhatsApp
+              </a>
             </div>
-          </motion.div>
+            <p className="mt-6 text-center text-sm text-gray-500">{HOURS.summary}</p>
+          </motion.nav>
         )}
       </AnimatePresence>
     </header>

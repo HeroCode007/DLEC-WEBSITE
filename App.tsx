@@ -4,6 +4,7 @@ import { MotionConfig } from 'framer-motion';
 import Header from './Header';
 import Footer from './Footer';
 import ScrollToTop from './scroll';
+import MobileActionBar from './components/MobileActionBar';
 import { PAGES } from './pages';
 
 // Public pages are split into their own chunks (route-level code splitting),
@@ -62,6 +63,7 @@ const PageFallback = () => <div className="min-h-screen" aria-busy="true" />;
 const PublicSite = () => (
   <div className="min-h-screen bg-white">
     <Header />
+    <main id="main" tabIndex={-1} className="outline-none">
     <Suspense fallback={<PageFallback />}>
       <Routes>
         <Route path={PAGES.home.path} element={<HomePage />} />
@@ -82,7 +84,9 @@ const PublicSite = () => (
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </Suspense>
+    </main>
     <Footer />
+    <MobileActionBar />
   </div>
 );
 
