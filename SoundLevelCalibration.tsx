@@ -4,8 +4,8 @@ import { Link } from 'react-router-dom';
 import { Volume2, CheckCircle, Clock, Award, ArrowRight, Phone, Shield } from 'lucide-react';
 import { telHref } from './siteConfig';
 
-// TODO(DLEC): this file still mentions NIST; DLEC listed PCSIR and NPL as traceability.
-// Certification wording was checked on 17 Dec 2026. See docs/PHASE1_NOTES.md
+// Certification wording checked against DLEC's answers (17 Dec 2026): traceable to PCSIR and NPL.
+// See docs/PHASE1_NOTES.md
 
 const SoundLevelCalibration = () => {
   const equipment = [
@@ -153,7 +153,7 @@ const SoundLevelCalibration = () => {
                   <CheckCircle className="text-orange-600 mt-1" size={24} />
                   <div>
                     <h3 className="font-semibold text-gray-900 mb-2">Traceable Calibration</h3>
-                    <p className="text-gray-600">NIST traceable calibration certificates for regulatory compliance and audit requirements.</p>
+                    <p className="text-gray-600">Calibration certificates traceable to PCSIR and NPL, for regulatory compliance and audit requirements.</p>
                   </div>
                 </div>
               </div>
@@ -180,7 +180,7 @@ const SoundLevelCalibration = () => {
                 </div>
                 <div className="flex justify-between items-center py-2">
                   <span className="font-medium text-gray-900">Traceability</span>
-                  <span className="text-gray-600">NIST/SI Units</span>
+                  <span className="text-gray-600">SI units (PCSIR and NPL traceable)</span>
                 </div>
               </div>
             </div>

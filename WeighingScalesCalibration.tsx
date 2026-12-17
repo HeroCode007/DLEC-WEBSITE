@@ -4,8 +4,8 @@ import { Link } from 'react-router-dom';
 import { Scale, CheckCircle, Clock, Award, ArrowRight, Phone } from 'lucide-react';
 import { telHref } from './siteConfig';
 
-// TODO(DLEC): this file still mentions NIST; DLEC listed PCSIR and NPL as traceability.
-// Certification wording was checked on 17 Dec 2026. See docs/PHASE1_NOTES.md
+// Certification wording checked against DLEC's answers (17 Dec 2026): traceable to PCSIR and NPL.
+// See docs/PHASE1_NOTES.md
 
 const WeighingScalesCalibration = () => {
   const equipment = [
@@ -133,7 +133,7 @@ const WeighingScalesCalibration = () => {
                 </div>
                 <div className="flex justify-between items-center py-2 border-b border-gray-200">
                   <span className="font-medium text-gray-900">Standards</span>
-                  <span className="text-gray-600">NIST Class F weights</span>
+                  <span className="text-gray-600">Class F weights traceable to PCSIR and NPL</span>
                 </div>
                 <div className="flex justify-between items-center py-2">
                   <span className="font-medium text-gray-900">Traceability</span>
