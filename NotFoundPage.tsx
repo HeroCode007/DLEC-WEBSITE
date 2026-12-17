@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { Helmet } from 'react-helmet';
+import Seo from './Seo';
+import { PAGES } from './pages';
 import { Home, Phone } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
 import { SERVICES } from './services';
@@ -8,10 +9,7 @@ import { CONTACT, telHref, whatsappHref, DEFAULT_WHATSAPP_MESSAGE } from './site
 const NotFoundPage = () => {
   return (
     <div className="pt-32 pb-20 bg-gray-50 min-h-[70vh]">
-      <Helmet>
-        <title>Page Not Found | DLEC Calibration Services</title>
-        <meta name="robots" content="noindex" />
-      </Helmet>
+      <Seo page={PAGES.notFound} />
 
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <p className="text-sm font-semibold tracking-widest text-blue-700 uppercase mb-3">Error 404</p>

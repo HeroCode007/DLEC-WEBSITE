@@ -1,5 +1,6 @@
 import React from 'react';
-import { Helmet } from 'react-helmet';
+import Seo from './Seo';
+import { PAGES } from './pages';
 import { Link } from 'react-router-dom';
 import { Thermometer, CheckCircle, Clock, Award, ArrowRight, Phone } from 'lucide-react';
 import { telHref } from './siteConfig';
@@ -48,15 +49,7 @@ const TemperatureCalibration = () => {
 
   return (
     <div className="pt-16">
-      <Helmet>
-        <title>Temperature Calibration Services in Lahore | DLEC</title>
-        <meta
-          name="description"
-          content="Get ISO certified temperature calibration services in Lahore. Accurate calibration for thermocouples, medical freezers, autoclaves, and data loggers by DLEC."
-        />
-        <link rel="canonical" href="https://directlineeng.com/services/temperature-calibration" />
-        <meta property="og:url" content="https://directlineeng.com/services/temperature-calibration" />
-      </Helmet>
+      <Seo page={PAGES.temperature} />
       {/* Hero Section */}
       <section className="bg-gradient-to-br from-gray-50 to-white py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

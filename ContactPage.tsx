@@ -1,6 +1,7 @@
 import { Phone, Mail, MapPin, Clock, Award } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
-import { Helmet } from 'react-helmet';
+import Seo from './Seo';
+import { PAGES } from './pages';
 import QuoteForm from './QuoteForm';
 import { CONTACT, HOURS, FLAGS, CERTIFICATIONS, telHref, tel2Href, mailtoHref, whatsappHref, DEFAULT_WHATSAPP_MESSAGE } from './siteConfig';
 
@@ -8,15 +9,7 @@ const ContactPage = () => {
 
   return (
     <div className="pt-16">
-      <Helmet>
-        <title>Contact DLEC Calibration Lahore | Request a Free Quote</title>
-        <meta
-          name="description"
-          content={`Contact DLEC at our Lahore office on College Road to schedule on-site or laboratory calibration services. Phone: ${CONTACT.phoneDisplay}. Fast, traceable calibration services.`}
-        />
-        <link rel="canonical" href="https://directlineeng.com/contact" />
-        <meta property="og:url" content="https://directlineeng.com/contact" />
-      </Helmet>
+      <Seo page={PAGES.contact} />
 
       {/* Hero Section */}
       <section className="bg-gradient-to-br from-blue-50 to-white py-20">

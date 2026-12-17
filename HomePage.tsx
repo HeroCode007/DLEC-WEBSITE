@@ -1,7 +1,6 @@
-import React, { useEffect } from 'react';
-import { Helmet } from 'react-helmet';
-import AOS from 'aos';
-import 'aos/dist/aos.css';
+import Seo from './Seo';
+import { PAGES } from './pages';
+import Reveal from './Reveal';
 import { Link } from 'react-router-dom';
 import EminentCustomersSection from './EminentCustomersSection';
 import { FLAGS } from './siteConfig';
@@ -14,14 +13,6 @@ import {
 
 // "ISO 9001:2015 certified" claims on this page were confirmed by DLEC (17 Dec 2026).
 const HomePage = () => {
-  useEffect(() => {
-    AOS.init({
-      duration: 800,
-      easing: 'ease-in-out',
-      once: true,
-    });
-  }, []);
-
   const services = [
     {
       title: "Temperature Calibration",
@@ -88,20 +79,12 @@ path: "/services/glassware-calibration"
 
   return (
     <div className="pt-16">
-      <Helmet>
-        <title>Calibration Services in Lahore | DLEC | ISO 9001:2015 Certified</title>
-        <meta
-          name="description"
-          content="Looking for professional calibration services in Lahore? DLEC is an ISO 9001:2015 certified company providing high-accuracy temperature, scale, pressure, electrical, and force calibration. On-site & lab services."
-        />
-        <link rel="canonical" href="https://directlineeng.com/" />
-        <meta property="og:url" content="https://directlineeng.com/" />
-      </Helmet>
+      <Seo page={PAGES.home} />
 
       {/* Hero Section */}
       <section className="bg-gradient-to-br from-blue-50 to-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-          <div className="grid lg:grid-cols-2 gap-12 items-center" data-aos="fade-up">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
               
               <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight">
@@ -125,7 +108,7 @@ path: "/services/glassware-calibration"
                 </a>
               </div>
             </div>
-            <div className="relative" data-aos="fade-up">
+            <div className="relative">
               <img 
                 src="https://i.postimg.cc/Ls2KBnMN/main.jpg" 
                 alt="Engineer calibrating equipment in a professional lab" 
@@ -140,21 +123,19 @@ path: "/services/glassware-calibration"
       {/* Services Section */}
       <section id="services" className="py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16" data-aos="fade-up">
+          <Reveal className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Our Calibration Services</h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
               Comprehensive calibration solutions with both on-site and in-lab services, ensuring efficiency and traceability to national standards.
             </p>
-          </div>
+          </Reveal>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {services.map((service, index) => (
+              <Reveal key={index} variant="zoom" delay={Math.min(index, 5) * 0.08}>
               <Link 
-                key={index} 
                 to={service.path}
-                data-aos="zoom-in"
-                data-aos-delay={index * 100}
-                className="bg-white rounded-xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100 group"
+                className="block h-full bg-white rounded-xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100 group"
               >
                 <div className="text-4xl mb-4">
                   {service.iconComponent || service.icon}
@@ -167,10 +148,11 @@ path: "/services/glassware-calibration"
                   Learn More <ArrowRight size={16} className="ml-1 group-hover:translate-x-1 transition-transform duration-200" />
                 </div>
               </Link>
+              </Reveal>
             ))}
           </div>
 
-          <div className="mt-16 bg-blue-700 rounded-2xl p-8 text-center text-white" data-aos="fade-up">
+          <Reveal className="mt-16 bg-blue-700 rounded-2xl p-8 text-center text-white">
             <h3 className="text-2xl font-bold mb-4">On-Site & Laboratory Services Available</h3>
             <p className="text-lg mb-6 opacity-90">
               Choose the convenience of on-site calibration or utilize our state-of-the-art laboratory facility for maximum precision and efficiency.
@@ -181,7 +163,7 @@ path: "/services/glassware-calibration"
             >
               Schedule Service
             </Link>
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -191,12 +173,12 @@ path: "/services/glassware-calibration"
       {/* What Sets DLEC Apart Section */}
 <section className="py-20 bg-white">
   <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div className="text-center mb-16" data-aos="fade-up">
+    <Reveal className="text-center mb-16">
       <h2 className="text-3xl md:text-4xl font-bold text-gray-900">What Sets DLEC Apart?</h2>
       <p className="text-xl text-gray-600 max-w-3xl mx-auto mt-4">
         Discover the DLEC difference – where quality, precision, and client focus come together to deliver unmatched calibration services.
       </p>
-    </div>
+    </Reveal>
 
     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
       {[
@@ -235,16 +217,15 @@ path: "/services/glassware-calibration"
           description: "Enjoy world-class calibration services that respect your budget without compromising on quality."
         }
       ].map((item, index) => (
-        <div 
+        <Reveal 
           key={index} 
           className="bg-gray-50 rounded-xl p-6 shadow hover:shadow-lg transition duration-300" 
-          data-aos="fade-up" 
-          data-aos-delay={index * 100}
+          delay={Math.min(index, 5) * 0.08}
         >
 
           <h3 className="text-xl font-semibold text-gray-800 mb-2">{item.title}</h3>
           <p className="text-gray-600">{item.description}</p>
-        </div>
+        </Reveal>
       ))}
     </div>
   </div>

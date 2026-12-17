@@ -1,25 +1,28 @@
 import React, { lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
 import Header from './Header';
 import Footer from './Footer';
 import ScrollToTop from './scroll';
+import { PAGES } from './pages';
 
-// Page imports...
-import HomePage from './HomePage';
-import TemperatureCalibration from './TemperatureCalibration';
-import PressureCalibration from './PressureCalibration';
-import WeighingScalesCalibration from './WeighingScalesCalibration';
-import SoundLevelCalibration from './SoundLevelCalibration';
-import LightLuxCalibration from './LightLuxCalibration';
-import FlowEquipmentCalibration from './FlowEquipmentCalibration';
-import ElectricalTestCalibration from './ElectricalTestCalibration';
-import ForceCalibration from './ForceCalibration';
-import GlasswareCalibration from './GlasswareCalibration';
-import AboutPage from './AboutPage';
-import ContactPage from './ContactPage';
-import NotFoundPage from './NotFoundPage';
-
-import LineLengthCalibrationPage from './LineLengthCalibrationPage';
+// Public pages are split into their own chunks (route-level code splitting),
+// so a visitor only downloads the page they open. The prerendered HTML already
+// contains the page, so nothing visibly waits for these chunks.
+const HomePage = lazy(() => import('./HomePage'));
+const TemperatureCalibration = lazy(() => import('./TemperatureCalibration'));
+const PressureCalibration = lazy(() => import('./PressureCalibration'));
+const WeighingScalesCalibration = lazy(() => import('./WeighingScalesCalibration'));
+const SoundLevelCalibration = lazy(() => import('./SoundLevelCalibration'));
+const LightLuxCalibration = lazy(() => import('./LightLuxCalibration'));
+const FlowEquipmentCalibration = lazy(() => import('./FlowEquipmentCalibration'));
+const ElectricalTestCalibration = lazy(() => import('./ElectricalTestCalibration'));
+const ForceCalibration = lazy(() => import('./ForceCalibration'));
+const GlasswareCalibration = lazy(() => import('./GlasswareCalibration'));
+const LineLengthCalibrationPage = lazy(() => import('./LineLengthCalibrationPage'));
+const AboutPage = lazy(() => import('./AboutPage'));
+const ContactPage = lazy(() => import('./ContactPage'));
+const NotFoundPage = lazy(() => import('./NotFoundPage'));
 
 // Admin panel and certificate verification are lazy-loaded and gated behind
 // VITE_PUBLIC_ONLY so the public-only Vercel build never registers their
@@ -31,7 +34,7 @@ import LineLengthCalibrationPage from './LineLengthCalibrationPage';
 // (Production + Preview) — vercel.json's `build.env` does NOT work for
 // this project and was removed after silently failing to apply it.
 // StackCP's build leaves the flag unset and keeps the full app.
-const PUBLIC_ONLY = import.meta.env.VITE_PUBLIC_ONLY === 'true';
+export const PUBLIC_ONLY = import.meta.env.VITE_PUBLIC_ONLY === 'true';
 
 const noopLazy = () => lazy(() => Promise.resolve({ default: () => null }));
 
@@ -51,35 +54,46 @@ if (!PUBLIC_ONLY) {
   AdminLoginPage = lazy(() => import('./AdminLoginPage'));
 }
 
-function App() {
-  const publicSite = (
-    <div className="min-h-screen bg-white">
-      <Header />
+// Shown only if a page chunk is still loading after a client-side link click.
+const PageFallback = () => <div className="min-h-screen" aria-busy="true" />;
+
+const PublicSite = () => (
+  <div className="min-h-screen bg-white">
+    <Header />
+    <Suspense fallback={<PageFallback />}>
       <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/services/temperature-calibration" element={<TemperatureCalibration />} />
-        <Route path="/services/pressure-calibration" element={<PressureCalibration />} />
-        <Route path="/services/weighing-scales-calibration" element={<WeighingScalesCalibration />} />
-        <Route path="/services/sound-level-calibration" element={<SoundLevelCalibration />} />
-        <Route path="/services/light-lux-calibration" element={<LightLuxCalibration />} />
-        <Route path="/services/flow-equipment-calibration" element={<FlowEquipmentCalibration />} />
-        <Route path="/services/electrical-test-calibration" element={<ElectricalTestCalibration />} />
-        <Route path="/services/force-calibration" element={<ForceCalibration />} />
-        <Route path="/services/glassware-calibration" element={<GlasswareCalibration />} />
-        <Route path="/services/line-length-dimensions-calibration" element={<LineLengthCalibrationPage />} />
-        <Route path="/about" element={<AboutPage />} />
-        <Route path="/contact" element={<ContactPage />} />
+        <Route path={PAGES.home.path} element={<HomePage />} />
+        <Route path={PAGES.temperature.path} element={<TemperatureCalibration />} />
+        <Route path={PAGES.pressure.path} element={<PressureCalibration />} />
+        <Route path={PAGES.weighing.path} element={<WeighingScalesCalibration />} />
+        <Route path={PAGES.sound.path} element={<SoundLevelCalibration />} />
+        <Route path={PAGES.light.path} element={<LightLuxCalibration />} />
+        <Route path={PAGES.flow.path} element={<FlowEquipmentCalibration />} />
+        <Route path={PAGES.electrical.path} element={<ElectricalTestCalibration />} />
+        <Route path={PAGES.force.path} element={<ForceCalibration />} />
+        <Route path={PAGES.glassware.path} element={<GlasswareCalibration />} />
+        <Route path={PAGES.lineLength.path} element={<LineLengthCalibrationPage />} />
+        <Route path={PAGES.about.path} element={<AboutPage />} />
+        <Route path={PAGES.contact.path} element={<ContactPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
-      <Footer />
-    </div>
-  );
+    </Suspense>
+    <Footer />
+  </div>
+);
 
+/**
+ * Everything inside the router. The browser wraps this in BrowserRouter (App
+ * below); the prerender step (entry-server.tsx) wraps it in StaticRouter.
+ * `publicOnly` is passed in so the server render always matches the
+ * public-only Vercel build.
+ */
+export function AppRoutes({ publicOnly = PUBLIC_ONLY }: { publicOnly?: boolean }) {
   return (
-    <Router>
+    <MotionConfig reducedMotion="user">
       <ScrollToTop />
-      {PUBLIC_ONLY ? (
-        publicSite
+      {publicOnly ? (
+        <PublicSite />
       ) : (
         <Suspense fallback={null}>
           <AuthProvider>
@@ -101,11 +115,19 @@ function App() {
               />
 
               {/* Public routes — with Header/Footer */}
-              <Route path="*" element={publicSite} />
+              <Route path="*" element={<PublicSite />} />
             </Routes>
           </AuthProvider>
         </Suspense>
       )}
+    </MotionConfig>
+  );
+}
+
+function App() {
+  return (
+    <Router>
+      <AppRoutes />
     </Router>
   );
 }

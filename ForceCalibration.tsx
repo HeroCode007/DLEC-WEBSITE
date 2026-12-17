@@ -1,5 +1,6 @@
 import React from 'react';
-import { Helmet } from 'react-helmet';
+import Seo from './Seo';
+import { PAGES } from './pages';
 import { Link } from 'react-router-dom';
 import { Wrench, CheckCircle, Clock, Award, ArrowRight, Phone, Target } from 'lucide-react';
 import { telHref } from './siteConfig';
@@ -79,15 +80,7 @@ const ForceCalibration = () => {
 
   return (
     <div className="pt-16">
-      <Helmet>
-        <title>Load Cell & Force Calibration Services in Lahore | DLEC</title>
-        <meta
-          name="description"
-          content="Certified load cell & force measurement calibration in Lahore (5N to 2000kN). High-accuracy testing for tensile and compression equipment by DLEC."
-        />
-        <link rel="canonical" href="https://directlineeng.com/services/force-calibration" />
-        <meta property="og:url" content="https://directlineeng.com/services/force-calibration" />
-      </Helmet>
+      <Seo page={PAGES.force} />
       {/* Hero Section */}
       <section className="bg-gradient-to-br from-gray-50 to-white py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

@@ -1,10 +1,24 @@
 import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
-import App from './App.tsx';
+import { createRoot, hydrateRoot } from 'react-dom/client';
+import { HelmetProvider } from 'react-helmet-async';
+import App, { PUBLIC_ONLY } from './App.tsx';
 import './index.css';
 
-createRoot(document.getElementById('root')!).render(
+const container = document.getElementById('root')!;
+const app = (
   <StrictMode>
-    <App />
+    <HelmetProvider>
+      <App />
+    </HelmetProvider>
   </StrictMode>
 );
+
+// Pages are prerendered to static HTML at build time (prerender.mjs) from the
+// public-only app. In that build we hydrate the existing HTML. The full build
+// (admin + certificate pages, StackCP) has a different component tree, so it
+// renders from scratch over the prerendered HTML instead of hydrating it.
+if (PUBLIC_ONLY && container.hasChildNodes()) {
+  hydrateRoot(container, app);
+} else {
+  createRoot(container).render(app);
+}

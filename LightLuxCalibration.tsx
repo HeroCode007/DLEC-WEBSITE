@@ -1,5 +1,6 @@
 import React from 'react';
-import { Helmet } from 'react-helmet';
+import Seo from './Seo';
+import { PAGES } from './pages';
 import { Link } from 'react-router-dom';
 import { Lightbulb, CheckCircle, Clock, Award, ArrowRight, Phone, Eye } from 'lucide-react';
 import { telHref } from './siteConfig';
@@ -54,15 +55,7 @@ const LightLuxCalibration = () => {
 
   return (
     <div className="pt-16">
-      <Helmet>
-        <title>Light & Lux Meter Calibration Services in Lahore | DLEC</title>
-        <meta
-          name="description"
-          content="Certified lux meter and light sensor calibration in Lahore. Precise photometric and illuminance testing for safety and quality compliance by DLEC."
-        />
-        <link rel="canonical" href="https://directlineeng.com/services/light-lux-calibration" />
-        <meta property="og:url" content="https://directlineeng.com/services/light-lux-calibration" />
-      </Helmet>
+      <Seo page={PAGES.light} />
       {/* Hero Section */}
       <section className="bg-gradient-to-br from-yellow-50 to-white py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

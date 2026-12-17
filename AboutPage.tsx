@@ -1,6 +1,7 @@
 import { CheckCircle, RefreshCw, CalendarCheck2, PhoneCall, ClipboardList, ShieldCheck } from 'lucide-react';
 import { motion } from 'framer-motion';
-import { Helmet } from 'react-helmet';
+import Seo from './Seo';
+import { PAGES } from './pages';
 import EminentCustomersSection from './EminentCustomersSection';
 import { FLAGS } from './siteConfig';
 
@@ -57,15 +58,7 @@ const cardVariants = {
 const CustomerCentricApproach = () => {
   return (
     <>
-      <Helmet>
-        <title>About DLEC | Leading Calibration Company in Lahore, Pakistan</title>
-        <meta
-          name="description"
-          content="Direct Line Engineering Corporation (DLEC) is a premier proactive calibration vendor in Lahore. Serving industrial and laboratory clients across Pakistan with traceable, certified testing."
-        />
-        <link rel="canonical" href="https://directlineeng.com/about" />
-        <meta property="og:url" content="https://directlineeng.com/about" />
-      </Helmet>
+      <Seo page={PAGES.about} />
       <motion.section 
         className="pt-32 pb-20 bg-gray-50"
         initial={{ opacity: 0 }}
