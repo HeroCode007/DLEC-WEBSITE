@@ -13,8 +13,6 @@ import { CONTACT } from './siteConfig';
 export interface ServiceSchema {
   /** schema.org serviceType, e.g. "Pressure calibration" */
   serviceType: string;
-  /** Plain list of instruments covered, taken from the page itself */
-  covers?: string[];
 }
 
 export interface PageMeta {

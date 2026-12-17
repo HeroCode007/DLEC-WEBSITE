@@ -1,12 +1,13 @@
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
-import { COMPANY, CONTACT, HOURS, SITE_URL, OG_IMAGE } from './siteConfig';
+import { COMPANY, CONTACT, HOURS, SITE_URL, OG_IMAGE, BUSINESS_ID, LOGO_URL } from './siteConfig';
 
 // Builds the LocalBusiness JSON-LD from siteConfig.ts so the phone, email and
 // address in index.html always match the Footer and Contact page.
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'LocalBusiness',
+  '@id': BUSINESS_ID,
   name: COMPANY.legalName,
   alternateName: 'DLEC Calibration Services',
   description:
@@ -15,12 +16,21 @@ const jsonLd = {
   telephone: CONTACT.phoneE164,
   email: CONTACT.email,
   image: OG_IMAGE,
+  logo: LOGO_URL,
+  hasMap: CONTACT.mapsUrl,
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: CONTACT.geo.latitude,
+    longitude: CONTACT.geo.longitude,
+  },
+  // priceRange is left out until DLEC gives one.
   address: {
     '@type': 'PostalAddress',
     streetAddress: CONTACT.address.street,
     addressLocality: CONTACT.address.city,
     addressCountry: CONTACT.address.countryCode,
   },
+  openingHours: HOURS.short,
   openingHoursSpecification: HOURS.schema.map((h) => ({
     '@type': 'OpeningHoursSpecification',
     dayOfWeek: h.days,
@@ -28,7 +38,7 @@ const jsonLd = {
     closes: h.closes,
   })),
   areaServed: { '@type': 'City', name: 'Lahore' },
-  sameAs: [CONTACT.facebookUrl],
+  sameAs: [CONTACT.facebookUrl, CONTACT.linkedinUrl].filter(Boolean),
 };
 
 const siteHtml = (): Plugin => ({

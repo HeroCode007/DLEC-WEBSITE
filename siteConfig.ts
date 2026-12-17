@@ -38,6 +38,12 @@ export const CONTACT = {
   mapsUrl:
     'https://www.google.com/maps/place/Direct+Line+Engineering+Corporation/@31.4193528,74.2760707,17z/data=!3m1!4b1!4m6!3m5!1s0x3919017e670ac103:0xe27757c3a11aeeab!8m2!3d31.4193482!4d74.2786456!16s%2Fg%2F11c2q2kx3b?entry=ttu',
   facebookUrl: 'https://www.facebook.com/calibrations/',
+  // TODO(DLEC): official LinkedIn company page URL. Added to the JSON-LD
+  // "sameAs" list once filled in.
+  linkedinUrl: '',
+  // Map pin of DLEC's office, read from the Google Maps link above
+  // (the !3d / !4d values). Used for "geo" in the JSON-LD.
+  geo: { latitude: 31.4193482, longitude: 74.2786456 },
 };
 
 // Confirmed by DLEC (17 Dec 2026): Monday to Saturday 9 to 5, Sunday off.
@@ -49,6 +55,8 @@ export const HOURS = {
     { days: 'Sunday', time: 'Closed' },
   ],
   summary: 'Monday - Saturday, 9:00 AM - 5:00 PM PKT',
+  // schema.org short form, used in the JSON-LD "openingHours"
+  short: ['Mo-Sa 09:00-17:00'],
   // schema.org format, used in the JSON-LD
   schema: [{ days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '09:00', closes: '17:00' }],
 };
@@ -90,3 +98,7 @@ export const DEFAULT_WHATSAPP_MESSAGE =
 // Default link-preview image (1200x630), generated from the logo.
 // TODO(DLEC Phase 0 #6/#7): replace with a branded image or real lab photo.
 export const OG_IMAGE = `${SITE_URL}/og-image.png`;
+
+// Used by the JSON-LD (vite.config.ts and Seo.tsx).
+export const BUSINESS_ID = `${SITE_URL}/#business`;
+export const LOGO_URL = `${SITE_URL}/images/dlec-logo.png`;
