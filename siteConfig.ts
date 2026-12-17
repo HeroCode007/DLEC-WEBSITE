@@ -81,6 +81,16 @@ export const CERTIFICATIONS = {
   traceability: 'PCSIR and NPL',
 };
 
+// Analytics: off until DLEC picks a provider. Set provider to 'ga4' with a
+// G-XXXXXXX measurement ID, or 'plausible' with the site's domain as id.
+// While either field is empty nothing loads and no events are sent.
+// TODO(DLEC): choose GA4 or Plausible. When set, add its script and data
+// hosts to the Content-Security-Policy in vercel.json (see docs/PHASE2_NOTES.md).
+export const ANALYTICS: { provider: '' | 'ga4' | 'plausible'; id: string } = {
+  provider: '',
+  id: '',
+};
+
 // Quote form: DLEC's Formspree form (sends to mail.dlec@gmail.com).
 // The form ID is public by design. VITE_QUOTE_FORM_ENDPOINT overrides it if set.
 export const QUOTE_FORM_ENDPOINT = 'https://formspree.io/f/xjkopwjn';

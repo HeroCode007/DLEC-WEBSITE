@@ -4,6 +4,7 @@ import { FaWhatsapp } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
 import { SERVICES } from './services';
 import { PAGES } from './pages';
+import { trackEvent } from './analytics';
 import { CONTACT, whatsappHref, mailtoHref, telHref, DEFAULT_WHATSAPP_MESSAGE, QUOTE_FORM_ENDPOINT } from './siteConfig';
 
 // Where quote requests are sent: DLEC's Formspree form from siteConfig.ts.
@@ -103,6 +104,7 @@ const QuoteForm: React.FC<{ defaultService?: string }> = ({ defaultService = '' 
     if (!QUOTE_ENDPOINT) {
       // No email endpoint configured yet: hand the request to WhatsApp instead.
       window.open(whatsappHref(buildWhatsappMessage(data)), '_blank', 'noopener,noreferrer');
+      trackEvent('quote_form_submit', { service: data.service, method: 'whatsapp' });
       setStatus('whatsapp');
       return;
     }
@@ -123,6 +125,7 @@ const QuoteForm: React.FC<{ defaultService?: string }> = ({ defaultService = '' 
         }),
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      trackEvent('quote_form_submit', { service: data.service, method: 'email' });
       setStatus('success');
       form.reset();
     } catch (err) {

@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { HelmetProvider } from 'react-helmet-async';
 import App, { PUBLIC_ONLY } from './App.tsx';
+import { initAnalytics } from './analytics';
 import './index.css';
 
 const container = document.getElementById('root')!;
@@ -22,3 +23,6 @@ if (PUBLIC_ONLY && container.hasChildNodes()) {
 } else {
   createRoot(container).render(app);
 }
+
+// Inert until an analytics provider and id are set in siteConfig.ts.
+initAnalytics();
