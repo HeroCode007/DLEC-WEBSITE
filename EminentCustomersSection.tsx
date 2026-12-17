@@ -91,7 +91,7 @@ export const EminentCustomersSection: React.FC<{ showGridOnly?: boolean }> = ({ 
           </h2>
           
           <p className="text-gray-300 max-w-3xl mx-auto text-base sm:text-lg leading-relaxed mb-6">
-            Trusted by over <strong className="text-blue-400">35+ industry leaders</strong> across Pakistan for ISO 9001:2015 certified, high-precision traceable calibration services in food processing, healthcare, steel metallurgy, automotive, and power generation.
+            Trusted by <strong className="text-blue-400">100+ industrial clients</strong> across Pakistan, including those below, for ISO 9001:2015 certified, high-precision traceable calibration services in food processing, healthcare, steel metallurgy, automotive, and power generation.
           </p>
 
           <button
@@ -177,7 +177,7 @@ export const EminentCustomersSection: React.FC<{ showGridOnly?: boolean }> = ({ 
             {/* Total Badge Counter */}
             <div className="text-xs font-semibold text-gray-400 flex items-center gap-2 bg-slate-800/60 px-4 py-2 rounded-xl border border-slate-700/50">
               <Factory size={16} className="text-blue-400" />
-              <span>Showing <strong className="text-white font-bold">{filteredPartners.length}</strong> of {CLIENT_PARTNERS.length} Corporate Partners</span>
+              <span>Showing <strong className="text-white font-bold">{filteredPartners.length}</strong> of {CLIENT_PARTNERS.length} featured clients (DLEC serves 100+)</span>
             </div>
           </div>
 
@@ -234,7 +234,6 @@ export const EminentCustomersSection: React.FC<{ showGridOnly?: boolean }> = ({ 
 
               <div className="pt-3 border-t border-slate-700/40 text-[11px] text-gray-400 flex items-center justify-between">
                 <span>{client.tag}</span>
-                <span className="text-blue-400 font-semibold group-hover:underline">ISO Verified</span>
               </div>
             </div>
           ))}

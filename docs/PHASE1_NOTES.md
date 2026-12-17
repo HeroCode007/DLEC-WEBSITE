@@ -60,23 +60,26 @@ Changed on this branch:
 
 No page, meta tag or JSON-LD now says "accredited" or "ISO 17025" as held.
 
-**To confirm with DLEC: ASTM.** DLEC wrote "Traceable to PCSIR ASTM NPL".
-PCSIR and NPL are measurement institutes; ASTM publishes test standards and
-does not calibrate, so the site says "traceable to PCSIR and NPL" and keeps
-ASTM only where it describes standards followed (`ForceCalibration.tsx` 307:
-"Meet ASTM, ISO, and other international standards"). Change
-`CERTIFICATIONS.traceability` in `siteConfig.ts` if DLEC wants other wording.
+**ASTM (confirmed by DLEC, 17 Dec 2026).** The site says "traceable to PCSIR
+and NPL" and keeps ASTM only where it describes standards followed
+(`ForceCalibration.tsx` 307: "Meet ASTM, ISO, and other international standards").
 
-**NIST mentions left unchanged** (DLEC listed PCSIR and NPL, not NIST):
+**NIST replaced** with PCSIR and NPL, as DLEC asked (17 Dec 2026):
 
-- `index.html` og:description (line 16): "NIST & national standards traceable". This one is live (link previews).
-- `WeighingScalesCalibration.tsx` 136: "NIST Class F weights" (inside a commented-out section, not shown).
-- `SoundLevelCalibration.tsx` 156 and 183 (inside a commented-out section, not shown).
+- `index.html` og:description (the link preview text).
+- `WeighingScalesCalibration.tsx` and `SoundLevelCalibration.tsx` (inside
+  commented-out sections, not shown on the site).
 
-**Other open items:**
+No "NIST" claim is left on the site.
 
-- "35+ industry leaders" (`EminentCustomersSection.tsx` 94): the list has 34 clients.
-- "ISO Verified" badge on every client card (`EminentCustomersSection.tsx`).
+**Client list (confirmed by DLEC, 17 Dec 2026).** DLEC has 100+ clients; the
+34 logos are a selection. The intro now says "100+ industrial clients … including
+those below" (was "35+ industry leaders"), and the counter reads "Showing N of 34
+featured clients (DLEC serves 100+)". The "ISO Verified" badge was removed from
+every client card; the other badges stay.
+
+**Still open:**
+
 - General "ISO compliance / ISO standards" wording on the Temperature,
   Electrical, Flow, Line Length and Sound Level pages is unchanged.
 
