@@ -42,13 +42,15 @@ Removed from 2.0's homepage: the "What Sets DLEC Apart" block and the
 on-site/lab banner (their points now live in the hero, process and FAQ).
 
 **Navigation**
-- Header: shorter, shrinks on scroll, Services mega-menu grouped into
+- Header: shorter, shrinks on scroll, Services mega-menu (centred under the header, opens on hover or click) grouped into
   Thermal & Fluid, Mechanical & Laboratory, Electrical & Environmental;
   "Get a Quote" button; click-to-call on mobile; full-height mobile menu;
   skip link to the main content; Escape closes menus.
 - Sticky mobile bar (phones and tablets): Call, WhatsApp, Get a Quote.
 - Footer: navy, readable contrast, columns for brand + certifications,
   services, company links, contact and hours.
+- "Get a Quote" appears in a few set places only: the header button
+  (desktop), the sticky bar (phones), the page hero and the final band.
 - "Get a Quote" links go to `/contact#quote`; from a service page they go to
   `/contact?service=<id>#quote` and the form opens with that service chosen.
 
