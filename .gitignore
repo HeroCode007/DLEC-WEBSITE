@@ -28,3 +28,5 @@ server/.env
 # Local Netlify folder
 .netlify
 .vercel
+dist-ssr
+.hydtest

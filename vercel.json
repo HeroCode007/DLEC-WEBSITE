@@ -1,9 +1,7 @@
 {
+  "trailingSlash": false,
   "redirects": [
     { "source": "/services/line-length-calibration", "destination": "/services/pressure-calibration", "statusCode": 301 },
     { "source": "/services/construction-calibration", "destination": "/services/glassware-calibration", "statusCode": 301 }
-  ],
-  "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
   ]
 }

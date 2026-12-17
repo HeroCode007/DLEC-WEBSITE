@@ -44,6 +44,11 @@ const siteHtml = (): Plugin => ({
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [react(), siteHtml()],
+  // Build-time prerender (entry-server.tsx): bundle packages whose Node build
+  // can't be imported by name from ESM.
+  ssr: {
+    noExternal: ['react-helmet-async'],
+  },
   optimizeDeps: {
     exclude: ['lucide-react'],
   },
