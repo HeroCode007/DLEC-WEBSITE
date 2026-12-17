@@ -40,7 +40,7 @@ const HomePage = () => {
       title: "Pressure Calibration",
       description: "Precise calibration of pressure gauges, manometers, and transducers for safe and accurate measurements.",
       iconComponent: <Gauge size={36} className="text-blue-700" />,
-      path: "/services/line-length-calibration"
+      path: "/services/pressure-calibration"
     },
     {
       title: "Weighing & Scales Calibration",
@@ -82,7 +82,7 @@ const HomePage = () => {
 title: "Glassware Calibration Services",
 description: "Accurate calibration, maintenance, and documentation for laboratory glassware and volumetric instruments.",
 icon: "⚗️",
-path: "/services/construction-calibration"
+path: "/services/glassware-calibration"
     }
   ];
 

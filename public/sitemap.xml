@@ -29,7 +29,7 @@
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://directlineeng.com/services/line-length-calibration</loc>
+    <loc>https://directlineeng.com/services/pressure-calibration</loc>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
@@ -64,7 +64,7 @@
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://directlineeng.com/services/construction-calibration</loc>
+    <loc>https://directlineeng.com/services/glassware-calibration</loc>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>

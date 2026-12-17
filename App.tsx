@@ -7,14 +7,14 @@ import ScrollToTop from './scroll';
 // Page imports...
 import HomePage from './HomePage';
 import TemperatureCalibration from './TemperatureCalibration';
-import LineLengthCalibration from './LineLengthCalibration';
+import PressureCalibration from './PressureCalibration';
 import WeighingScalesCalibration from './WeighingScalesCalibration';
 import SoundLevelCalibration from './SoundLevelCalibration';
 import LightLuxCalibration from './LightLuxCalibration';
 import FlowEquipmentCalibration from './FlowEquipmentCalibration';
 import ElectricalTestCalibration from './ElectricalTestCalibration';
 import ForceCalibration from './ForceCalibration';
-import ConstructionCalibration from './ConstructionCalibration';
+import GlasswareCalibration from './GlasswareCalibration';
 import AboutPage from './AboutPage';
 import ContactPage from './ContactPage';
 import NotFoundPage from './NotFoundPage';
@@ -58,14 +58,14 @@ function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/services/temperature-calibration" element={<TemperatureCalibration />} />
-        <Route path="/services/line-length-calibration" element={<LineLengthCalibration />} />
+        <Route path="/services/pressure-calibration" element={<PressureCalibration />} />
         <Route path="/services/weighing-scales-calibration" element={<WeighingScalesCalibration />} />
         <Route path="/services/sound-level-calibration" element={<SoundLevelCalibration />} />
         <Route path="/services/light-lux-calibration" element={<LightLuxCalibration />} />
         <Route path="/services/flow-equipment-calibration" element={<FlowEquipmentCalibration />} />
         <Route path="/services/electrical-test-calibration" element={<ElectricalTestCalibration />} />
         <Route path="/services/force-calibration" element={<ForceCalibration />} />
-        <Route path="/services/construction-calibration" element={<ConstructionCalibration />} />
+        <Route path="/services/glassware-calibration" element={<GlasswareCalibration />} />
         <Route path="/services/line-length-dimensions-calibration" element={<LineLengthCalibrationPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/contact" element={<ContactPage />} />
