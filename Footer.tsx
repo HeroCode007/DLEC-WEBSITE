@@ -1,7 +1,7 @@
 import { sizeOf } from './imageAttrs';
 import { Link } from 'react-router-dom';
 import { FaFacebookF, FaWhatsapp } from 'react-icons/fa';
-import { Phone, Mail, MapPin, Clock, ShieldCheck, ArrowRight } from 'lucide-react';
+import { Phone, Mail, MapPin, Clock, ShieldCheck } from 'lucide-react';
 import { PAGES } from './pages';
 import { SERVICES } from './services';
 import {
@@ -87,9 +87,6 @@ const Footer = () => {
                 <Link to="/contact" className={linkCls}>Contact</Link>
               </li>
               <li>
-                <Link to="/contact#quote" className={linkCls}>Get a quote</Link>
-              </li>
-              <li>
                 <Link to={PAGES.privacy.path} className={linkCls}>Privacy Policy</Link>
               </li>
               <li>
@@ -165,14 +162,8 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col items-start justify-between gap-6 rounded-2xl border border-white/10 bg-white/5 p-6 md:flex-row md:items-center">
-          <p className="font-display text-lg font-semibold text-white">Need instruments calibrated? Tell us what you have.</p>
-          <Link to="/contact#quote" className="btn-accent">
-            Get a Quote <ArrowRight size={18} aria-hidden="true" />
-          </Link>
-        </div>
 
-        <div className="mt-10 border-t border-white/10 pt-6 text-xs text-brand-100/60">
+        <div className="mt-14 border-t border-white/10 pt-6 text-xs text-brand-100/60">
           <p>&copy; {new Date().getFullYear()} {COMPANY.name}. All rights reserved.</p>
         </div>
       </div>

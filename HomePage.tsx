@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Award, BadgeCheck, Building2, CalendarClock, Layers, Quote, ShieldCheck, Gauge as GaugeIcon } from 'lucide-react';
+import { Award, BadgeCheck, Building2, CalendarClock, Layers, Quote, ShieldCheck, Gauge as GaugeIcon } from 'lucide-react';
 import Seo from './Seo';
 import { PAGES } from './pages';
 import Reveal, { RevealGroup, RevealItem } from './Reveal';
@@ -92,11 +92,6 @@ const HomePage = () => (
           intro="One point of contact from your first message to the signed certificate."
         />
         <ProcessSteps steps={PROCESS} />
-        <Reveal className="mt-14 text-center" delay={0.2}>
-          <Link to="/contact#quote" className="btn-primary btn-shine">
-            Start with a quote <ArrowRight size={18} aria-hidden="true" />
-          </Link>
-        </Reveal>
       </div>
     </section>
 

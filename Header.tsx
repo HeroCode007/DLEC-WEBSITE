@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { sizeOf } from './imageAttrs';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Menu, X, ChevronDown, Phone, ArrowRight } from 'lucide-react';
+import { Menu, X, ChevronDown, Phone } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { FaWhatsapp } from 'react-icons/fa';
 import { SERVICES, SERVICE_GROUPS } from './services';
@@ -23,6 +23,9 @@ const Header = () => {
   const location = useLocation();
   const dropdownRef = useRef<HTMLDivElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout>>();
+  // True while the menu is open only because the pointer is over it. A click
+  // then keeps it open instead of closing it straight away.
+  const openedByHover = useRef(false);
 
   const isServicePage = location.pathname.startsWith('/services/');
 
@@ -63,13 +66,24 @@ const Header = () => {
 
   const openMenu = () => {
     clearTimeout(closeTimer.current);
+    if (!isServicesOpen) openedByHover.current = true;
     setIsServicesOpen(true);
   };
   const closeMenuSoon = () => {
-    closeTimer.current = setTimeout(() => setIsServicesOpen(false), 150);
+    closeTimer.current = setTimeout(() => setIsServicesOpen(false), 200);
+  };
+  const onServicesClick = () => {
+    clearTimeout(closeTimer.current);
+    if (isServicesOpen && openedByHover.current) {
+      openedByHover.current = false;
+      return;
+    }
+    openedByHover.current = false;
+    setIsServicesOpen((p) => !p);
   };
 
   return (
+    <>
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         isScrolled || isMenuOpen
@@ -104,30 +118,31 @@ const Header = () => {
           </Link>
 
           {/* Desktop nav */}
-          <nav className="hidden items-center gap-7 lg:flex" aria-label="Main">
+          <nav className="hidden h-full items-center gap-7 lg:flex" aria-label="Main">
             <NavLink to="/" end className={navLink}>
               Home
             </NavLink>
-            <div ref={dropdownRef} className="relative" onMouseEnter={openMenu} onMouseLeave={closeMenuSoon}>
+            <div ref={dropdownRef} className="flex h-full items-center" onMouseEnter={openMenu} onMouseLeave={closeMenuSoon}>
               <button
                 type="button"
                 className={navLink({ isActive: isServicePage }) + ' flex items-center gap-1'}
                 aria-expanded={isServicesOpen}
                 aria-controls="services-menu"
-                onClick={() => setIsServicesOpen((p) => !p)}
+                onClick={onServicesClick}
               >
                 Services
                 <ChevronDown size={16} className={`transition-transform duration-300 ${isServicesOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
               </button>
               <AnimatePresence>
                 {isServicesOpen && (
+                  <div className="absolute inset-x-0 top-full z-50 flex justify-center pt-2">
                   <motion.div
                     id="services-menu"
                     initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 8 }}
                     transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                    className="absolute left-1/2 top-full z-50 mt-3 w-[min(56rem,calc(100vw-3rem))] -translate-x-1/2"
+                    className="w-full max-w-[56rem]"
                   >
                     <div className="grid grid-cols-[1fr_1fr_1fr_15rem] overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xl">
                       {SERVICE_GROUPS.map((g) => (
@@ -164,9 +179,14 @@ const Header = () => {
                           <p className="mt-2 text-sm text-brand-100">Send us your instrument list and we'll advise.</p>
                         </div>
                         <div className="relative mt-6 space-y-2">
-                          <Link to="/contact#quote" className="btn-accent w-full py-2.5 text-sm">
-                            Get a Quote <ArrowRight size={16} aria-hidden="true" />
-                          </Link>
+                          <a
+                            href={whatsappHref('Hello DLEC, which calibration service do I need for my instruments?')}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn-whatsapp w-full py-2.5 text-sm"
+                          >
+                            <FaWhatsapp size={16} aria-hidden="true" /> Ask on WhatsApp
+                          </a>
                           <a href={telHref} className="btn-ghost-light w-full py-2.5 text-sm">
                             <Phone size={15} aria-hidden="true" /> {CONTACT.phoneDisplay}
                           </a>
@@ -174,6 +194,7 @@ const Header = () => {
                       </div>
                     </div>
                   </motion.div>
+                  </div>
                 )}
               </AnimatePresence>
             </div>
@@ -221,6 +242,7 @@ const Header = () => {
         </div>
       </div>
 
+    </header>
       {/* Mobile menu: full height, scrollable */}
       <AnimatePresence>
         {isMenuOpen && (
@@ -231,7 +253,7 @@ const Header = () => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-x-0 bottom-0 top-16 overflow-y-auto bg-white px-4 pb-28 pt-4 lg:hidden"
+            className="fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto bg-white px-4 pb-28 pt-4 lg:hidden"
           >
             <ul className="space-y-1 text-lg font-medium">
               {[
@@ -279,9 +301,9 @@ const Header = () => {
               </div>
             ))}
             <div className="mt-8 grid gap-3 sm:grid-cols-2">
-              <Link to="/contact#quote" className="btn-accent">
-                Get a Quote <ArrowRight size={18} aria-hidden="true" />
-              </Link>
+              <a href={telHref} className="btn-primary">
+                <Phone size={18} aria-hidden="true" /> {CONTACT.phoneDisplay}
+              </a>
               <a href={whatsappHref(DEFAULT_WHATSAPP_MESSAGE)} target="_blank" rel="noopener noreferrer" className="btn-whatsapp">
                 <FaWhatsapp size={18} aria-hidden="true" /> WhatsApp
               </a>
@@ -290,7 +312,7 @@ const Header = () => {
           </motion.nav>
         )}
       </AnimatePresence>
-    </header>
+    </>
   );
 };
 
