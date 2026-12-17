@@ -12,7 +12,7 @@ import {
   Gauge
 } from 'lucide-react';
 
-// TODO(DLEC sign-off): this page claims "ISO 9001:2015 certified" (meta + hero).
+// "ISO 9001:2015 certified" claims on this page were confirmed by DLEC (17 Dec 2026).
 const HomePage = () => {
   useEffect(() => {
     AOS.init({
@@ -185,7 +185,7 @@ path: "/services/construction-calibration"
         </div>
       </section>
 
-      {/* Client logo wall (TODO(DLEC Phase 0 #5): confirm permission to show logos) */}
+      {/* Client logo wall (DLEC confirmed permission to show logos, 17 Dec 2026) */}
       {FLAGS.showClientLogos && <EminentCustomersSection />}
 
       {/* What Sets DLEC Apart Section */}

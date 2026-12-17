@@ -31,8 +31,8 @@ import {
 import { useAuth } from './AuthContext';
 import { useNavigate } from 'react-router-dom';
 
-// TODO(DLEC sign-off): this file makes certification claims (ISO / accredited / NIST / ASTM).
-// Check each against DLEC's real certificates. Full list: docs/PHASE1_NOTES.md
+// Certification wording checked against DLEC's answers (17 Dec 2026): ISO 9001:2015 held,
+// ISO/IEC 17025 in progress, never "accredited". See docs/PHASE1_NOTES.md
 
 export const AdminCertificatesDashboard = () => {
   const [savedCerts, setSavedCerts] = useState<Certificate[]>([]);

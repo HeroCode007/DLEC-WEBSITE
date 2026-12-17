@@ -143,7 +143,7 @@ const CustomerCentricApproach = () => {
       </div>
       </motion.section>
 
-      {/* Client logo wall (TODO(DLEC Phase 0 #5): confirm permission to show logos) */}
+      {/* Client logo wall (DLEC confirmed permission to show logos, 17 Dec 2026) */}
       {FLAGS.showClientLogos && <EminentCustomersSection showGridOnly />}
     </>
   );

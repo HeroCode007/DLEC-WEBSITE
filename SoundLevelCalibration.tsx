@@ -4,8 +4,8 @@ import { Link } from 'react-router-dom';
 import { Volume2, CheckCircle, Clock, Award, ArrowRight, Phone, Shield } from 'lucide-react';
 import { telHref } from './siteConfig';
 
-// TODO(DLEC sign-off): this file makes certification claims (ISO / accredited / NIST / ASTM).
-// Check each against DLEC's real certificates. Full list: docs/PHASE1_NOTES.md
+// TODO(DLEC): this file still mentions NIST; DLEC listed PCSIR and NPL as traceability.
+// Certification wording was checked on 17 Dec 2026. See docs/PHASE1_NOTES.md
 
 const SoundLevelCalibration = () => {
   const equipment = [

@@ -4,8 +4,8 @@ import { Link } from 'react-router-dom';
 import { Gauge, CheckCircle, Clock, Award, ArrowRight, Phone } from 'lucide-react';
 import { telHref } from './siteConfig';
 
-// TODO(DLEC sign-off): this file makes certification claims (ISO / accredited / NIST / ASTM).
-// Check each against DLEC's real certificates. Full list: docs/PHASE1_NOTES.md
+// Certification wording checked against DLEC's answers (17 Dec 2026): ISO 9001:2015 held,
+// ISO/IEC 17025 in progress, never "accredited". See docs/PHASE1_NOTES.md
 
 const PressureCalibration = () => {
   const equipment = [
@@ -126,8 +126,8 @@ const PressureCalibration = () => {
                 <div className="flex items-start gap-4">
                   <Award className="text-blue-600 mt-1" size={24} />
                   <div>
-                    <h3 className="font-semibold text-gray-900 mb-2">ISO Certified Calibration</h3>
-                    <p className="text-gray-600">Calibrations performed to ISO 17025 standards ensuring global compliance and accuracy.</p>
+                    <h3 className="font-semibold text-gray-900 mb-2">ISO 9001:2015 Certified Calibration</h3>
+                    <p className="text-gray-600">Calibrations performed under our ISO 9001:2015 quality system, traceable to PCSIR and NPL. ISO/IEC 17025 is in progress.</p>
                   </div>
                 </div>
                 

@@ -13,8 +13,8 @@ import {
 } from 'lucide-react';
 import { telHref } from './siteConfig';
 
-// TODO(DLEC sign-off): this file makes certification claims (ISO / accredited / NIST / ASTM).
-// Check each against DLEC's real certificates. Full list: docs/PHASE1_NOTES.md
+// Certification wording checked against DLEC's answers (17 Dec 2026): ISO 9001:2015 held,
+// ISO/IEC 17025 in progress, never "accredited". See docs/PHASE1_NOTES.md
 
 const GlasswareCalibration = () => {
   const equipment = [
@@ -70,7 +70,7 @@ const GlasswareCalibration = () => {
                 Glassware <span className="text-indigo-600">Calibration Services</span>
               </h1>
               <p className="text-xl text-gray-600 mb-8 leading-relaxed">
-                Accredited calibration, maintenance, and documentation for volumetric glassware used in laboratories across pharmaceutical, chemical, and industrial sectors.
+                Traceable calibration, maintenance, and documentation for volumetric glassware used in laboratories across pharmaceutical, chemical, and industrial sectors.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Link
