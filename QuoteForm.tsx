@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
 import { Calendar, CheckCircle, AlertCircle } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
+import { Link } from 'react-router-dom';
 import { SERVICES } from './services';
+import { PAGES } from './pages';
 import { CONTACT, whatsappHref, mailtoHref, telHref, DEFAULT_WHATSAPP_MESSAGE, QUOTE_FORM_ENDPOINT } from './siteConfig';
 
 // Where quote requests are sent: DLEC's Formspree form from siteConfig.ts.
@@ -255,7 +257,8 @@ const QuoteForm: React.FC<{ defaultService?: string }> = ({ defaultService = '' 
       <div className="flex items-start gap-3">
         <input id="terms" type="checkbox" name="terms" required className="mt-1 w-4 h-4 text-blue-600 border-gray-300 rounded" />
         <label htmlFor="terms" className="text-sm text-gray-600">
-          I agree to be contacted by DLEC about this request. *
+          I agree to be contacted by DLEC about this request (see our{' '}
+          <Link to={PAGES.privacy.path} className="text-blue-700 underline">Privacy Policy</Link>). *
         </label>
       </div>
 

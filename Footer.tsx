@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { FaFacebookF, FaWhatsapp, FaEnvelope, FaPhoneAlt } from 'react-icons/fa';
+import { PAGES } from './pages';
 import { COMPANY, CONTACT, HOURS, CERTIFICATIONS, telHref, tel2Href, mailtoHref, whatsappHref } from './siteConfig';
 
 const Footer = () => {
@@ -101,6 +102,10 @@ const Footer = () => {
         {/* Footer Bottom */}
         <div className="border-t border-gray-800 pt-4 text-center text-gray-500 text-xs">
           <p>&copy; {new Date().getFullYear()} Direct Line Engineering Corporation. All rights reserved.</p>
+          <p className="mt-2 space-x-4">
+            <Link to={PAGES.privacy.path} className="hover:text-white">Privacy Policy</Link>
+            <Link to={PAGES.terms.path} className="hover:text-white">Terms of Use</Link>
+          </p>
         </div>
       </div>
     </footer>

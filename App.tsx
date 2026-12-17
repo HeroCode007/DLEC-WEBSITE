@@ -22,6 +22,8 @@ const GlasswareCalibration = lazy(() => import('./GlasswareCalibration'));
 const LineLengthCalibrationPage = lazy(() => import('./LineLengthCalibrationPage'));
 const AboutPage = lazy(() => import('./AboutPage'));
 const ContactPage = lazy(() => import('./ContactPage'));
+const PrivacyPolicyPage = lazy(() => import('./PrivacyPolicyPage'));
+const TermsPage = lazy(() => import('./TermsPage'));
 const NotFoundPage = lazy(() => import('./NotFoundPage'));
 
 // Admin panel and certificate verification are lazy-loaded and gated behind
@@ -75,6 +77,8 @@ const PublicSite = () => (
         <Route path={PAGES.lineLength.path} element={<LineLengthCalibrationPage />} />
         <Route path={PAGES.about.path} element={<AboutPage />} />
         <Route path={PAGES.contact.path} element={<ContactPage />} />
+        <Route path={PAGES.privacy.path} element={<PrivacyPolicyPage />} />
+        <Route path={PAGES.terms.path} element={<TermsPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </Suspense>
