@@ -3,55 +3,82 @@
 Branch `3.0` was started from GitHub `main` at commit `6ec3421`.
 Any uncommitted changes on the local PC are **not** in this branch.
 
-## 1. Things to fill in or confirm (Phase 0)
+## 1. Contact details, hours and flags
 
 All of these live in **`siteConfig.ts`**. Change them there once and the
 header, footer, Contact page, quote form, 404 page, service pages,
 certificate page and the JSON-LD in `index.html` all update together.
 
+Confirmed by DLEC on 17 Dec 2026:
+
+| Item | Value |
+|---|---|
+| Primary phone / WhatsApp | `0321-4182021` (`+923214182021`) |
+| Second phone | `0300-4961239` (`+923004961239`), shown in footer and on the Contact page |
+| Email | `mail.dlec@gmail.com` (the old `calibrations.dlec@gmail.com` is no longer shown) |
+| Hours | Mon–Sat 9:00 AM – 5:00 PM PKT, Sunday closed. Also in the JSON-LD as `openingHoursSpecification`. |
+| `FLAGS.showClientLogos` | `true`: DLEC has permission to show the client logos. |
+
+Still open:
+
 | Item | Current value | Why it's marked |
 |---|---|---|
-| Phone / WhatsApp | `0321-4182021` (`+923214182021`) | Already used everywhere on 2.0, in three formats. Confirm it's the official number. |
-| Email | `mail.dlec@gmail.com` | 2.0 showed this in the footer, JSON-LD and certificate page, and `calibrations.dlec@gmail.com` on the Contact page. Pick one. |
-| Hours | Mon–Sat 9:00 AM – 5:00 PM PKT, Sunday closed | Same hours 2.0 showed (it said "PST"). Confirm. |
 | `FLAGS.emergency247` | `false` | 2.0 claimed "Emergency calibration services available 24/7". Hidden until DLEC confirms; set to `true` to bring it back. |
-| `FLAGS.showClientLogos` | `true` | The 34 client logos now show on Home and About. **Set to `false` before going live unless DLEC has permission to show them.** |
 | `OG_IMAGE` | `/og-image.png` (logo + name, 1200×630) | Replace with a branded image or real lab photo later. |
 
 ## 2. Quote form setup
 
-The form in `QuoteForm.tsx` sends to the URL in the environment variable
-**`VITE_QUOTE_FORM_ENDPOINT`**.
+The form in `QuoteForm.tsx` posts to DLEC's Formspree form,
+**`https://formspree.io/f/xjkopwjn`**, set as `QUOTE_FORM_ENDPOINT` in
+`siteConfig.ts`. No Vercel setting is needed. The form ID is public by design.
 
-1. Create a free form at formspree.io (sign in with the DLEC email you want quotes to go to).
-2. Copy the form URL, e.g. `https://formspree.io/f/abcdwxyz`.
-3. In Vercel → Project Settings → Environment Variables, add
-   `VITE_QUOTE_FORM_ENDPOINT` = that URL (Production and Preview), then redeploy.
-   For local testing, put it in `.env.local`.
+- The Formspree form must be owned by, and deliver to, **mail.dlec@gmail.com**.
+  Check this in the Formspree dashboard. (Formspree may ask to confirm the
+  form on its first real submission.)
+- To use a different form without a code change, set `VITE_QUOTE_FORM_ENDPOINT`
+  in Vercel or `.env.local`; it overrides the default.
+- If the request fails, the page shows an error with WhatsApp, call and email
+  buttons. Spam protection is a hidden honeypot field (`_gotcha`, which
+  Formspree understands).
+- No test entries were sent to the form from this branch.
 
-Until it is set, the form still works: pressing **Request Quote** opens
-WhatsApp with the whole request filled in, and the page shows a
-"press send in WhatsApp" message. Spam protection is a hidden honeypot field
-(`_gotcha`, which Formspree also understands).
+## 3. Certification claims
 
-## 3. Certification claims needing DLEC sign-off
+DLEC confirmed (17 Dec 2026): **ISO 9001:2015 held**, **ISO/IEC 17025 in
+progress**, traceability "PCSIR, ASTM, NPL". The site must not call DLEC
+"accredited" until ISO/IEC 17025 is granted.
 
-No claim was added or removed. Each file below has a
-`TODO(DLEC sign-off)` comment. Line numbers are as of this branch.
+Changed on this branch:
 
-| Claim | Where |
-|---|---|
-| ISO 9001:2015 certified | `index.html` title, description, keywords, og:description (lines 10–16); `vite.config.ts` JSON-LD description; `HomePage.tsx` title, meta description, hero paragraph (92, 95, 111); `Footer.tsx` Certifications column (47); `ForceCalibration.tsx` (206); `EminentCustomersSection.tsx` intro (94); `CertificateVerifyPage.tsx` (120, 177, 310); `AdminCertificatesDashboard.tsx` header (361) |
-| "ISO Certified" / "ISO certified" | `ContactPage.tsx` Why Choose card (168); `TemperatureCalibration.tsx` meta (55); `WeighingScalesCalibration.tsx` meta (47) and card (215); `LineLengthCalibration.tsx` (129); `LineLengthCalibrationPage.tsx` "ISO Certification" card (108) |
-| ISO 17025 | `LineLengthCalibration.tsx` (130): "Calibrations performed to ISO 17025 standards" |
-| Accredited | `ConstructionCalibration.tsx` (Glassware) hero (73); `ForceCalibration.tsx` "Accredited Precision" (205) |
-| ASTM | `Footer.tsx` "ASTM Member" (48); `ForceCalibration.tsx` (307) |
-| NIST | `index.html` og:description (16); `WeighingScalesCalibration.tsx` "NIST Class F weights" (136); `SoundLevelCalibration.tsx` (156, 183) |
-| ISO compliance / ISO-compliant / ISO standards / ISO Quality System / ISO Verified | `TemperatureCalibration.tsx` (24, 138); `ElectricalTestCalibration.tsx` meta (55); `FlowEquipmentCalibration.tsx` (233); `LineLengthCalibrationPage.tsx` (35, 102); `SoundLevelCalibration.tsx` (23); `EminentCustomersSection.tsx` badge on every client card (237) |
-| "35+ industry leaders" (stat) | `EminentCustomersSection.tsx` (94); the list has 34 clients |
+| Where | Before | Now |
+|---|---|---|
+| `ConstructionCalibration.tsx` (Glassware) hero | "Accredited calibration, maintenance…" | "Traceable calibration, maintenance…" |
+| `ForceCalibration.tsx` feature card | "Accredited Precision" | "Certified Quality System" |
+| `LineLengthCalibration.tsx` (Pressure) | "ISO Certified Calibration" / "Calibrations performed to ISO 17025 standards" | "ISO 9001:2015 Certified Calibration" / "…under our ISO 9001:2015 quality system, traceable to PCSIR and NPL. ISO/IEC 17025 is in progress." |
+| `Footer.tsx` Certifications column | "ISO 9001:2015 Certified", "ASTM Member" | "ISO 9001:2015 Certified", "ISO/IEC 17025 (in progress)", "Traceable to PCSIR and NPL" |
+| `ContactPage.tsx` Why Choose card | "ISO Certified" | "ISO 9001:2015 Certified", traceable to PCSIR and NPL, 17025 in progress |
 
-Already hidden on 2.0 (inside commented-out sections, not shown on the
-site): `WeighingScalesCalibration.tsx` 136 and 172, `SoundLevelCalibration.tsx` 156 and 183.
+No page, meta tag or JSON-LD now says "accredited" or "ISO 17025" as held.
+
+**To confirm with DLEC: ASTM.** DLEC wrote "Traceable to PCSIR ASTM NPL".
+PCSIR and NPL are measurement institutes; ASTM publishes test standards and
+does not calibrate, so the site says "traceable to PCSIR and NPL" and keeps
+ASTM only where it describes standards followed (`ForceCalibration.tsx` 307:
+"Meet ASTM, ISO, and other international standards"). Change
+`CERTIFICATIONS.traceability` in `siteConfig.ts` if DLEC wants other wording.
+
+**NIST mentions left unchanged** (DLEC listed PCSIR and NPL, not NIST):
+
+- `index.html` og:description (line 16): "NIST & national standards traceable". This one is live (link previews).
+- `WeighingScalesCalibration.tsx` 136: "NIST Class F weights" (inside a commented-out section, not shown).
+- `SoundLevelCalibration.tsx` 156 and 183 (inside a commented-out section, not shown).
+
+**Other open items:**
+
+- "35+ industry leaders" (`EminentCustomersSection.tsx` 94): the list has 34 clients.
+- "ISO Verified" badge on every client card (`EminentCustomersSection.tsx`).
+- General "ISO compliance / ISO standards" wording on the Temperature,
+  Electrical, Flow, Line Length and Sound Level pages is unchanged.
 
 ## 4. Known limits
 

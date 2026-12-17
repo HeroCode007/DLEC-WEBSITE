@@ -2,15 +2,14 @@ import React, { useState } from 'react';
 import { Calendar, CheckCircle, AlertCircle } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
 import { SERVICES } from './services';
-import { CONTACT, whatsappHref, mailtoHref, telHref, DEFAULT_WHATSAPP_MESSAGE } from './siteConfig';
+import { CONTACT, whatsappHref, mailtoHref, telHref, DEFAULT_WHATSAPP_MESSAGE, QUOTE_FORM_ENDPOINT } from './siteConfig';
 
-// Where quote requests are sent.
-// Set VITE_QUOTE_FORM_ENDPOINT in Vercel (Project Settings > Environment Variables)
-// to a Formspree form URL, e.g. https://formspree.io/f/abcdwxyz
-// (free plan, no secret needed: the form ID is public by design).
-// While it is not set, the form still works: it opens WhatsApp with the request
+// Where quote requests are sent: DLEC's Formspree form from siteConfig.ts.
+// VITE_QUOTE_FORM_ENDPOINT (Vercel env var or .env.local) overrides it if set.
+// If both are empty the form still works: it opens WhatsApp with the request
 // filled in, so no lead is lost.
-const QUOTE_ENDPOINT = (import.meta.env.VITE_QUOTE_FORM_ENDPOINT as string | undefined)?.trim() || '';
+const QUOTE_ENDPOINT =
+  (import.meta.env.VITE_QUOTE_FORM_ENDPOINT as string | undefined)?.trim() || QUOTE_FORM_ENDPOINT;
 
 type Status = 'idle' | 'submitting' | 'success' | 'error' | 'whatsapp';
 
