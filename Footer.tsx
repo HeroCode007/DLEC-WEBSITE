@@ -1,4 +1,5 @@
 import React from 'react';
+import { sizeOf } from './imageAttrs';
 import { Link } from 'react-router-dom';
 import { FaFacebookF, FaWhatsapp, FaEnvelope, FaPhoneAlt } from 'react-icons/fa';
 import { PAGES } from './pages';
@@ -13,7 +14,8 @@ const Footer = () => {
           {/* Left: Logo and Name */}
           <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 w-full md:w-auto text-center sm:text-left">
             <img
-              src="/dleclogo.png"
+              src="/images/dlec-logo.png"
+              {...sizeOf('/images/dlec-logo')}
               alt="Direct Line Engineering Corporation Logo"
               className="h-24 w-auto object-contain border-2 border-white rounded-3xl shadow-md bg-white p-1"
             />

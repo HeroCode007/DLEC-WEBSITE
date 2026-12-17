@@ -1,4 +1,5 @@
 import React from 'react';
+import { HERO_IMG } from './imageAttrs';
 import Seo from './Seo';
 import { PAGES } from './pages';
 import { Link } from 'react-router-dom';
@@ -87,7 +88,8 @@ const LightLuxCalibration = () => {
               </div>
             </div>
             <div className="relative">
-              <img 
+              <img
+                {...HERO_IMG}
                 src="https://i.postimg.cc/WbjKpXbX/20250719-1447-Lux-and-Light-Meters-simple-compose-01k0h18464frnaszhc3mft2h2d.png" 
                 alt="Light meter calibration equipment" 
                 className="w-full h-auto object-cover rounded-lg shadow-2xl"

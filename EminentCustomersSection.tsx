@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { sizeOf, LAZY_IMG } from './imageAttrs';
 import { Award, Building2, Search, CheckCircle2, ShieldCheck, Factory, Image, Eye, X } from 'lucide-react';
 
 // Certification wording checked against DLEC's answers (17 Dec 2026): ISO 9001:2015 held,
@@ -13,40 +14,40 @@ export interface ClientPartner {
 }
 
 export const CLIENT_PARTNERS: ClientPartner[] = [
-  { name: 'Mughal Steel', category: 'Heavy Industry & Steel', tag: 'Steel Metallurgy', subtext: 'Quality Rebars & Steel', logoUrl: '/clients/mughal-steel.jpg' },
-  { name: 'NLC (National Logistics Cell)', category: 'Logistics & Infrastructure', tag: 'Logistics & Supply Chain', subtext: 'National Supply Infrastructure', logoUrl: '/clients/nlc.jpg' },
-  { name: 'K-Electric (KE)', category: 'Automotive & Energy', tag: 'Power Generation & Grid', subtext: 'Power Utility Leader', logoUrl: '/clients/ke.jpg' },
-  { name: 'Metaline Industries', category: 'Heavy Industry & Steel', tag: 'Metal Stamping & Dies', subtext: 'Precision Components', logoUrl: '/clients/metaline.jpg' },
-  { name: 'DG Cement', category: 'Heavy Industry & Steel', tag: 'Cement & Construction', subtext: 'Nishat Group Entity', logoUrl: '/clients/dg-cement.jpg' },
-  { name: 'PepsiCo International', category: 'Food & Beverage', tag: 'Beverage & Snacks', subtext: 'Global Food Giant', logoUrl: '/clients/pepsico.jpg' },
-  { name: 'Coca-Cola', category: 'Food & Beverage', tag: 'Beverage & Bottling', subtext: 'Global Beverage Leader', logoUrl: '/clients/coca-cola.jpg' },
-  { name: 'GlaxoSmithKline (GSK)', category: 'Pharmaceuticals & Health', tag: 'Pharma & Life Sciences', subtext: 'Global Healthcare', logoUrl: '/clients/gsk.jpg' },
-  { name: 'Atlas Honda', category: 'Automotive & Energy', tag: 'Automotive Manufacturing', subtext: 'Motorcycle & Power Products', logoUrl: '/clients/atlas-honda.jpg' },
-  { name: 'Descon Engineering', category: 'Heavy Industry & Steel', tag: 'Heavy Engineering', subtext: 'EPCC Industrial Partner', logoUrl: '/clients/descon.jpg' },
-  { name: 'FWO (Frontier Works Org)', category: 'Logistics & Infrastructure', tag: 'Defense & Infrastructure', subtext: 'Mega Civil Projects', logoUrl: '/clients/fwo.jpg' },
-  { name: 'Millat Tractors (MTL)', category: 'Automotive & Energy', tag: 'Agricultural Machinery', subtext: 'Massey Ferguson Manufacturer', logoUrl: '/clients/millat-tractors.jpg' },
-  { name: 'Al-Ghazi Tractors', category: 'Automotive & Energy', tag: 'Farm Machinery', subtext: 'CNH Industrial Partner', logoUrl: '/clients/alghazi.jpg' },
-  { name: 'PEL (Pak Elektron Limited)', category: 'Automotive & Energy', tag: 'Electrical & Appliances', subtext: 'Transformers & Electronics', logoUrl: '/clients/pel.jpg' },
-  { name: 'NESPAK', category: 'Logistics & Infrastructure', tag: 'Engineering Consultancy', subtext: 'National Engineering Services', logoUrl: '/clients/nespak.jpg' },
-  { name: 'Haleeb Foods', category: 'Food & Beverage', tag: 'Dairy & Beverages', subtext: 'Pioneer Dairy Producer', logoUrl: '/clients/haleeb-foods.jpg' },
-  { name: 'Gourmet Foods', category: 'Food & Beverage', tag: 'FMCG & Bakery', subtext: 'Food Processing Leader', logoUrl: '/clients/gourmet-foods.jpg' },
-  { name: 'Simply Sufi', category: 'Food & Beverage', tag: 'Poultry & Food Products', subtext: 'Premium Meat Processing', logoUrl: '/clients/simply-sufi.jpg' },
-  { name: 'Shezan International', category: 'Food & Beverage', tag: 'Juices & Food Processing', subtext: 'FMCG Pioneer', logoUrl: '/clients/shezan.jpg' },
-  { name: 'CCL Pharmaceuticals', category: 'Pharmaceuticals & Health', tag: 'Pharma Manufacturing', subtext: 'Healthcare Solutions', logoUrl: '/clients/ccl-pharma.jpg' },
-  { name: 'Saffron Pharmaceuticals', category: 'Pharmaceuticals & Health', tag: 'Medical Formulation', subtext: 'Quality Therapeutics', logoUrl: '/clients/saffron.jpg' },
-  { name: 'ICI Paints / AkzoNobel', category: 'Pharmaceuticals & Health', tag: 'Chemicals & Coatings', subtext: 'Performance Coatings', logoUrl: '/clients/ici-paints.jpg' },
-  { name: 'Brighto Paints', category: 'Pharmaceuticals & Health', tag: 'Paints & Finishes', subtext: 'Inspired by Nature', logoUrl: '/clients/brighto.jpg' },
-  { name: 'Sapphire Textiles', category: 'Textiles & Packaging', tag: 'Textile & Apparel', subtext: 'Premier Textile Group', logoUrl: '/clients/sapphire.jpg' },
-  { name: 'Kohinoor Mills', category: 'Textiles & Packaging', tag: 'Spinning & Weaving', subtext: 'Export Textile Manufacturer', logoUrl: '/clients/kohinoor.jpg' },
-  { name: 'US Denim', category: 'Textiles & Packaging', tag: 'Denim Manufacturing', subtext: 'Sustainable Apparel', logoUrl: '/clients/us-denim.jpg' },
-  { name: 'Urbansole', category: 'Textiles & Packaging', tag: 'Footwear & Retail', subtext: 'Fashion & Footwear', logoUrl: '/clients/urbansole.jpg' },
-  { name: 'Treet Corporation', category: 'Textiles & Packaging', tag: 'Personal Care & Packaging', subtext: 'Diversified Conglomerate', logoUrl: '/clients/treet-corporation.jpg' },
-  { name: 'Roshan Packages', category: 'Textiles & Packaging', tag: 'Corrugated Packaging', subtext: 'Flexible Packaging', logoUrl: '/clients/roshan-packages.jpg' },
-  { name: 'Tri-Pack Films Limited', category: 'Textiles & Packaging', tag: 'BOPP & CPP Films', subtext: 'Packaging Films Leader', logoUrl: '/clients/tripack.jpg' },
-  { name: 'Packaging Solutions', category: 'Textiles & Packaging', tag: 'Industrial Packaging', subtext: 'Custom Container Tech', logoUrl: '/clients/packaging-solutions.jpg' },
-  { name: 'IPAK (Packages Group)', category: 'Textiles & Packaging', tag: 'Flexible Packaging', subtext: 'International Packaging', logoUrl: '/clients/ipak.jpg' },
-  { name: 'EMCO Industries', category: 'Automotive & Energy', tag: 'High Voltage Insulators', subtext: 'Power Grid Components', logoUrl: '/clients/emco.jpg' },
-  { name: 'AFCO Steel', category: 'Heavy Industry & Steel', tag: 'Structural Steel', subtext: 'Construction Steel', logoUrl: '/clients/afco-steel.jpg' },
+  { name: 'Mughal Steel', category: 'Heavy Industry & Steel', tag: 'Steel Metallurgy', subtext: 'Quality Rebars & Steel', logoUrl: '/clients/mughal-steel.webp' },
+  { name: 'NLC (National Logistics Cell)', category: 'Logistics & Infrastructure', tag: 'Logistics & Supply Chain', subtext: 'National Supply Infrastructure', logoUrl: '/clients/nlc.webp' },
+  { name: 'K-Electric (KE)', category: 'Automotive & Energy', tag: 'Power Generation & Grid', subtext: 'Power Utility Leader', logoUrl: '/clients/ke.webp' },
+  { name: 'Metaline Industries', category: 'Heavy Industry & Steel', tag: 'Metal Stamping & Dies', subtext: 'Precision Components', logoUrl: '/clients/metaline.webp' },
+  { name: 'DG Cement', category: 'Heavy Industry & Steel', tag: 'Cement & Construction', subtext: 'Nishat Group Entity', logoUrl: '/clients/dg-cement.webp' },
+  { name: 'PepsiCo International', category: 'Food & Beverage', tag: 'Beverage & Snacks', subtext: 'Global Food Giant', logoUrl: '/clients/pepsico.webp' },
+  { name: 'Coca-Cola', category: 'Food & Beverage', tag: 'Beverage & Bottling', subtext: 'Global Beverage Leader', logoUrl: '/clients/coca-cola.webp' },
+  { name: 'GlaxoSmithKline (GSK)', category: 'Pharmaceuticals & Health', tag: 'Pharma & Life Sciences', subtext: 'Global Healthcare', logoUrl: '/clients/gsk.webp' },
+  { name: 'Atlas Honda', category: 'Automotive & Energy', tag: 'Automotive Manufacturing', subtext: 'Motorcycle & Power Products', logoUrl: '/clients/atlas-honda.webp' },
+  { name: 'Descon Engineering', category: 'Heavy Industry & Steel', tag: 'Heavy Engineering', subtext: 'EPCC Industrial Partner', logoUrl: '/clients/descon.webp' },
+  { name: 'FWO (Frontier Works Org)', category: 'Logistics & Infrastructure', tag: 'Defense & Infrastructure', subtext: 'Mega Civil Projects', logoUrl: '/clients/fwo.webp' },
+  { name: 'Millat Tractors (MTL)', category: 'Automotive & Energy', tag: 'Agricultural Machinery', subtext: 'Massey Ferguson Manufacturer', logoUrl: '/clients/millat-tractors.webp' },
+  { name: 'Al-Ghazi Tractors', category: 'Automotive & Energy', tag: 'Farm Machinery', subtext: 'CNH Industrial Partner', logoUrl: '/clients/alghazi.webp' },
+  { name: 'PEL (Pak Elektron Limited)', category: 'Automotive & Energy', tag: 'Electrical & Appliances', subtext: 'Transformers & Electronics', logoUrl: '/clients/pel.webp' },
+  { name: 'NESPAK', category: 'Logistics & Infrastructure', tag: 'Engineering Consultancy', subtext: 'National Engineering Services', logoUrl: '/clients/nespak.webp' },
+  { name: 'Haleeb Foods', category: 'Food & Beverage', tag: 'Dairy & Beverages', subtext: 'Pioneer Dairy Producer', logoUrl: '/clients/haleeb-foods.webp' },
+  { name: 'Gourmet Foods', category: 'Food & Beverage', tag: 'FMCG & Bakery', subtext: 'Food Processing Leader', logoUrl: '/clients/gourmet-foods.webp' },
+  { name: 'Simply Sufi', category: 'Food & Beverage', tag: 'Poultry & Food Products', subtext: 'Premium Meat Processing', logoUrl: '/clients/simply-sufi.webp' },
+  { name: 'Shezan International', category: 'Food & Beverage', tag: 'Juices & Food Processing', subtext: 'FMCG Pioneer', logoUrl: '/clients/shezan.webp' },
+  { name: 'CCL Pharmaceuticals', category: 'Pharmaceuticals & Health', tag: 'Pharma Manufacturing', subtext: 'Healthcare Solutions', logoUrl: '/clients/ccl-pharma.webp' },
+  { name: 'Saffron Pharmaceuticals', category: 'Pharmaceuticals & Health', tag: 'Medical Formulation', subtext: 'Quality Therapeutics', logoUrl: '/clients/saffron.webp' },
+  { name: 'ICI Paints / AkzoNobel', category: 'Pharmaceuticals & Health', tag: 'Chemicals & Coatings', subtext: 'Performance Coatings', logoUrl: '/clients/ici-paints.webp' },
+  { name: 'Brighto Paints', category: 'Pharmaceuticals & Health', tag: 'Paints & Finishes', subtext: 'Inspired by Nature', logoUrl: '/clients/brighto.webp' },
+  { name: 'Sapphire Textiles', category: 'Textiles & Packaging', tag: 'Textile & Apparel', subtext: 'Premier Textile Group', logoUrl: '/clients/sapphire.webp' },
+  { name: 'Kohinoor Mills', category: 'Textiles & Packaging', tag: 'Spinning & Weaving', subtext: 'Export Textile Manufacturer', logoUrl: '/clients/kohinoor.webp' },
+  { name: 'US Denim', category: 'Textiles & Packaging', tag: 'Denim Manufacturing', subtext: 'Sustainable Apparel', logoUrl: '/clients/us-denim.webp' },
+  { name: 'Urbansole', category: 'Textiles & Packaging', tag: 'Footwear & Retail', subtext: 'Fashion & Footwear', logoUrl: '/clients/urbansole.webp' },
+  { name: 'Treet Corporation', category: 'Textiles & Packaging', tag: 'Personal Care & Packaging', subtext: 'Diversified Conglomerate', logoUrl: '/clients/treet-corporation.webp' },
+  { name: 'Roshan Packages', category: 'Textiles & Packaging', tag: 'Corrugated Packaging', subtext: 'Flexible Packaging', logoUrl: '/clients/roshan-packages.webp' },
+  { name: 'Tri-Pack Films Limited', category: 'Textiles & Packaging', tag: 'BOPP & CPP Films', subtext: 'Packaging Films Leader', logoUrl: '/clients/tripack.webp' },
+  { name: 'Packaging Solutions', category: 'Textiles & Packaging', tag: 'Industrial Packaging', subtext: 'Custom Container Tech', logoUrl: '/clients/packaging-solutions.webp' },
+  { name: 'IPAK (Packages Group)', category: 'Textiles & Packaging', tag: 'Flexible Packaging', subtext: 'International Packaging', logoUrl: '/clients/ipak.webp' },
+  { name: 'EMCO Industries', category: 'Automotive & Energy', tag: 'High Voltage Insulators', subtext: 'Power Grid Components', logoUrl: '/clients/emco.webp' },
+  { name: 'AFCO Steel', category: 'Heavy Industry & Steel', tag: 'Structural Steel', subtext: 'Construction Steel', logoUrl: '/clients/afco-steel.webp' },
 ];
 
 const CATEGORIES = [
@@ -118,7 +119,7 @@ export const EminentCustomersSection: React.FC<{ showGridOnly?: boolean }> = ({ 
                     <div className="bg-white/5 hover:bg-white/15 border border-white/10 hover:border-blue-400/40 rounded-xl px-5 py-3.5 transition-all duration-300 backdrop-blur-md flex items-center gap-3 group shadow-lg">
                       {client.logoUrl ? (
                         <div className="w-14 h-9 rounded-lg bg-white p-1 flex items-center justify-center shadow-inner overflow-hidden">
-                          <img src={client.logoUrl} alt={client.name} className="max-h-full max-w-full object-contain" />
+                          <img src={client.logoUrl} alt={client.name} {...sizeOf(client.logoUrl.replace(/\.webp$/, ''))} {...LAZY_IMG} className="max-h-full max-w-full object-contain" />
                         </div>
                       ) : (
                         <div className="w-8 h-8 rounded-lg bg-blue-600/20 text-blue-400 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition-colors duration-300">
@@ -139,7 +140,7 @@ export const EminentCustomersSection: React.FC<{ showGridOnly?: boolean }> = ({ 
                     <div className="bg-white/5 hover:bg-white/15 border border-white/10 hover:border-blue-400/40 rounded-xl px-5 py-3.5 transition-all duration-300 backdrop-blur-md flex items-center gap-3 group shadow-lg">
                       {client.logoUrl ? (
                         <div className="w-14 h-9 rounded-lg bg-white p-1 flex items-center justify-center shadow-inner overflow-hidden">
-                          <img src={client.logoUrl} alt={client.name} className="max-h-full max-w-full object-contain" />
+                          <img src={client.logoUrl} alt={client.name} {...sizeOf(client.logoUrl.replace(/\.webp$/, ''))} {...LAZY_IMG} className="max-h-full max-w-full object-contain" />
                         </div>
                       ) : (
                         <div className="w-8 h-8 rounded-lg bg-blue-600/20 text-blue-400 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition-colors duration-300">
@@ -219,6 +220,8 @@ export const EminentCustomersSection: React.FC<{ showGridOnly?: boolean }> = ({ 
                     <img
                       src={client.logoUrl}
                       alt={client.name}
+                      {...sizeOf(client.logoUrl.replace(/\.webp$/, ''))}
+                      {...LAZY_IMG}
                       className="max-h-full max-w-full object-contain grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300"
                     />
                   </div>
@@ -263,11 +266,16 @@ export const EminentCustomersSection: React.FC<{ showGridOnly?: boolean }> = ({ 
             </div>
 
             <div className="bg-white rounded-2xl p-2 shadow-inner overflow-hidden">
-              <img
-                src="/clients/eminent-customers-sheet.jpg"
-                alt="DLEC Eminent Customers Sheet"
-                className="w-full h-auto object-contain rounded-xl"
-              />
+              <picture>
+                <source type="image/avif" srcSet="/images/eminent-customers-sheet.avif" />
+                <img
+                  src="/images/eminent-customers-sheet.webp"
+                  alt="DLEC Eminent Customers Sheet"
+                  {...sizeOf('/images/eminent-customers-sheet')}
+                  {...LAZY_IMG}
+                  className="w-full h-auto object-contain rounded-xl"
+                />
+              </picture>
             </div>
           </div>
         </div>

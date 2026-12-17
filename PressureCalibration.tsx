@@ -1,4 +1,5 @@
 import React from 'react';
+import { HERO_IMG } from './imageAttrs';
 import Seo from './Seo';
 import { PAGES } from './pages';
 import { Link } from 'react-router-dom';
@@ -73,7 +74,8 @@ const PressureCalibration = () => {
               </div>
             </div>
             <div className="relative">
-              <img 
+              <img
+                {...HERO_IMG}
                 src="https://i.postimg.cc/Wzzf6967/085c76ac-74d2-4fee-ae2d-8a69d9b3b963.png" 
                 alt="Pressure measurement calibration" 
                 className="w-full h-auto object-cover rounded-lg shadow-2xl"

@@ -1,4 +1,5 @@
 import React from 'react';
+import { HERO_IMG } from './imageAttrs';
 import Seo from './Seo';
 import { PAGES } from './pages';
 import { Link } from 'react-router-dom';
@@ -83,7 +84,8 @@ const SoundLevelCalibration = () => {
               </div>
             </div>
             <div className="relative">
-              <img 
+              <img
+                {...HERO_IMG}
                 src="https://i.postimg.cc/PxsTrY7h/1-Acoustic-Calibration.jpg" 
                 alt="Sound level meter calibration" 
                 className="w-full h-auto object-cover rounded-lg shadow-2xl"

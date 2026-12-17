@@ -355,7 +355,7 @@ export const AdminCertificatesDashboard = () => {
         {/* Header Navigation Bar */}
         <div className="bg-white rounded-2xl shadow-lg border border-gray-100 p-6 flex flex-col md:flex-row justify-between items-center gap-4">
           <div className="flex items-center gap-4">
-            <img src="https://i.postimg.cc/yNv6qThw/dleclogo.png" alt="DLEC Logo" className="h-12 object-contain" />
+            <img src="/images/dlec-logo.png" alt="DLEC Logo" className="h-12 object-contain" />
             <div>
               <h1 className="text-2xl font-bold text-gray-900">DLEC Calibration Dashboard 2.0</h1>
               <p className="text-sm text-gray-500">ISO 9001:2015 Certificate & Calibration Management</p>

@@ -1,4 +1,5 @@
 import React from 'react';
+import { HERO_IMG } from './imageAttrs';
 import Seo from './Seo';
 import { PAGES } from './pages';
 import { Link } from 'react-router-dom';
@@ -100,6 +101,7 @@ const FlowEquipmentCalibration = () => {
               className="relative"
             >
               <img
+                {...HERO_IMG}
                 src="https://i.postimg.cc/fTrxqRFm/flowmeter-calibration-service.jpg"
                 alt="Flow meter calibration equipment"
                 className="w-full h-96 object-cover rounded-lg shadow-2xl"

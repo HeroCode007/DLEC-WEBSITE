@@ -1,4 +1,5 @@
 import React from 'react';
+import { HERO_IMG } from './imageAttrs';
 import Seo from './Seo';
 import { PAGES } from './pages';
 import { Link } from 'react-router-dom';
@@ -99,7 +100,8 @@ const ForceCalibration = () => {
 
             </div>
             <div className="relative">
-              <img 
+              <img
+                {...HERO_IMG}
                 src="https://i.postimg.cc/FFbn78Rw/20250715-1545-Calibration-with-Load-Cell-simple-compose-01k06txf6kf0998varygsq0sfm.png" 
                 alt="Force calibration testing equipment" 
                 className="w-full h-96 object-cover rounded-lg shadow-2xl"

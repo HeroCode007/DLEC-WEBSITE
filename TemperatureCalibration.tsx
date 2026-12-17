@@ -1,4 +1,5 @@
 import React from 'react';
+import { HERO_IMG } from './imageAttrs';
 import Seo from './Seo';
 import { PAGES } from './pages';
 import { Link } from 'react-router-dom';
@@ -81,7 +82,8 @@ const TemperatureCalibration = () => {
               </div>
             </div>
             <div className="relative">
-              <img 
+              <img
+                {...HERO_IMG}
                 src="https://i.postimg.cc/zfkfN08Z/Leonardo-Phoenix-10-A-highly-detailed-and-realistic-illustrati-0.jpg" 
                 alt="Temperature calibration equipment" 
                 className="w-full h-auto object-cover rounded-lg shadow-lg"

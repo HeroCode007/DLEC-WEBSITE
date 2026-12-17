@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { sizeOf } from './imageAttrs';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, ChevronDown } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -52,9 +53,10 @@ const Header = () => {
           {/* Logo + Name */}
           <Link to="/" className="flex items-center gap-2 min-w-0 max-w-[85%] sm:max-w-none">
             <img
-              src="https://i.postimg.cc/yNv6qThw/dleclogo.png"
+              src="/images/dlec-logo.png"
+              {...sizeOf('/images/dlec-logo')}
               alt="DLEC Logo"
-              className={`object-contain transition-all duration-300 ${
+              className={`w-auto object-contain transition-all duration-300 ${
                 isScrolled ? 'h-12 sm:h-14' : 'h-16 sm:h-20'
               }`}
             />

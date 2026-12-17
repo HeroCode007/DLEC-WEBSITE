@@ -1,4 +1,5 @@
 import Seo from './Seo';
+import { HERO_IMG } from './imageAttrs';
 import { PAGES } from './pages';
 import Reveal from './Reveal';
 import { Link } from 'react-router-dom';
@@ -109,7 +110,8 @@ path: "/services/glassware-calibration"
               </div>
             </div>
             <div className="relative">
-              <img 
+              <img
+                {...HERO_IMG}
                 src="https://i.postimg.cc/Ls2KBnMN/main.jpg" 
                 alt="Engineer calibrating equipment in a professional lab" 
                 className="w-full h-[22rem] object-cover rounded-lg shadow-2xl"

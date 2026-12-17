@@ -1,4 +1,5 @@
 import React from 'react';
+import { HERO_IMG } from './imageAttrs';
 import Seo from './Seo';
 import { PAGES } from './pages';
 import { Link } from 'react-router-dom';
@@ -73,7 +74,8 @@ const WeighingScalesCalibration = () => {
               </div>
             </div>
             <div className="relative">
-              <img 
+              <img
+                {...HERO_IMG}
                 src="https://i.postimg.cc/1RvZnknf/weigh.jpg" 
                 alt="Precision scale calibration" 
                 className="w-full h-96 object-cover rounded-lg shadow-2xl"

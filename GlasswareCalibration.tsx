@@ -1,4 +1,5 @@
 import React from 'react';
+import { HERO_IMG } from './imageAttrs';
 import Seo from './Seo';
 import { PAGES } from './pages';
 import { Link } from 'react-router-dom';
@@ -82,6 +83,7 @@ const GlasswareCalibration = () => {
             </div>
             <div className="relative">
               <img
+                {...HERO_IMG}
                 src="https://i.postimg.cc/XYT94NwF/Banner-2-1-scaled.jpg"
                 alt="Glassware calibration in laboratory"
                 className="w-full h-auto object-cover rounded-lg shadow-2xl"

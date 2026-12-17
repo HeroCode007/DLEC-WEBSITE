@@ -1,4 +1,5 @@
 import React from 'react';
+import { HERO_IMG } from './imageAttrs';
 import Seo from './Seo';
 import { PAGES } from './pages';
 import { Link } from 'react-router-dom';
@@ -36,6 +37,7 @@ const LineLengthCalibrationPage = () => {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
           <div>
             <img
+              {...HERO_IMG}
               src="https://i.postimg.cc/MKXGkBLk/Dimens.png"
               alt="Technician calibrating vernier caliper with standard block"
               className="rounded-xl shadow-lg w-full object-cover"

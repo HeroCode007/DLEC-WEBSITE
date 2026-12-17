@@ -110,7 +110,7 @@ const CertificateVerifyPage = () => {
         {/* Main Card Header */}
         <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-gray-100 text-center print:shadow-none print:border-none">
           <img
-            src="https://i.postimg.cc/yNv6qThw/dleclogo.png"
+            src="/images/dlec-logo.png"
             alt="DLEC Logo"
             className="h-16 mx-auto mb-4 object-contain"
           />

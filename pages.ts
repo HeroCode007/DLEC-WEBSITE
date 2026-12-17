@@ -28,8 +28,6 @@ export interface PageMeta {
   service?: ServiceSchema;
   /** Keep out of search results and the sitemap */
   noindex?: boolean;
-  /** Hero image to preload on this page (path under /images, without extension) */
-  heroImage?: string;
 }
 
 export const PAGES = {
@@ -40,7 +38,6 @@ export const PAGES = {
       'Looking for professional calibration services in Lahore? DLEC is an ISO 9001:2015 certified company providing high-accuracy temperature, scale, pressure, electrical, and force calibration. On-site & lab services.',
     breadcrumb: 'Home',
     source: 'HomePage.tsx',
-    heroImage: '/images/home-hero',
   },
   about: {
     path: '/about',
@@ -65,7 +62,6 @@ export const PAGES = {
     breadcrumb: 'Temperature Calibration',
     source: 'TemperatureCalibration.tsx',
     service: { serviceType: 'Temperature calibration' },
-    heroImage: '/images/temperature',
   },
   pressure: {
     path: '/services/pressure-calibration',
@@ -75,7 +71,6 @@ export const PAGES = {
     breadcrumb: 'Pressure Calibration',
     source: 'PressureCalibration.tsx',
     service: { serviceType: 'Pressure calibration' },
-    heroImage: '/images/pressure',
   },
   weighing: {
     path: '/services/weighing-scales-calibration',
@@ -85,7 +80,6 @@ export const PAGES = {
     breadcrumb: 'Weighing & Scales Calibration',
     source: 'WeighingScalesCalibration.tsx',
     service: { serviceType: 'Weighing scale and balance calibration' },
-    heroImage: '/images/weighing',
   },
   sound: {
     path: '/services/sound-level-calibration',
@@ -95,7 +89,6 @@ export const PAGES = {
     breadcrumb: 'Sound Level Calibration',
     source: 'SoundLevelCalibration.tsx',
     service: { serviceType: 'Sound level meter calibration' },
-    heroImage: '/images/sound',
   },
   light: {
     path: '/services/light-lux-calibration',
@@ -105,7 +98,6 @@ export const PAGES = {
     breadcrumb: 'Light/Lux Meter Calibration',
     source: 'LightLuxCalibration.tsx',
     service: { serviceType: 'Lux meter calibration' },
-    heroImage: '/images/light-lux',
   },
   flow: {
     path: '/services/flow-equipment-calibration',
@@ -115,7 +107,6 @@ export const PAGES = {
     breadcrumb: 'Flow Equipment Calibration',
     source: 'FlowEquipmentCalibration.tsx',
     service: { serviceType: 'Flow meter calibration' },
-    heroImage: '/images/flow',
   },
   electrical: {
     path: '/services/electrical-test-calibration',
@@ -125,7 +116,6 @@ export const PAGES = {
     breadcrumb: 'Electrical Test Equipment Calibration',
     source: 'ElectricalTestCalibration.tsx',
     service: { serviceType: 'Electrical test equipment calibration' },
-    heroImage: '/images/electrical',
   },
   force: {
     path: '/services/force-calibration',
@@ -135,7 +125,6 @@ export const PAGES = {
     breadcrumb: 'Force Calibration',
     source: 'ForceCalibration.tsx',
     service: { serviceType: 'Force and load cell calibration' },
-    heroImage: '/images/force',
   },
   glassware: {
     path: '/services/glassware-calibration',
@@ -145,7 +134,6 @@ export const PAGES = {
     breadcrumb: 'Glassware Calibration',
     source: 'GlasswareCalibration.tsx',
     service: { serviceType: 'Laboratory glassware calibration' },
-    heroImage: '/images/glassware',
   },
   lineLength: {
     path: '/services/line-length-dimensions-calibration',
@@ -155,7 +143,6 @@ export const PAGES = {
     breadcrumb: 'Line Length & Dimensions Calibration',
     source: 'LineLengthCalibrationPage.tsx',
     service: { serviceType: 'Dimensional calibration' },
-    heroImage: '/images/line-length',
   },
   privacy: {
     path: '/privacy-policy',
