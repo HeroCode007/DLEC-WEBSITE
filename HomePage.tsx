@@ -1,240 +1,256 @@
-import Seo from './Seo';
-import { HERO_IMG } from './imageAttrs';
-import { PAGES } from './pages';
-import Reveal from './Reveal';
 import { Link } from 'react-router-dom';
-import EminentCustomersSection from './EminentCustomersSection';
-import { FLAGS } from './siteConfig';
+import { ArrowRight, Award, BadgeCheck, Building2, CalendarClock, Layers, Quote, ShieldCheck, Gauge as GaugeIcon } from 'lucide-react';
+import Seo from './Seo';
+import { PAGES } from './pages';
+import Reveal, { RevealGroup, RevealItem } from './Reveal';
+import { SERVICES } from './services';
 import {
-  ChevronRight,
-  ArrowRight,
-  Ruler,
-  Gauge
-} from 'lucide-react';
+  CERTIFICATE_IMAGES,
+  CERTIFICATIONS,
+  FLAGS,
+  STATS,
+  TESTIMONIALS,
+  VERIFY_CERTIFICATE_URL,
+} from './siteConfig';
+import HomeHero from './components/HomeHero';
+import StatBar, { type StatItem } from './components/StatBar';
+import SectionHeading from './components/SectionHeading';
+import ServiceCard from './components/ServiceCard';
+import ProcessSteps from './components/ProcessSteps';
+import LogoWall from './components/LogoWall';
+import CertBadge from './components/CertBadge';
+import FAQ from './components/FAQ';
+import CTABanner from './components/CTABanner';
+import SpotlightCard from './components/SpotlightCard';
+import { FAQS, INDUSTRIES, PROCESS, clientsIn } from './homeContent';
+import { LAZY_IMG } from './imageAttrs';
 
-// "ISO 9001:2015 certified" claims on this page were confirmed by DLEC (17 Dec 2026).
-const HomePage = () => {
-  const services = [
-    {
-      title: "Temperature Calibration",
-      description: "Precision calibration for thermocouples, medical freezers, autoclaves, data loggers, and temperature monitoring devices.",
-      icon: "🌡️",
-      path: "/services/temperature-calibration"
-    },
-  {
-  title: "Line Length & Dimensions Calibration",
-  description: "Precision calibration of rulers, calipers, micrometers, and length measuring instruments for dimensional accuracy.",
-  iconComponent: <Ruler size={36} className="text-blue-700" />,
-  path: "/services/line-length-dimensions-calibration"
-  },
+// Phase 3 homepage, in the 10 sections of the 3.0 plan:
+// 1 hero, 2 trust bar, 3 services, 4 how it works, 5 industries,
+// 6 client logos, 7 testimonials (hidden until DLEC sends them),
+// 8 certificates, 9 FAQ, 10 closing call to action.
+// Certification wording follows DLEC's answers (17 Dec 2026): ISO 9001:2015
+// held, ISO/IEC 17025 in progress, never "accredited".
 
-    {
-      title: "Pressure Calibration",
-      description: "Precise calibration of pressure gauges, manometers, and transducers for safe and accurate measurements.",
-      iconComponent: <Gauge size={36} className="text-blue-700" />,
-      path: "/services/pressure-calibration"
-    },
-    {
-      title: "Weighing & Scales Calibration",
-      description: "Laboratory balances, scales, and weights calibration with traceable certificates.",
-      icon: "⚖️",
-      path: "/services/weighing-scales-calibration"
-    },
-    {
-      title: "Sound Level Calibration",
-      description: "Sound meters and noise meters calibration to meet OSHA standards for workplace safety.",
-      icon: "🔊",
-      path: "/services/sound-level-calibration"
-    },
-    {
-      title: "Light/Lux Meter Calibration",
-      description: "Photometric light meters calibration for precise luminance measurements and OSHA compliance.",
-      icon: "💡",
-      path: "/services/light-lux-calibration"
-    },
-    {
-      title: "Flow Equipment Calibration",
-      description: "Flow meters and sensors calibration for water and fluid measurements, on-site or in-lab.",
-      icon: "🌊",
-      path: "/services/flow-equipment-calibration"
-    },
-    {
-      title: "Electrical Test Equipment Calibration",
-      description: "Multimeters, clamp meters, and electrical testers calibration for industry compliance.",
-      icon: "⚡",
-      path: "/services/electrical-test-calibration"
-    },
-    {
-      title: "Force Calibration",
-      description: "Load cells and force measurement devices calibration (5N to 2000kN) for testing applications.",
-      icon: "🔧",
-      path: "/services/force-calibration"
-    },
-    {
-title: "Glassware Calibration Services",
-description: "Accurate calibration, maintenance, and documentation for laboratory glassware and volumetric instruments.",
-icon: "⚗️",
-path: "/services/glassware-calibration"
-    }
-  ];
+const trustItems: StatItem[] = [
+  { icon: Award, value: CERTIFICATIONS.held, label: 'Certified quality system' },
+  ...(
+    [
+      [CalendarClock, STATS.years],
+      [Building2, STATS.clients],
+      [Layers, STATS.services],
+      [GaugeIcon, STATS.instruments],
+    ] as const
+  )
+    .filter(([, s]) => s.value !== null)
+    .map(([icon, s]) => ({ icon, value: s.value as number, suffix: s.suffix, label: s.label })),
+].slice(0, 4);
 
-  return (
-    <div className="pt-16">
-      <Seo page={PAGES.home} />
+const HomePage = () => (
+  <div className="pt-0">
+    <Seo page={PAGES.home} />
 
-      {/* Hero Section */}
-      <section className="bg-gradient-to-br from-blue-50 to-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
-              
-              <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight">
-                Precision <span className="text-blue-700">Calibration Services</span> in Lahore, Pakistan
-              </h1>
-              <p className="text-xl text-gray-600 mb-8 leading-relaxed">
-                Direct Line Engineering Corporation (DLEC) is your trusted ISO 9001:2015 certified calibration partner in Lahore. For over two decades, our expert technicians have delivered high-accuracy, traceable on-site and laboratory calibration services that guarantee absolute precision and industry compliance.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Link 
-                  to="/contact"
-                  className="bg-blue-700 text-white px-8 py-4 rounded-lg font-semibold hover:bg-blue-800 transition-colors duration-200 flex items-center justify-center gap-2"
-                >
-                  GET A QUOTE <ChevronRight size={20} />
-                </Link>
-                <a 
-                  href="#services"
-                  className="border border-blue-700 text-blue-700 px-8 py-4 rounded-lg font-semibold hover:bg-blue-50 transition-colors duration-200 text-center"
-                >
-                  View Services
-                </a>
-              </div>
-            </div>
-            <div className="relative">
-              <img
-                {...HERO_IMG}
-                src="https://i.postimg.cc/Ls2KBnMN/main.jpg" 
-                alt="Engineer calibrating equipment in a professional lab" 
-                className="w-full h-[22rem] object-cover rounded-lg shadow-2xl"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-blue-900/20 to-transparent rounded-lg"></div>
-            </div>
-          </div>
-        </div>
-      </section>
+    {/* 1. Hero */}
+    <HomeHero />
 
-      {/* Services Section */}
-      <section id="services" className="py-20 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Reveal className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Our Calibration Services</h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Comprehensive calibration solutions with both on-site and in-lab services, ensuring efficiency and traceability to national standards.
-            </p>
-          </Reveal>
+    {/* 2. Trust bar, overlapping the hero */}
+    <div className="container-site relative z-10 -mt-16 md:-mt-24">
+      <StatBar items={trustItems} />
+    </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {services.map((service, index) => (
-              <Reveal key={index} variant="zoom" delay={Math.min(index, 5) * 0.08}>
-              <Link 
-                to={service.path}
-                className="block h-full bg-white rounded-xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100 group"
-              >
-                <div className="text-4xl mb-4">
-                  {service.iconComponent || service.icon}
-                </div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-4 group-hover:text-blue-700 transition-colors duration-200">
-                  {service.title}
-                </h3>
-                <p className="text-gray-600 leading-relaxed mb-4">{service.description}</p>
-                <div className="flex items-center text-blue-700 font-medium group-hover:gap-2 transition-all duration-200">
-                  Learn More <ArrowRight size={16} className="ml-1 group-hover:translate-x-1 transition-transform duration-200" />
-                </div>
-              </Link>
-              </Reveal>
-            ))}
-          </div>
+    {/* 3. Services */}
+    <section id="services" className="section" aria-labelledby="services-title">
+      <div className="container-site">
+        <SectionHeading
+          id="services-title"
+          eyebrow="What we calibrate"
+          title={
+            <>
+              Ten calibration disciplines, <span className="text-brand-700">one trusted lab</span>
+            </>
+          }
+          intro="On-site and in-lab calibration with traceable certificates, so your instruments stay accurate and your audits stay clean."
+        />
+        <RevealGroup className="grid gap-6 md:grid-cols-2 lg:grid-cols-3" stagger={0.06}>
+          {SERVICES.map((s, i) => (
+            <RevealItem key={s.id} variant="zoom" className={i === SERVICES.length - 1 ? 'lg:col-start-2' : ''}>
+              <ServiceCard service={s} index={i} />
+            </RevealItem>
+          ))}
+        </RevealGroup>
+      </div>
+    </section>
 
-          <Reveal className="mt-16 bg-blue-700 rounded-2xl p-8 text-center text-white">
-            <h3 className="text-2xl font-bold mb-4">On-Site & Laboratory Services Available</h3>
-            <p className="text-lg mb-6 opacity-90">
-              Choose the convenience of on-site calibration or utilize our state-of-the-art laboratory facility for maximum precision and efficiency.
-            </p>
-            <Link 
-              to="/contact"
-              className="bg-white text-blue-700 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors duration-200 inline-block"
-            >
-              Schedule Service
-            </Link>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Client logo wall (DLEC confirmed permission to show logos, 17 Dec 2026) */}
-      {FLAGS.showClientLogos && <EminentCustomersSection />}
-
-      {/* What Sets DLEC Apart Section */}
-<section className="py-20 bg-white">
-  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <Reveal className="text-center mb-16">
-      <h2 className="text-3xl md:text-4xl font-bold text-gray-900">What Sets DLEC Apart?</h2>
-      <p className="text-xl text-gray-600 max-w-3xl mx-auto mt-4">
-        Discover the DLEC difference – where quality, precision, and client focus come together to deliver unmatched calibration services.
-      </p>
-    </Reveal>
-
-    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
-      {[
-        {
-          title: "Proven Expertise",
-
-          description: "With over two decades of experience, DLEC delivers calibration solutions that are both nationally and internationally traceable."
-        },
-        {
-          title: "Comprehensive Services",
-
-          description: "We calibrate electrical, temperature, pressure, force, weighing, sound, and light/lux devices—on-site or in-lab."
-        },
-        {
-          title: "Flexible Solutions",
-
-          description: "Choose between centralized lab or on-site calibration to minimize downtime and boost operational efficiency."
-        },
-        {
-          title: "Quality & Integrity",
-          description: "Every calibration, inspection, and load test is backed by a commitment to compliance and precision."
-        },
-        {
-          title: "Comprehensive Documentation",
-   
-          description: "From initial calibration to detailed reports, we help you stay audit-ready and compliant with quality standards."
-        },
-        {
-          title: "Customized Plans",
-
-          description: "Whether you're a startup or enterprise, we tailor calibration plans to meet your unique operational needs."
-        },
-        {
-          title: "Competitive Pricing",
-
-          description: "Enjoy world-class calibration services that respect your budget without compromising on quality."
-        }
-      ].map((item, index) => (
-        <Reveal 
-          key={index} 
-          className="bg-gray-50 rounded-xl p-6 shadow hover:shadow-lg transition duration-300" 
-          delay={Math.min(index, 5) * 0.08}
-        >
-
-          <h3 className="text-xl font-semibold text-gray-800 mb-2">{item.title}</h3>
-          <p className="text-gray-600">{item.description}</p>
+    {/* 4. How it works */}
+    <section className="section relative overflow-hidden bg-gray-50" aria-labelledby="process-title">
+      <div className="absolute inset-0 bg-grid mask-fade opacity-60" aria-hidden="true" />
+      <div className="container-site relative">
+        <SectionHeading
+          id="process-title"
+          eyebrow="How it works"
+          title="From request to certificate in four steps"
+          intro="One point of contact from your first message to the signed certificate."
+        />
+        <ProcessSteps steps={PROCESS} />
+        <Reveal className="mt-14 text-center" delay={0.2}>
+          <Link to="/contact#quote" className="btn-primary btn-shine">
+            Start with a quote <ArrowRight size={18} aria-hidden="true" />
+          </Link>
         </Reveal>
-      ))}
-    </div>
-  </div>
-</section>
+      </div>
+    </section>
 
-    </div>
-  );
-};
+    {/* 5. Industries */}
+    <section className="section" aria-labelledby="industries-title">
+      <div className="container-site">
+        <SectionHeading
+          id="industries-title"
+          eyebrow="Industries we serve"
+          title="Calibration for the industries that keep Pakistan running"
+        />
+        <RevealGroup className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" stagger={0.07}>
+          {INDUSTRIES.map((ind) => {
+            const Icon = ind.icon;
+            const names = clientsIn(ind.category);
+            return (
+              <RevealItem key={ind.name} variant="rise">
+                <SpotlightCard className="card group relative h-full overflow-hidden p-7 transition-all duration-500 hover:-translate-y-1 hover:shadow-lift">
+                  <div
+                    className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-brand-50 transition-transform duration-700 group-hover:scale-[2.2]"
+                    aria-hidden="true"
+                  />
+                  <div className="relative">
+                    <span className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-brand-700 text-white shadow-md transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110">
+                      <Icon size={24} strokeWidth={1.75} aria-hidden="true" />
+                    </span>
+                    <h3 className="mb-2 text-xl font-semibold">{ind.name}</h3>
+                    <p className="mb-5 text-gray-600 leading-relaxed">{ind.text}</p>
+                    {names.length > 0 && (
+                      <p className="text-sm text-gray-500">
+                        <span className="font-semibold text-brand-800">Clients include </span>
+                        {names.join(', ')}
+                      </p>
+                    )}
+                  </div>
+                </SpotlightCard>
+              </RevealItem>
+            );
+          })}
+        </RevealGroup>
+      </div>
+    </section>
+
+    {/* 6. Client logo wall (DLEC confirmed permission to show logos, 17 Dec 2026) */}
+    {FLAGS.showClientLogos && <LogoWall />}
+
+    {/* 7. Testimonials: hidden until DLEC sends real quotes (siteConfig.ts) */}
+    {FLAGS.showTestimonials && TESTIMONIALS.length > 0 && (
+      <section className="section" aria-labelledby="testimonials-title">
+        <div className="container-site">
+          <SectionHeading id="testimonials-title" eyebrow="What clients say" title="Trusted for accuracy, valued for service" />
+          <RevealGroup className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {TESTIMONIALS.map((t) => (
+              <RevealItem key={t.name} as="article" className="card relative h-full p-8">
+                <Quote size={36} className="mb-4 text-accent-200" aria-hidden="true" />
+                <blockquote className="mb-6 text-lg leading-relaxed text-gray-700">“{t.quote}”</blockquote>
+                <footer className="text-sm">
+                  <span className="block font-semibold text-gray-900">{t.name}</span>
+                  <span className="text-gray-500">
+                    {t.role}, {t.company}
+                  </span>
+                </footer>
+              </RevealItem>
+            ))}
+          </RevealGroup>
+        </div>
+      </section>
+    )}
+
+    {/* 8. Certificates */}
+    <section className="section relative overflow-hidden bg-gradient-to-b from-white to-brand-50/60" aria-labelledby="certs-title">
+      <div className="container-site">
+        <SectionHeading
+          id="certs-title"
+          eyebrow="Quality you can check"
+          title="Certified quality, traceable measurements"
+          intro="Our quality system and our reference standards are what make every certificate we issue worth trusting."
+        />
+        <RevealGroup className="grid gap-6 md:grid-cols-3">
+          <RevealItem>
+            <CertBadge icon={Award} title={CERTIFICATIONS.held} status="held">
+              DLEC's quality management system is certified to {CERTIFICATIONS.held}.
+            </CertBadge>
+          </RevealItem>
+          <RevealItem>
+            <CertBadge icon={ShieldCheck} title={CERTIFICATIONS.inProgress} status="in-progress">
+              We are working towards {CERTIFICATIONS.inProgress} for our calibration laboratory.
+            </CertBadge>
+          </RevealItem>
+          <RevealItem>
+            <CertBadge icon={BadgeCheck} title="Traceable standards" status="info">
+              Our measurements are traceable to {CERTIFICATIONS.traceability}.
+            </CertBadge>
+          </RevealItem>
+        </RevealGroup>
+
+        {/* TODO(DLEC): certificate scans go in CERTIFICATE_IMAGES (siteConfig.ts) */}
+        {CERTIFICATE_IMAGES.length > 0 && (
+          <RevealGroup className="mt-10 flex flex-wrap justify-center gap-6">
+            {CERTIFICATE_IMAGES.map((img) => (
+              <RevealItem key={img.src} variant="zoom">
+                <img
+                  src={img.src}
+                  alt={img.alt}
+                  width={img.width}
+                  height={img.height}
+                  {...LAZY_IMG}
+                  className="h-72 w-auto rounded-xl border border-gray-200 bg-white p-2 shadow-card transition-transform duration-500 hover:-rotate-1 hover:scale-[1.03]"
+                />
+              </RevealItem>
+            ))}
+          </RevealGroup>
+        )}
+
+        {/* TODO(DLEC): turn on when there is a public certificate check page */}
+        {FLAGS.showCertificateVerify && VERIFY_CERTIFICATE_URL && (
+          <Reveal className="mt-10 text-center">
+            <a href={VERIFY_CERTIFICATE_URL} className="btn-outline">
+              <BadgeCheck size={18} aria-hidden="true" /> Verify a certificate
+            </a>
+          </Reveal>
+        )}
+      </div>
+    </section>
+
+    {/* 9. FAQ */}
+    <section className="section" aria-labelledby="faq-title">
+      <div className="container-site grid gap-12 lg:grid-cols-12">
+        <div className="lg:col-span-4">
+          <SectionHeading
+            id="faq-title"
+            align="left"
+            eyebrow="FAQ"
+            title="Questions we hear often"
+            intro={
+              <>
+                Something else on your mind?{' '}
+                <Link to="/contact" className="font-semibold text-brand-700 underline underline-offset-4 hover:text-accent-600">
+                  Ask us
+                </Link>
+                .
+              </>
+            }
+          />
+        </div>
+        <Reveal className="lg:col-span-8" delay={0.1}>
+          <FAQ items={FAQS} />
+        </Reveal>
+      </div>
+    </section>
+
+    {/* 10. Closing call to action */}
+    <CTABanner />
+  </div>
+);
 
 export default HomePage;
